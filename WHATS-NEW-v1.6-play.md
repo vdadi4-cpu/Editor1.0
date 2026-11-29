@@ -14,3 +14,10 @@ Privacy policy: https://vdadi4-cpu.github.io/Editor1.0/privacy.html
 Delete account: https://vdadi4-cpu.github.io/Editor1.0/delete-account.html
 Delete data:    https://vdadi4-cpu.github.io/Editor1.0/delete-data.html
 Terms:          https://vdadi4-cpu.github.io/Editor1.0/terms.html
+
+## Cutout: Select object (new)
+Cutout tab -> "Select object". Pick exactly what to keep in a photo, overlay or video frame:
+- Smart brush: paint green inside the object, red on the background. It snaps to edges.
+- Tap (AI): tap a person, pet or thing (needs internet once to load the model; falls back to Wand offline).
+- Wand, Lasso, Touch up, zoom, undo, invert, view (highlight / cut out / mask).
+The selection is saved with the project and used in export. "Auto: people" still works as before.
