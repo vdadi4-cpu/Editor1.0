@@ -18,7 +18,7 @@ jobs:
       - run: |
           mkdir -p www
           cp index.html manifest.webmanifest sw.js icon-192.png icon-512.png www/
-          for f in privacy.html delete-account.html delete-data.html; do
+          for f in privacy.html terms.html delete-account.html delete-data.html; do
             if [ -f "$f" ]; then cp "$f" www/; else echo "skipping missing $f"; fi
           done
       - uses: actions/configure-pages@v5
