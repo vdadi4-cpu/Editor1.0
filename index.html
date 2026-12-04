@@ -370,7 +370,7 @@ $('#mu').onclick=e=>{if(e.target.closest('.mus')){tab='mus';ui();panel()}};
 $('#tl').addEventListener('pointerdown',()=>{if(playing&&!exporting)pause()});
 $('#tl').addEventListener('scroll',()=>{if(performance.now()<progUntil)return;seek($('#tl').scrollLeft/PPS);if(tab=='tf'&&clips[sel]&&clips[sel].kf.length)panel()});
 const EXP=()=>`<div style="font-size:16px;font-weight:700;margin-bottom:6px">Export</div><div class="chips" style="justify-content:center">${RES.map(([l,v])=>`<button data-es="${v}" class="${ES==v?'on':''}">${l}</button>`).join('')}</div><div class="chips" style="justify-content:center">${[24,30,60].map(f=>`<button data-ef="${f}" class="${EF==f?'on':''}">${f} fps</button>`).join('')}${['mp4','webm'].map(f=>`<button data-efm="${f}" class="${EFm==f?'on':''}">${f.toUpperCase()}</button>`).join('')}</div><p class="mu">Smooth export draws every frame one by one, so heavy projects take longer but the video and sound come out exact. 2K and 4K are drawn at 1080p and upscaled.</p><div class="row" style="justify-content:center"><button class="ac" id="go">Start export</button><button id="cl">Close</button></div>`;
-function openExp(){if(!clips.length)return toast('Add a video first');pause();$('#mo').hidden=false;$('#mb').innerHTML=EXP()}
+function openExp(){if(!clips.length&&!mtr.length)return toast('Add a video or music first');pause();$('#mo').hidden=false;$('#mb').innerHTML=EXP()}
 $('#mb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.es){ES=+b.dataset.es;$('#mb').innerHTML=EXP()}else if(b.dataset.ef){EF=+b.dataset.ef;$('#mb').innerHTML=EXP()}else if(b.dataset.efm){EFm=b.dataset.efm;$('#mb').innerHTML=EXP()}
 else if(b.id=='go')exp().catch(x=>{exporting=false;ESon=false;$('#mb').innerHTML='<p>Export failed: '+(x&&x.message||x)+'</p><button id="cl">Close</button>'});else if(b.id=='cl')$('#mo').hidden=true});
 async function expLegacy(){if(!window.MediaRecorder)throw new Error('Export isn’t supported here');pause();audio();await ac.resume();selT=-1;ESon=true;await new Promise(r=>setTimeout(r,150));
@@ -651,7 +651,7 @@ async function shareF(b,nm,er){er.textContent='Preparing…';try{if(await saveNa
 function result(b,ext){const u=URL.createObjectURL(b),nm='editor-'+new Date().toISOString().slice(0,16).replace(/[-:T]/g,'')+'.'+ext;$('#mb').innerHTML=`<video src="${u}" controls playsinline></video><div class="row"><button class="ac" id="sv">Save to…</button><button id="sh">Share</button><button id="cl">Close</button></div><p class="mu" id="er"></p><p class="mu">Format: .${ext}</p>`;
 $('#cl').onclick=()=>$('#mo').hidden=true;$('#sv').onclick=()=>saveTo(b,nm,u,$('#er'));$('#sh').onclick=()=>shareF(b,nm,$('#er'))}
 // ===== v7 =====
-const projEnd=()=>Math.max(total(),...ovs.map(o=>o.st+len(o)),...texts.map(x=>x.e),...fxl.map(f=>f.st+f.dur));
+const projEnd=()=>Math.max(total(),...ovs.map(o=>o.st+len(o)),...texts.map(x=>x.e),...fxl.map(f=>f.st+f.dur),...(clips.length?[]:mtr.map(m=>m.st+m.dur)));
 let sfx=[],selS=-1,sfxP=new Set(),tsub='edit',cch='m';const SFXB={},esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const mkR=k=>{const[a,b]=k.split(':').map(Number),q=540;return a<b?[q,2*Math.round(q*b/a/2)]:a>b?[2*Math.round(q*a/b/2),q]:[720,720]};
 function applyTheme(){const th=LS.getItem('ed_theme')||'auto';if(th=='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=th}
@@ -4359,9 +4359,9 @@ function WMSCAN(o){if(!o||o.wmchk||!o.url||o.hid)return;o.wmchk=1;const done=(S,
   try{if(o.img){const e=imgDraw(o.url);if(e)done(e.el,e.w,e.h);else o.wmchk=0}else{const vv=document.createElement('video');vv.muted=true;vv.preload='auto';vv.playsInline=true;vv.src=o.url;const f=()=>{try{done(vv,vv.videoWidth,vv.videoHeight)}catch(_){}vv.removeAttribute('src');vv.load()};vv.onloadeddata=()=>{vv.onseeked=f;try{vv.currentTime=Math.min(.2,(vv.duration||1)/2)}catch(_){f()}};vv.onerror=()=>{}}}catch(_){}}
 window.WMT={det:WMDET,scan:WMSCAN};
 // ---- autosave: every project gets a random unique id as soon as it has content, and is written to My Projects while editing ----
-function ensurePid(){if(!pid&&(clips.length||ovs.length||texts.length)){pid='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,9);pname='Draft '+new Date().toLocaleString([], {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}}
+function ensurePid(){if(!pid&&(clips.length||ovs.length||texts.length||mtr.length)){pid='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,9);pname='Draft '+new Date().toLocaleString([], {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}}
 {const _s=saveP;saveP=function(){try{ensurePid()}catch(_){}return _s.apply(this,arguments)}}
-{let last='';const tick=async()=>{try{if(exporting||!me&&!LS.getItem('ed_guest')&&!clips.length)return;if(!(clips.length||ovs.length||texts.length))return;const s=stateJ()+'|'+(pname||'')+'|'+ratio;if(s!==last){last=s;await saveP()}}catch(_){}try{ovs.forEach(WMSCAN)}catch(_){}};
+{let last='';const tick=async()=>{try{if(exporting||!me&&!LS.getItem('ed_guest')&&!clips.length)return;if(!(clips.length||ovs.length||texts.length||mtr.length))return;const s=stateJ()+'|'+(pname||'')+'|'+ratio;if(s!==last){last=s;await saveP()}}catch(_){}try{ovs.forEach(WMSCAN)}catch(_){}};
   setInterval(tick,2500);window.AUTOSAVE_TICK=tick;
   const q=()=>{clearTimeout(window.__as);window.__as=setTimeout(tick,900)};['pointerup','keyup','change','input','touchend'].forEach(ev=>document.addEventListener(ev,q,true));
   const hide=()=>{try{ensurePid();_s_now()}catch(_){}};function _s_now(){saveP()}
@@ -4510,6 +4510,60 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   else if(b.id=='tutre'){const v=$('#tutv');$('#tutend').style.display='none';v.currentTime=0;v.play()}
   else if(b.id=='tutpp'){const v=$('#tutv');if(v.paused||v.ended){if(v.ended)v.currentTime=0;v.play()}else v.pause()}},true);
 window.TUTT={play:tutPlay,ask:tutAsk,close:tutClose};
+// ===================== v1.6 update E: music-only play/export + manual beat editor =====================
+// ---- play, show and export a project that only has music (empty black screen, "Edited with Editor") ----
+{const _p=play;play=function(){if(!clips.length&&mtr.length){audio();if(t>=projEnd()-.05)t=0;playing=true;sfxMark();ui();return}return _p.apply(this,arguments)}}
+{const _u=ui;ui=function(){_u.apply(this,arguments);if(!clips.length&&mtr.length){const e=$('#empty');if(e)e.style.display='none'}}}
+{const _w=drawWM;drawWM=function(g,W,H){_w.apply(this,arguments);if(g===cx&&!clips.length&&mtr.length){g.save();const s=Math.max(14,Math.round(W*.052));g.font=`700 ${s}px system-ui,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.globalAlpha=.6;g.fillStyle='#fff';g.fillText('Edited with Editor',W/2,H/2);g.restore()}}}
+// ---- manual beat editor ----
+const BE={m:null,pk:null,url:'',Z:90,raf:0,sel:-1};
+async function bePeaks(m){if(BE.url===m.url&&BE.pk)return BE.pk;let pk=null;try{const r=await fetch(m.url),A=new(window.AudioContext||window.webkitAudioContext)(),b=await A.decodeAudioData(await r.arrayBuffer());A.close&&A.close();const d=b.getChannelData(0),sr=b.sampleRate,PPS=100,n=Math.ceil(b.duration*PPS),a=new Float32Array(n),hop=Math.max(1,Math.floor(sr/PPS));let mx=1e-6;for(let i=0;i<n;i++){let q=0;const s0=i*hop,e=Math.min(d.length,s0+hop);for(let j=s0;j<e;j+=3){const x=Math.abs(d[j]);if(x>q)q=x}a[i]=q;if(q>mx)mx=q}for(let i=0;i<n;i++)a[i]=Math.pow(a[i]/mx,.7);pk={a,PPS,dur:b.duration}}catch(_){pk=null}BE.url=m.url;BE.pk=pk;return pk}
+const beMarks=m=>m.mk||[],beLocal=m=>t-m.st+(m.in||0);
+function beChanged(){const m=BE.m;m.mk=(m.mk||[]).slice().sort((a,b)=>a-b);m.manual=m.mk.length?1:0;genGrid(m);try{renderTL()}catch(_){}beInfo()}
+function beInfo(){const e=$('#beinfo');if(!e||!BE.m)return;const n=beMarks(BE.m).length;e.textContent=n+(n==1?' beat':' beats')+' · '+fmt(Math.max(0,beLocal(BE.m)))}
+function beAdd(){const m=BE.m;if(!m)return;if(t<m.st-.01||t>m.st+m.dur+.01)return toast('Move the playhead inside the music');const s=+Math.max(0,beLocal(m)).toFixed(3);if(beMarks(m).some(x=>Math.abs(x-s)<.06))return toast('There is already a beat here');m.mk=[...beMarks(m),s];beChanged();try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}const b=$('#beadd');if(b){b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),140)}}
+function beDel(){const m=BE.m;if(!m)return;const L=beMarks(m),s=beLocal(m);let bi=-1,bd=.45;L.forEach((x,i)=>{const d=Math.abs(x-s);if(d<bd){bd=d;bi=i}});if(bi<0)return toast(L.length?'Move the playhead onto a beat dot to delete it':'No beats yet');m.mk=L.filter((_,i)=>i!=bi);beChanged()}
+function beDraw(){const c=$('#bec');if(!c||!BE.m)return;const m=BE.m,r=c.getBoundingClientRect(),dp=Math.min(2,devicePixelRatio||1),W=Math.max(50,Math.round(r.width*dp)),H=Math.max(50,Math.round(r.height*dp));if(c.width!==W||c.height!==H){c.width=W;c.height=H}const g=c.getContext('2d'),Z=BE.Z*dp,s=beLocal(m);g.clearRect(0,0,W,H);g.fillStyle='#0f131a';g.fillRect(0,0,W,H);const mid=(H-26*dp)/2,pk=BE.pk;
+  if(pk){g.fillStyle='#7b8494';for(let x=0;x<W;x+=2*dp){const tt=s+(x-W/2)/Z;if(tt<0||tt>pk.dur)continue;const i=Math.min(pk.a.length-1,Math.floor(tt*pk.PPS)),a=Math.max(.03,pk.a[i])*mid*.95;g.fillRect(x,mid-a,1.4*dp,a*2)}}else{g.fillStyle='#394150';g.fillRect(0,mid,W,2)}
+  g.fillStyle='rgba(0,0,0,.35)';const t0=(0-s)*Z+W/2,t1=(m.src||m.dur)*Z-(s*Z)+W/2;if(t0>0)g.fillRect(0,0,t0,H);if(t1<W)g.fillRect(t1,0,W-t1,H);
+  const L=beMarks(m);let near=-1,nd=.12;L.forEach((x,i)=>{const d=Math.abs(x-s);if(d<nd){nd=d;near=i}});
+  L.forEach((x,i)=>{const px=(x-s)*Z+W/2;if(px<-8||px>W+8)return;g.beginPath();g.fillStyle=i==near?'#ffc83d':'#fff';g.arc(px,H-13*dp,(i==near?5.5:4)*dp,0,7);g.fill();g.fillStyle=i==near?'rgba(255,200,61,.55)':'rgba(255,255,255,.18)';g.fillRect(px-.5*dp,0,1*dp,H-22*dp)});
+  g.fillStyle='#fff';g.fillRect(W/2-1*dp,0,2*dp,H);g.beginPath();g.moveTo(W/2-6*dp,0);g.lineTo(W/2+6*dp,0);g.lineTo(W/2,8*dp);g.fill();beInfo();const pb=$('#beplay');if(pb)pb.textContent=playing?'❚❚':'▶'}
+function beLoop(){if(!BE.m||!$('#bem')){BE.raf=0;return}beDraw();BE.raf=requestAnimationFrame(beLoop)}
+async function beOpen(){const m=mus||mtr[selM];if(!m)return toast('Import or create music in the Music tab first');if($('#bem'))return;snap();pause();BE.m=m;mus=m;BE.sel=-1;
+  const d=document.createElement('div');d.id='bem';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:9500;background:#14181f;color:#fff;border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.45);padding:10px 12px max(14px,env(safe-area-inset-bottom));font-family:system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none';
+  const bs='background:#262c37;color:#fff;border:0;border-radius:12px;padding:11px 12px;font:600 14px system-ui;flex:1;min-width:0';
+  d.innerHTML=`<style>#bem button:active{filter:brightness(1.3)}#beadd.hit{transform:scale(.96);background:#ffc83d!important;color:#111!important}</style><div style="width:44px;height:4px;border-radius:3px;background:#3a4150;margin:0 auto 8px"></div>
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><button id="beplay" aria-label="Play or pause" style="background:#262c37;color:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:17px">▶</button><div style="flex:1;text-align:center"><b style="font-size:17px">Beats</b><div id="beinfo" style="font-size:12px;opacity:.7"></div></div><button id="bedone" aria-label="Done" style="background:#fff;color:#111;border:0;border-radius:50%;width:44px;height:44px;font-size:20px;font-weight:800">✓</button></div>
+  <canvas id="bec" style="width:100%;height:118px;border-radius:12px;display:block;touch-action:none"></canvas>
+  <div style="display:flex;gap:8px;margin:10px 0 8px"><button id="beadd" style="${bs};background:#7c5cff;font-size:16px;flex:2;padding:14px">＋ Add beat</button><button id="bedel" style="${bs}">Delete</button></div>
+  <div style="display:flex;gap:8px;margin-bottom:8px"><button id="begen" style="${bs}">Generate beats</button><button id="beclr" style="${bs}">Clear all</button></div>
+  <div style="display:flex;gap:8px"><button id="bepho" style="${bs};background:#1f6f5c">🖼 Add photos / videos on beats</button><button id="besave" style="${bs}">💾 Save sound</button></div>
+  <p style="margin:8px 2px 0;font-size:12px;line-height:1.35;opacity:.7">Press play, listen, and tap <b>Add beat</b> in rhythm. You can pause any time, drag the wave to move, and tap Add again. A beat dot turns yellow when the line is on it. Photos you add next will change exactly on your beats.</p>`;
+  document.body.appendChild(d);
+  if(t<m.st||t>m.st+m.dur)seek(m.st);BE.pk=BE.url===m.url?BE.pk:null;beLoop();const pk=await bePeaks(m);if(BE.m===m)BE.pk=pk}
+function beClose(){const d=$('#bem');if(d)d.remove();if(playing)pause();BE.m=null;BE.raf=0;try{ui();panel()}catch(_){}}
+{let drag=null;document.addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.closest('#bec');if(!c||!BE.m)return;e.preventDefault();drag={x:e.clientX,t:t,was:playing,moved:0};try{c.setPointerCapture(e.pointerId)}catch(_){}if(playing)pause()},true);
+  document.addEventListener('pointermove',e=>{if(!drag||!BE.m)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>3)drag.moved=1;seek(drag.t-dx/BE.Z)},true);
+  document.addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;if(!d.moved&&BE.m){const c=$('#bec'),r=c.getBoundingClientRect(),m=BE.m,s=beLocal(m),px=e.clientX-r.left,L=beMarks(m);let bi=-1,bd=14;L.forEach((x,i)=>{const dd=Math.abs((x-s)*BE.Z+r.width/2-px);if(dd<bd){bd=dd;bi=i}});if(bi>=0)seek(L[bi]+m.st-(m.in||0))}},true)}
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('button');if(!b)return;
+  if(b.id=='bemanual'){e.stopPropagation();beOpen();return}
+  if(!BE.m||!$('#bem')||!b.closest('#bem'))return;const m=BE.m;
+  if(b.id=='beplay'){if(playing)pause();else{if(t<m.st-.01||t>=m.st+m.dur-.05)seek(m.st);play()}}
+  else if(b.id=='beadd')beAdd();else if(b.id=='bedel')beDel();
+  else if(b.id=='beclr'){if(!beMarks(m).length)return;if(confirm('Remove all beats?')){m.mk=[];beChanged()}}
+  else if(b.id=='begen'){pause();const keep0=beMarks(m);if(keep0.length&&!confirm('Replace your beats with automatic ones?'))return;await detect();m.mk=(m.beats||[]).filter(x=>x>=(m.in||0)&&x<(m.in||0)+m.dur).map(x=>+x.toFixed(3));beChanged()}
+  else if(b.id=='bedone'){const n=beMarks(m).length;beClose();toast(n?n+' beats saved. Use “Add photos / videos on beats” any time.':'No beats added')}
+  else if(b.id=='bepho'){const L=beMarks(m);if(L.length<2)return toast('Add at least 2 beats first');pause();const inp=document.createElement('input');inp.type='file';inp.multiple=true;inp.accept='image/*,video/*';inp.style.display='none';document.body.appendChild(inp);inp.onchange=async()=>{const fs=[...inp.files];inp.remove();if(!fs.length)return;await beBuild(m,fs)};inp.click()}
+  else if(b.id=='besave'){if(!beMarks(m).length)return toast('Add some beats first');const nm=(typeof prompt=='function'?prompt('Name for this sound',(m.name||'Music').replace(/\.[^.]+$/,'')+' (my beats)'):null);if(nm===null||!String(nm).trim())return;await smSave(m,String(nm).trim().slice(0,40));const Ls=smList();if(Ls[0]){Ls[0].mk=beMarks(m).slice();Ls[0].manual=1;Ls[0].beats=m.beats||null;smSet(Ls)}toast('Saved to Saved music (menu) with its beats')}},true);
+async function beBuild(m,files){const keepB=m.beats,L=beMarks(m).filter(x=>x>=(m.in||0)&&x<(m.in||0)+m.dur);m.beats=[m.in||0,...L.filter(x=>x>(m.in||0)+.15)];const bn=BN;BN=1;mus=m;try{await autoEdit(files)}finally{BN=bn;m.beats=keepB;genGrid(m)}
+  beClose();seek(0);toast('Photos placed on your beats')}
+// ---- Beat tab: add the manual option, keep everything else ----
+{const _B=BTP;BTP=function(){const h=_B.apply(this,arguments);return`<div class="chips"><button class="ac" id="bemanual">✋ Add beats manually</button></div><p class="mu">Listen to the music and tap in rhythm yourself. The automatic options below work exactly as before.</p>`+h}}
+// ---- saved sounds remember their manual beats ----
+{const _a=smAdd;smAdd=async function(id){const n0=mtr.length,it=smList().find(x=>x.id==id);await _a.apply(this,arguments);if(it&&it.mk&&mtr.length>n0){const m=mtr[mtr.length-1];m.mk=it.mk.slice();m.manual=1;genGrid(m);try{renderTL()}catch(_){}}}}
+{const _r=mrUse;mrUse=async function(){const it=MR&&MR.it,n0=mtr.length;await _r.apply(this,arguments);if(it&&it.mk&&mtr.length>n0){const m=mtr[mtr.length-1];m.mk=it.mk.slice();m.manual=1;genGrid(m);try{renderTL()}catch(_){}}}}
+window.BET={open:beOpen,add:beAdd,del:beDel,close:beClose,BE};
 
 ui();panel();tick();boot();if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>

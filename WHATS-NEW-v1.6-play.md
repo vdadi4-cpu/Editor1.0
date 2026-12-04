@@ -43,3 +43,15 @@ The selection is saved with the project and used in export. "Auto: people" still
 **Beat tab.** Every transition (not only 7), every image effect and every filter can be used. Pick one effect/filter for all beat clips, "Cycle all" or "Random", and use "Apply effect + filter to the clips now" on an existing timeline.
 
 **Tutorial video.** Menu -> Tutorial video (about 45 s, basic editing only). After the first login a "Watch a quick tutorial?" prompt offers **Yes, play it** / **Skip** (asked once per account). While it plays there is an **Exit video** button, pause/play and a progress bar. The video is inside index.html, so no extra file needs to be uploaded.
+
+---
+
+# Update 2: music-only projects and manual beats (still v1.6)
+
+**Music plays on its own.** Import music with no photo or video: Play now works, the playhead moves, the project length follows the music and "Start a new project" no longer covers the screen. Nothing changes when clips are present.
+
+**Music-only export.** Export works with only music: black frame, "Edited with Editor" in the middle plus the normal corner watermark, with the music as the sound. Autosave also covers music-only projects.
+
+**Beat tab -> Add beats manually (new).** The automatic tools (Detect beats, Tap tempo, x2, /2, Auto edit) are unchanged. The new button opens a Beats screen: waveform with a fixed playhead line, play/pause, **Add beat** (works while the music plays or paused), **Delete** (removes the beat under the line), Generate beats (automatic start you can edit), Clear all. Drag the wave to move; tap a dot to jump to it.
+- **Add photos / videos on beats:** pick media and the timeline is cut exactly on your beats (first photo until your first beat, then one change per beat).
+- **Save sound:** stores the music with your beats under Menu -> Saved music. "Use in project" brings the beats back.
