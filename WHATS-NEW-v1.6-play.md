@@ -55,3 +55,21 @@ The selection is saved with the project and used in export. "Auto: people" still
 **Beat tab -> Add beats manually (new).** The automatic tools (Detect beats, Tap tempo, x2, /2, Auto edit) are unchanged. The new button opens a Beats screen: waveform with a fixed playhead line, play/pause, **Add beat** (works while the music plays or paused), **Delete** (removes the beat under the line), Generate beats (automatic start you can edit), Clear all. Drag the wave to move; tap a dot to jump to it.
 - **Add photos / videos on beats:** pick media and the timeline is cut exactly on your beats (first photo until your first beat, then one change per beat).
 - **Save sound:** stores the music with your beats under Menu -> Saved music. "Use in project" brings the beats back.
+
+---
+
+# Update 3: Colour screen, thin sliders, colour wheel, Grand intros, beat waveform (still v1.6)
+
+**Colour screen vs Colour.** The action-row button is now **Colour screen** (adds a plain colour background, as before). The lower tab is **Colour** (was "Color").
+
+**Dedicated Colour editor.** Tap the lower **Colour** tab and the editor switches to a full-screen image view: the picture fills the screen, only the colour tools remain (Light, Color, Effects, Presets, B&W, Grading wheel, Mix circles, Curves), in a dark translucent panel with the picture visible behind it. **DONE** returns to the normal editor; **Original** (hold) shows the picture without your colour edits; Undo/Redo are on the top bar.
+- **The layer is locked** while you are in the Colour editor: touching, dragging, pinching or double-tapping the picture cannot move, resize or switch a layer. After DONE, select the layer and resize it exactly as before.
+- **Touch-to-edit colour** only works when you are in **Mix**, the target icon is on, and Mix is On. Otherwise colours change only with the controls in the panel (Mix starts with touch mode off every time).
+
+**Thin multicolour sliders** everywhere (zoom, opacity, X/Y, size, ...), with meaningful gradients in the colour tools (Temp blue-yellow, Tint green-magenta, Mix slider follows the chosen colour and mode).
+
+**Colour wheel.** Every colour box now opens a colour wheel with a brightness slider, hex field and recent colours.
+
+**Grand intros (14 new templates, first tab in Templates).** Curtain Opening, Ribbon Cutting, Red Carpet Welcome, Grand Gates, Cinema Iris, Royal Blue Premiere, Welcome Balloons, Golden Gala, Emerald Launch, Inauguration Day, Premiere Night, Welcome Home, Purple Show Curtain, Birthday Curtain Reveal. They are drawn as sharp vector animation (curtains part, ribbon is cut with confetti, gates open with light, etc.) on 1080-wide backgrounds, with the title appearing as the reveal finishes. The 15 effects behind them (curtains, ribbon, gates, iris, carpet, flashes, poppers, balloons, gold frame, shine, searchlights) are also in the Effects list.
+
+**Manual beats: accurate waveform.** The wave is now a true min/max peak display at 5 ms resolution (no flattening), so high notes and hits show at their real height. Detected hits are marked with small teal triangles, **Add beat** snaps to the nearest hit within a tiny window (switch with "Snap to hits"), zoom -/+ for pinpoint placement, a seconds grid, and a bigger tap area on beat dots. Drawing is cached and only redraws when something changes, so it no longer lags.
