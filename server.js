@@ -144,6 +144,27 @@ function makeHandler(users, opt = {}) {
   const jobs = new Map();
   const musicFn = opt.music || musicSearch(env), mcache = new Map();
   const hits = new Map(), otps = new Map(), sent = new Map();
+  // ---- devices per login (max 3), installs counter, password reset tokens ----
+  const MAXDEV = Math.max(1, +env.MAX_DEVICES || 3), DEVTTL = 30 * DAY, instMem = new Map(), resets = new Map();
+  const goodDev = v => typeof v === 'string' && /^[0-9a-f]{16,64}$/.test(v);
+  const keyExempt = key => (testUser !== 'off' && key === testUser) || (freeUser !== 'off' && key === freeUser);   // the two test accounts are used on many phones
+  // remember this phone for this account; returns true when the account is on more than MAXDEV phones
+  const regDev = async (d, key, dev, plat) => {
+    let devs = (d.devs || []).filter(x => now() - (+x.last || 0) < DEVTTL);
+    if (goodDev(dev)) { const i = devs.findIndex(x => x.id === dev); if (i >= 0) { devs[i].last = now(); if (plat) devs[i].plat = plat; } else devs.push({ id: dev, first: now(), last: now(), plat: plat === 'apk' ? 'apk' : 'web' }); }
+    const over = !keyExempt(key) && devs.length > MAXDEV;
+    if (goodDev(dev) || over !== !!d.over) await users.updateOne({ _id: key }, { $set: { devs, over } });
+    d.devs = devs; d.over = over; return over;
+  };
+  const instPing = async (dev, plat) => {
+    const p = plat === 'apk' ? 'apk' : 'web';
+    if (opt.installs) return opt.installs.updateOne({ _id: dev }, { $set: { last: now(), plat: p }, $setOnInsert: { first: now() } }, { upsert: true });
+    const o = instMem.get(dev); instMem.set(dev, { first: o ? o.first : now(), last: now(), plat: p });
+  };
+  const instCount = async () => {
+    if (opt.installs) { const c = opt.installs, since = now() - 30 * DAY; const [all, apk, act] = await Promise.all([c.countDocuments({}), c.countDocuments({ plat: 'apk' }), c.countDocuments({ last: { $gte: since } })]); return { installs: all, apk, web: all - apk, active30: act }; }
+    const v = [...instMem.values()]; const apk = v.filter(x => x.plat === 'apk').length; return { installs: v.length, apk, web: v.length - apk, active30: v.filter(x => now() - x.last < 30 * DAY).length };
+  };
   const limited = ip => { const n = Date.now(), a = (hits.get(ip) || []).filter(x => n - x < 60000); a.push(n); hits.set(ip, a); return a.length > 60; };
   const scrypt = (h, salt) => new Promise((ok, no) => crypto.scrypt(h, salt, 32, (e, k) => e ? no(e) : ok(k.toString('hex'))));
   const send = (res, code, obj) => { res.writeHead(code, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Allow-Methods': 'POST,GET,OPTIONS' }); res.end(JSON.stringify(obj)); };
@@ -188,12 +209,31 @@ function makeHandler(users, opt = {}) {
         const v = await musicFn(q || tag, q ? tag : '', com); if (v.res.length) mcache.set(ck, { at: Date.now(), v }); if (mcache.size > 200) mcache.clear();
         return send(res, 200, { ok: 1, ...v });
       }
+      if (req.method === 'GET' && req.url.startsWith('/stats')) return send(res, 200, { ok: 1, ...(await instCount()) });
       if (req.method === 'GET') return send(res, 200, { ok: 1, service: 'editor-login', version: VERSION, ai: { ...aiOn, model: aiOn.video ? aiModel : '', clip: aiClip, monthClips: aiMonthCap }, latest: await getLatest(), appUrl: env.APP_URL || 'https://github.com/' + (env.GITHUB_REPO || 'vdadi4-cpu/Editor1.0') + '/actions', payKeys: { id: !!env.RAZORPAY_KEY_ID, secret: !!env.RAZORPAY_KEY_SECRET }, mailFrom: !!env.MAIL_FROM, mailer: env.BREVO_API_KEY ? 'brevo' : env.RESEND_API_KEY ? 'resend' : env.OTP_LOG ? 'log' : 'none', testUser: testUser !== 'off', pay: env.RAZORPAY_KEY_ID ? (/^rzp_test/.test(env.RAZORPAY_KEY_ID) ? 'test' : 'live') : 'off', otp: { email: !!(env.BREVO_API_KEY || env.RESEND_API_KEY || env.OTP_LOG), sms: !!(env.MSG91_AUTHKEY || env.FAST2SMS_KEY || env.TWILIO_SID || env.OTP_LOG) } });
       if (req.method !== 'POST') return send(res, 405, { error: 'Method not allowed' });
       const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
       if (limited(ip)) return send(res, 429, { error: 'Too many tries. Wait a minute.' });
       let raw = ''; for await (const c of req) { raw += c; if (raw.length > (req.url.startsWith('/ai/') ? 16384 : 4096)) return send(res, 413, { error: 'Too large' }); }
       let b; try { b = JSON.parse(raw || '{}'); } catch (_) { return send(res, 400, { error: 'Bad request' }); }
+      if (req.url.startsWith('/ping')) { if (!goodDev(b.dev)) return send(res, 400, { error: 'Bad device' }); await instPing(b.dev, b.plat); return send(res, 200, { ok: 1 }); }
+      if (req.url.startsWith('/reset/')) {                    // forgot / reset password: code to the registered email (or phone) -> new password
+        const rk = String(b.key || '').toLowerCase().slice(0, 120); if (rk.length < 5) return send(res, 400, { error: 'Bad details' });
+        const rd = await users.findOne({ _id: rk }); if (!rd) return send(res, 404, { error: 'No account' });
+        const rkind = rd.kind === 'phone' ? 'phone' : 'email';
+        if (req.url.startsWith('/reset/otp')) { const r = await otpStep('reset', rkind, rk, ''); return send(res, r[0], r[1]); }
+        if (req.url.startsWith('/reset/verify')) {
+          const r = await otpStep('reset', rkind, rk, String(b.otp || '').trim() || 'x'); if (r) return send(res, r[0], r[1]);
+          const tok = crypto.randomBytes(16).toString('hex'); resets.set(rk, { tok, exp: now() + 10 * 60e3 }); return send(res, 200, { ok: 1, token: tok });
+        }
+        if (req.url.startsWith('/reset/set')) {
+          const nh = String(b.h || ''); if (!/^[0-9a-f]{64}$/.test(nh)) return send(res, 400, { error: 'Bad details' });
+          const rt = resets.get(rk); if (!rt || rt.exp < now() || !same(rt.tok, String(b.token || ''))) return send(res, 410, { error: 'The reset has expired. Start again.' });
+          const salt = crypto.randomBytes(16).toString('hex'); await users.updateOne({ _id: rk }, { $set: { salt, ph: await scrypt(nh, salt), devs: [], over: false, pwAt: now() } }); resets.delete(rk);
+          return send(res, 200, { ok: 1 });
+        }
+        return send(res, 404, { error: 'Not found' });
+      }
       const key = String(b.key || '').toLowerCase().slice(0, 120), h = String(b.h || '');
       if (key.length < 5 || !/^[0-9a-f]{64}$/.test(h)) return send(res, 400, { error: 'Bad details' });
       const kind = b.kind === 'phone' ? 'phone' : 'email';
@@ -201,11 +241,12 @@ function makeHandler(users, opt = {}) {
         // one-time: the payment-check account had Pro switched on during testing; clear it once (later real payments work normally)
         if (noOtp(key, h) && d.proReset !== 'v1.5') { await users.updateOne({ _id: key }, { $unset: { premiumUntil: '', premiumAt: '' }, $set: { proReset: 'v1.5' } }); delete d.premiumUntil; delete d.premiumAt; d.proReset = 'v1.5'; }
         return d; };
-      if (req.url.startsWith('/status') || req.url.startsWith('/pay/') || req.url.startsWith('/ai/')) {
+      if (req.url.startsWith('/status') || req.url.startsWith('/logout') || req.url.startsWith('/pay/') || req.url.startsWith('/ai/')) {
         const d = await check();
         if (d === null) return send(res, 404, { error: 'No account' });
         if (d === false) return send(res, 401, { error: 'Wrong details' });
-        if (req.url.startsWith('/status')) { await settleLinks(d, key); return send(res, 200, { ok: 1, ...info(d, key), price }); }
+        if (req.url.startsWith('/logout')) { const devs = (d.devs || []).filter(x => x.id !== b.dev); const over = !keyExempt(key) && devs.length > MAXDEV; await users.updateOne({ _id: key }, { $set: { devs, over } }); return send(res, 200, { ok: 1 }); }
+        if (req.url.startsWith('/status')) { await settleLinks(d, key); const over = await regDev(d, key, b.dev, b.plat); return send(res, 200, { ok: 1, ...info(d, key), price, over, devices: (d.devs || []).length, maxDevices: MAXDEV }); }
         if (req.url.startsWith('/ai/')) {                       // AI video: Pro members (and the tester) only
           const month = new Date(now()).toISOString().slice(0, 7), used = d.aiUsed && d.aiUsed.m === month ? d.aiUsed.n : 0, cap = bypass(key, h) ? aiTestCap : aiMonthCap;
           if (!info(d, key).pro && !bypass(key, h)) return send(res, 403, { error: 'AI video is part of Pro.' });
@@ -281,7 +322,7 @@ function makeHandler(users, opt = {}) {
         if (await users.findOne({ _id: key })) return send(res, 409, { error: 'Account exists' });
         if (!bypass(key, h) && !noOtp(key, h)) { const r = await otpStep('signup', kind, key, b.otp); if (r) return send(res, r[0], r[1]); }
         const salt = crypto.randomBytes(16).toString('hex'), joined = now();
-        try { await users.insertOne({ _id: key, name, kind, joined, salt, ph: await scrypt(h, salt), verified: !bypass(key, h) && !noOtp(key, h) }); }
+        try { await users.insertOne({ _id: key, name, kind, joined, salt, ph: await scrypt(h, salt), verified: !bypass(key, h) && !noOtp(key, h), devs: goodDev(b.dev) ? [{ id: b.dev, first: joined, last: joined, plat: b.plat === 'apk' ? 'apk' : 'web' }] : [] }); }
         catch (e) { if (e && e.code === 11000) return send(res, 409, { error: 'Account exists' }); throw e; }
         return send(res, 201, { ok: 1, name, kind, joined });
       }
@@ -291,7 +332,8 @@ function makeHandler(users, opt = {}) {
         if (d === false && bypass(key, h)) { const salt = crypto.randomBytes(16).toString('hex'); await users.updateOne({ _id: key }, { $set: { salt, ph: await scrypt(h, salt) } }); d = await users.findOne({ _id: key }); }   // tester account: always lets the known test password in
         if (d === false) return send(res, 401, { error: 'Wrong details' });
         if (!bypass(key, h) && !noOtp(key, h)) { const r = await otpStep('login', d.kind || kind, key, b.otp); if (r) return send(res, r[0], r[1]); }
-        return send(res, 200, { ok: 1, name: d.name, kind: d.kind, joined: d.joined, ...info(d, key) });
+        const over = await regDev(d, key, b.dev, b.plat);
+        return send(res, 200, { ok: 1, name: d.name, kind: d.kind, joined: d.joined, over, devices: (d.devs || []).length, maxDevices: MAXDEV, ...info(d, key) });
       }
       return send(res, 404, { error: 'Not found' });
     } catch (e) { console.error(e); send(res, 500, { error: 'Server error' }); }
@@ -305,6 +347,6 @@ if (require.main === module) {
   if (!uri) { console.error('Set MONGODB_URI'); process.exit(1); }
   new MongoClient(uri).connect().then(c => {
     const users = c.db(process.env.DB_NAME || 'editor').collection('users');
-    http.createServer(makeHandler(users)).listen(process.env.PORT || 3000, () => console.log('Editor login API ready'));
+    http.createServer(makeHandler(users, { installs: c.db(process.env.DB_NAME || 'editor').collection('installs') })).listen(process.env.PORT || 3000, () => console.log('Editor login API ready'));
   }).catch(e => { console.error('Mongo connect failed', e.message); process.exit(1); });
 }

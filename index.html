@@ -267,7 +267,7 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
 #cgebar,#cwp{display:none}
 body.cge{overflow:hidden}
 body.cge header,body.cge .row,body.cge #tw,body.cge #acts,body.cge #tgl,body.cge #tabs,body.cge #tbar{display:none!important}
-body.cge #stage{position:fixed;inset:0;z-index:20;box-sizing:border-box;padding:calc(56px + env(safe-area-inset-top,0px)) 0 22vh;background:#000}
+body.cge #stage{position:fixed;inset:0;z-index:20;box-sizing:border-box;padding:calc(max(env(safe-area-inset-top,0px),30px) + 60px) 0 22vh;background:#000}
 body.cge.cgm-curve #stage{padding-bottom:27vh}
 body.cge #cv{border-radius:0;box-shadow:none;background:#000}
 body.cge #stage #empty,body.cge #fsc{display:none!important}
@@ -277,7 +277,7 @@ body.cge #pn .cgb,body.cge #pn .seg button,body.cge #pn .cgt{color:#f4f4f8}
 body.cge #pn .seg button.on{background:rgba(255,255,255,.18);color:#fff}
 body.cge #cgsc{display:flex;position:fixed;left:14px;right:14px;bottom:calc(38vh + 8px);z-index:24;background:rgba(0,0,0,.45);border-radius:14px;padding:2px 10px;color:#fff}
 body.cge.cge-img #cgsc,body.cge.cgm-curve #cgsc{display:none}
-body.cge #cgebar{display:flex;position:fixed;top:0;left:0;right:0;z-index:30;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;background:linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,0));color:#fff}
+body.cge #cgebar{display:flex;position:fixed;top:0;left:0;right:0;z-index:30;align-items:center;gap:8px;padding:calc(max(env(safe-area-inset-top,0px),30px) + 10px) 12px 8px;background:linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,0));color:#fff}
 #cgebar b{flex:1;text-align:center;font-size:15px;font-weight:600;letter-spacing:.3px}
 #cgebar button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:18px;height:36px;min-width:36px;padding:0 13px;font-size:14px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 #cgebar button.ac{background:linear-gradient(135deg,var(--ac),var(--ac2));font-weight:700}
@@ -297,6 +297,26 @@ body.cge #cgebar{display:flex;position:fixed;top:0;left:0;right:0;z-index:30;ali
 body.cge #pn .cgtop{gap:5px;flex-wrap:nowrap}
 body.cge #pn .cgtop .cgb{padding:8px 9px;font-size:13px;gap:4px;flex:none}
 body.cge #pn .cgtop .seg{flex:1;min-width:0;display:flex}body.cge #pn .cgtop .seg button{flex:1;padding:8px 4px;font-size:13px;min-width:0}
+
+#ph{width:2px!important;background:linear-gradient(180deg,#ff6b8b,#ffb347,#f9e34b,#4de38a,#3ec6ff,#9a7bff)!important;box-shadow:0 0 5px rgba(255,255,255,.4)!important}
+/* timeline track header */
+#thd{position:sticky;left:0;width:96px;height:0;z-index:7;pointer-events:none}
+#thd .th{position:absolute;left:0;width:96px;display:flex;align-items:center;gap:2px;padding:0 4px 0 3px;box-sizing:border-box;background:linear-gradient(90deg,var(--pn) 88%,rgba(0,0,0,0));pointer-events:auto}
+#thd .th>i{width:26px;flex:none}
+#thd .te{width:26px;height:100%;max-height:30px;flex:none;border:0;background:transparent;color:var(--tx);padding:0;display:flex;align-items:center;justify-content:center;opacity:.85}
+#thd .te.off{opacity:.4;color:#ff6b6b}
+#thd .te svg{width:17px;height:17px}
+#thd .tk{background:rgba(255,255,255,.1);width:30px;height:calc(100% - 4px);max-height:30px;flex:none;margin-left:auto;border:0;border-radius:9px;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c);padding:0;display:flex;align-items:center;justify-content:center}
+#thd .th.big .tk{height:34px;width:34px}
+/* too many devices: white screen, menu still usable */
+#devlock[hidden]{display:none}
+#devlock{position:fixed;left:0;right:0;bottom:0;top:var(--dlt,56px);background:#fff;color:#111;z-index:6;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;box-sizing:border-box}
+#devlock .dlb{max-width:340px}
+#devlock .dli{width:64px;height:64px;border-radius:50%;background:#ff4d4f;color:#fff;font-size:38px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+#devlock h2{margin:0 0 10px;font-size:22px;color:#111}#devlock p{font-size:16px;line-height:1.5;color:#222;margin:8px 0}#devlock .dls{color:#555;font-size:14px}
+body.devlock #un,body.devlock #rd,body.devlock #ex{visibility:hidden;pointer-events:none}
+body.devlock #thd{display:none}
+#rsk,#rsotp,#rsp1,#rsp2{width:100%;box-sizing:border-box;margin:6px 0}
 </style></head><body>
 <header><div style="display:flex;align-items:center;gap:8px"><button id="mn" aria-label="Menu">☰</button><h1>Editor</h1><span class="mu" style="margin:0;font-size:11px">v1.6</span></div><div style="display:flex;gap:6px"><button id="un">Undo</button><button class="ac" id="ex">Export</button></div></header>
 <div id="stage"><canvas id="cv"></canvas><div id="fsc"><button id="fsp" class="ac">Play</button><span id="fst"></span><button id="fsx">Exit</button></div>
@@ -604,7 +624,7 @@ const PG={Cinematic:{ct:25,sh:20,hl:-25,tp:-8,tn:6,sa:-8,hsl:hs8({1:[0,15,0],5:[
 const IM={},imgOf=u=>IM[u]||(IM[u]=Object.assign(new Image(),{src:u}));
 const gc=document.createElement('canvas');let GG,gpg,gUn;
 const VS='attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
-const FSH=`precision mediump float;varying vec2 u;uniform sampler2D T;uniform vec2 px;uniform vec4 A;uniform vec4 B;uniform vec4 Cc;uniform vec4 E;uniform vec3 H[8];uniform float HC[8];uniform sampler2D CV;uniform float CVon;uniform vec4 P;uniform float TM;uniform vec2 sz;uniform vec4 K;uniform vec3 KP;uniform vec4 GS;uniform vec4 GM;uniform vec4 GHi;uniform vec4 GGl;uniform float BW;vec2 cbcr(vec3 c){return vec2(-.1687*c.r-.3313*c.g+.5*c.b,.5*c.r-.4187*c.g-.0813*c.b);}
+const FSH=`precision mediump float;varying vec2 u;uniform sampler2D T;uniform vec2 px;uniform vec4 A;uniform vec4 B;uniform vec4 Cc;uniform vec4 E;uniform vec3 H[8];uniform float HC[8];uniform sampler2D CV;uniform float CVon;uniform vec4 P;uniform float TM;uniform vec2 sz;uniform vec4 K;uniform vec3 KP;uniform vec4 GS;uniform vec4 GM;uniform vec4 GHi;uniform vec4 GGl;uniform float BW;uniform vec4 PK[6];uniform vec3 PA[6];vec2 cbcr(vec3 c){return vec2(-.1687*c.r-.3313*c.g+.5*c.b,.5*c.r-.4187*c.g-.0813*c.b);}
 vec3 rgb2hsl(vec3 c){float mx=max(c.r,max(c.g,c.b)),mn=min(c.r,min(c.g,c.b)),l=(mx+mn)*.5,d=mx-mn,h=0.,s=0.;if(d>.0001){s=d/(1.-abs(2.*l-1.)+.0001);if(mx==c.r)h=mod((c.g-c.b)/d,6.);else if(mx==c.g)h=(c.b-c.r)/d+2.;else h=(c.r-c.g)/d+4.;h=h/6.;}return vec3(h,s,l);}
 float hue2(float p,float q,float t){t=mod(t,1.);if(t<1./6.)return p+(q-p)*6.*t;if(t<.5)return q;if(t<2./3.)return p+(q-p)*(2./3.-t)*6.;return p;}
 vec3 hsl2rgb(vec3 c){if(c.y<.0001)return vec3(c.z);float q=c.z<.5?c.z*(1.+c.y):c.z+c.y-c.z*c.y;float p=2.*c.z-q;return vec3(hue2(p,q,c.x+1./3.),hue2(p,q,c.x),hue2(p,q,c.x-1./3.));}
@@ -620,6 +640,7 @@ float mxc=max(c.r,max(c.g,c.b));float mnc=min(c.r,min(c.g,c.b));
 c=mix(vec3(l),c,1.+Cc.z*(1.-(mxc-mnc)));c=mix(vec3(l),c,max(0.,1.+Cc.w));c=mix(vec3(dot(c,vec3(.2126,.7152,.0722))),c,E.w);
 c=clamp(c,0.,1.);vec3 hs=rgb2hsl(c);
 for(int i=0;i<8;i++){float d=abs(hs.x-HC[i]);d=min(d,1.-d);float w=max(0.,1.-d/.09);hs.x+=H[i].x*.08*w;hs.y*=1.+H[i].y*w;hs.z+=H[i].z*.25*w*hs.y;}
+for(int i=0;i<6;i++){if(PK[i].w>.5){float dd=abs(hs.x-PK[i].x);dd=min(dd,1.-dd);float tl=mix(.2,.075,clamp(PK[i].y*1.4,0.,1.));float wH=PK[i].y<.1?1.:1.-smoothstep(tl*.4,tl,dd);float wS=1.-smoothstep(.16,.5,abs(hs.y-PK[i].y));float wL=1.-smoothstep(.18,.5,abs(hs.z-PK[i].z));float pw=wH*wS*wL;hs.x+=PA[i].x*.12*pw;hs.y=clamp(hs.y*(1.+PA[i].y*pw*1.3),0.,1.);hs.z+=PA[i].z*.3*pw;}}
 c=hsl2rgb(vec3(mod(hs.x+1.,1.),clamp(hs.y,0.,1.),clamp(hs.z,0.,1.)));
 {float lm=dot(c,vec3(.2126,.7152,.0722));float ws=1.-smoothstep(.1,.55,lm),wh=smoothstep(.45,.9,lm),wm=clamp(1.-ws-wh,0.,1.);c+=GS.rgb*ws+GM.rgb*wm+GHi.rgb*wh+GGl.rgb;c+=(GS.a*ws+GM.a*wm+GHi.a*wh+GGl.a)*.25;if(BW>.5){float g2=dot(c,vec3(.2126,.7152,.0722));c=vec3(g2);}}c=c*(1.-E.x*.3)+E.x*.1;
 c=clamp(c,0.,1.);if(CVon>.5){c=vec3(texture2D(CV,vec2(c.r,.5)).r,texture2D(CV,vec2(c.g,.5)).g,texture2D(CV,vec2(c.b,.5)).b);}c*=1.-P.w*.28*(.5+.5*sin(u.y*sz.y*1.5));float al=s.a*ka;if(K.w>1.5){gl_FragColor=vec4(vec3(ka),1.);return;}gl_FragColor=vec4(clamp(c,0.,1.)*al,al);}`;
@@ -929,7 +950,7 @@ const toMain=o=>{const n=D({...cl(o)});delete n.st;if(!(n.kf&&n.kf.length)){n.sc
 const toLayer=(o,lane)=>{const n=D({...cl(o)});n.st=t;if(o.st===undefined){n.sc=.5;n.py=-.2}n.lane=lane;n.tr={type:'none',d:.6};n.kf=n.kf||[];return n};
 function addColor(col){snap();insertMain(D({url:null,name:'Colour',dur:60,in:0,out:2,sp:1,vol:1,col,f:{b:100,c:100,s:100,x:''}}));tmode='main';kfT=false;tab='trim';chg()}
 function tObj(){if(kfT&&texts[selT])return texts[selT];if(tmode=='ov'&&ovs[selO])return ovs[selO];if(tmode=='mus'&&mtr[selM])return mtr[selM];if(tmode=='sfx'&&sfx[selS])return sfx[selS];return tmode=='main'?clips[sel]:null}
-function copyIt(){const o=tObj();if(!o)return toast('Select a layer first');const k=kfT?'t':tmode=='ov'?'o':tmode=='mus'?'u':tmode=='sfx'?'s':'m';CLIP={k,o:cl(o)};toast('Copied. Move the yellow line and tap Paste.')}
+function copyIt(){const o=tObj();if(!o)return toast('Select a layer first');const k=kfT?'t':tmode=='ov'?'o':tmode=='mus'?'u':tmode=='sfx'?'s':'m';CLIP={k,o:cl(o)};toast('Copied. Move the playhead and tap Paste.')}
 function pasteIt(){if(!CLIP)return toast('Copy something first');snap();const{k,o}=CLIP,n=cl(o);
 if(k=='t'){const d=n.e-n.s;n.s=t;n.e=t+d;texts.push(n);selT=texts.length-1;kfT=true;tab='text'}
 else if(k=='o'){n.st=t;ovs.push(n);selO=ovs.length-1;tmode='ov';kfT=false}
@@ -939,15 +960,15 @@ else{const m=o.st!==undefined?toMain(o):n;insertMain(D({...m,tr:{type:'none',d:.
 chg()}
 $('#cpy').onclick=copyIt;$('#pst').onclick=pasteIt;
 function dupMenu(){const o=tObj();if(!o)return;if(kfT||tmode=='mus'||tmode=='sfx'){copyIt();if(kfT)o.s;const n=cl(o);if(kfT){snap();const d=n.e-n.s;n.s=o.s+.5;n.e=n.s+d;texts.push(n);selT=texts.length-1}else if(tmode=='mus'){snap();n.st=o.st+o.dur;mtr.push(n);selM=mtr.length-1;mus=n}else{snap();n.st=o.st+.3;sfx.push(n);selS=sfx.length-1}chg();return}
-const lanes=[...new Set(ovs.map(q=>q.lane||0))].sort();$('#mo').hidden=false;$('#mb').innerHTML=`<div style="font-size:16px;font-weight:700;margin-bottom:6px">Duplicate to…</div><div class="chips" style="flex-direction:column;align-items:stretch"><button data-dp="main">Main track (at the yellow line)</button><button data-dp="new">New layer</button>${lanes.map(l=>`<button data-dp="lane${l}">Existing layer ${l+1}</button>`).join('')}<button id="cl">Cancel</button></div>`}
+const lanes=[...new Set(ovs.map(q=>q.lane||0))].sort();$('#mo').hidden=false;$('#mb').innerHTML=`<div style="font-size:16px;font-weight:700;margin-bottom:6px">Duplicate to…</div><div class="chips" style="flex-direction:column;align-items:stretch"><button data-dp="main">Main track (at the current position)</button><button data-dp="new">New layer</button>${lanes.map(l=>`<button data-dp="lane${l}">Existing layer ${l+1}</button>`).join('')}<button id="cl">Cancel</button></div>`}
 $('#mb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.dataset.dp)return;const o=tObj(),k=b.dataset.dp;$('#mo').hidden=true;if(!o)return;snap();
 if(k=='main')insertMain(toMain(o));else{const NL=Math.max(0,...ovs.map(q=>(q.lane||0)+1)),lane=k=='new'?NL:+k.slice(4);ovs.push(toLayer(o,lane));selO=ovs.length-1;tmode='ov';kfT=false}chg()});
 $('#du').onclick=dupMenu;
 $('#sp').onclick=()=>{const o=tObj();if(!o)return;if(tmode=='sfx'||tmode=='vfx')return toast('This layer can’t be split. Trim it instead.');
-if(kfT){const x=texts[selT],l=t-x.s;if(l<.2||l>x.e-x.s-.2)return toast('Move the yellow line inside the text');snap();const[a,b]=splitObj(x,l);texts.splice(selT,1,a,b);selT++;chg();return}
-if(tmode=='mus'){const m=mtr[selM],l=t-m.st;if(l<.2||l>m.dur-.2)return toast('Move the yellow line inside the music bar');snap();const a=cl(m),b=cl(m);a.dur=l;b.in=(m.in||0)+l;b.dur=m.dur-l;b.st=m.st+l;mtr.splice(selM,1,a,b);selM++;mus=mtr[selM];chg();return}
-if(tmode=='ov'){const l=t-o.st;if(l<.1||l>len(o)-.1)return toast('Move the yellow line inside the overlay');snap();const[a,b]=splitObj(o,l);ovs.splice(selO,1,a,b);selO++;chg();return}
-const p=at(t),c=clips[p.i];if(t>total()||p.l<.1||p.l>len(c)-.1)return toast('Move the yellow line inside a clip');snap();const[a,b]=splitObj(c,p.l);clips.splice(p.i,1,a,b);sel=p.i+1;chg()};
+if(kfT){const x=texts[selT],l=t-x.s;if(l<.2||l>x.e-x.s-.2)return toast('Move the playhead inside the text');snap();const[a,b]=splitObj(x,l);texts.splice(selT,1,a,b);selT++;chg();return}
+if(tmode=='mus'){const m=mtr[selM],l=t-m.st;if(l<.2||l>m.dur-.2)return toast('Move the playhead inside the music bar');snap();const a=cl(m),b=cl(m);a.dur=l;b.in=(m.in||0)+l;b.dur=m.dur-l;b.st=m.st+l;mtr.splice(selM,1,a,b);selM++;mus=mtr[selM];chg();return}
+if(tmode=='ov'){const l=t-o.st;if(l<.1||l>len(o)-.1)return toast('Move the playhead inside the overlay');snap();const[a,b]=splitObj(o,l);ovs.splice(selO,1,a,b);selO++;chg();return}
+const p=at(t),c=clips[p.i];if(t>total()||p.l<.1||p.l>len(c)-.1)return toast('Move the playhead inside a clip');snap();const[a,b]=splitObj(c,p.l);clips.splice(p.i,1,a,b);sel=p.i+1;chg()};
 $('#de').onclick=()=>{snap();if(kfT&&texts[selT]){texts.splice(selT,1);selT=-1;kfT=false;tmode='main'}else if(tmode=='ov'&&ovs[selO]){ovs.splice(selO,1);selO=-1;tmode='main'}else if(tmode=='mus'&&mtr[selM]){mtr.splice(selM,1);selM=0;mus=mtr[0]||null;tmode='main'}else if(tmode=='sfx'&&sfx[selS]){sfx.splice(selS,1);selS=-1;tmode='main'}else if(clips.length&&clips[sel])clips.splice(sel,1);chg()};
 // ---- timeline: lanes, handles, long-press menu ----
 const mb2=m=>(m.beats||[]).filter(b=>b>=(m.in||0)&&b<(m.in||0)+m.dur).map(b=>b-(m.in||0));
@@ -963,7 +984,7 @@ const xr=$('#xr');xr.style.top=(ym+28)+'px';xr.innerHTML=texts.map((x,i)=>{const
 $('#in').style.height=(ym+28+32)+'px'}
 const curObj0=(k,i)=>k=='o'?ovs[i]:k=='t'?texts[i]:k=='m'?mtr[i]:k=='s'?sfx[i]:clips[i];
 let dk=null,lpT=null;
-function showCtx(k,i,x,y){const m=$('#ctx'),B=[];if(k=='o')B.push(['main','Add to main track (yellow line)']);B.push(['copy','Copy']);if(k=='m')B.push(['split','Split at yellow line']);B.push(['dup','Duplicate…']);if(k!='s'&&k!='c'){B.push(['up','Layer up']);B.push(['down','Layer down'])}B.push(['del','Delete']);
+function showCtx(k,i,x,y){const m=$('#ctx'),B=[];if(k=='o')B.push(['main','Add to main track (current position)']);B.push(['copy','Copy']);if(k=='m')B.push(['split','Split at current position']);B.push(['dup','Duplicate…']);if(k!='s'&&k!='c'){B.push(['up','Layer up']);B.push(['down','Layer down'])}B.push(['del','Delete']);
 m.innerHTML=B.map(([a,l])=>`<button data-cx="${a}">${l}</button>`).join('');m.hidden=false;m.style.left=Math.min(innerWidth-190,Math.max(8,x-90))+'px';m.style.top=Math.max(60,y-40-B.length*34)+'px'}
 $('#ctx').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.cx;$('#ctx').hidden=true;
 if(a=='main'){const o=ovs[selO];if(!o)return;snap();const n=toMain(o);ovs.splice(selO,1);selO=-1;insertMain(n);tmode='main';kfT=false;chg()}
@@ -1049,7 +1070,7 @@ nc.push(D({url:it.url,mid:it.mid,img:it.img,name:it.name,dur:it.dur,in:0,out:it.
 clips=nc;sel=0;tmode='main';kfT=false;fit='fill';t=0;tab='bt';chg();toast('Beat edit ready: '+nc.length+' clips')}
 function MUSP(){const m=mtr[selM];let h=`<div class="chips"><button class="ac" id="am">♪ Import music</button>${m?'<button id="dm">Remove</button><button id="msp">Split</button>':''}<button id="asf">+ Own sound</button></div>`;
 if(mtr.length>1)h+=`<div class="chips">${mtr.map((q,i)=>`<button data-um="${i}" class="${i==selM&&tmode=='mus'?'on':''}">♪ ${i+1}</button>`).join('')}</div>`;
-if(m&&tmode!='sfx')h+=`<p class="mu">${esc(m.name)} · ${m.dur.toFixed(1)}s</p>`+rg('mvo','Volume',0,2,.05,m.vol,pc)+rg('mdk','Ducking',0,90,1,m.duck,q=>q+'%')+rg('mst','Start',0,Math.max(projEnd()+10,1),.1,m.st,s1)+'<p class="mu">Select the music bar, then drag its green ends to trim, or move the yellow line and tap Split.</p>';
+if(m&&tmode!='sfx')h+=`<p class="mu">${esc(m.name)} · ${m.dur.toFixed(1)}s</p>`+rg('mvo','Volume',0,2,.05,m.vol,pc)+rg('mdk','Ducking',0,90,1,m.duck,q=>q+'%')+rg('mst','Start',0,Math.max(projEnd()+10,1),.1,m.st,s1)+'<p class="mu">Select the music bar, then drag its green ends to trim, or move the playhead and tap Split.</p>';
 const s=sfx[selS];if(tmode=='sfx'&&s)h+=`<p class="mu">Sound effect: ${esc(s.name)}</p>`+rg('svo','SFX volume',0,2,.05,s.vol,pc)+rg('sst','Start',0,Math.max(projEnd()+10,1),.1,s.st,s1);
 return h+`<b style="font-size:13px">Create music</b><div class="chips">${Object.entries(MGS).map(([k,S])=>`<button data-gm="${k}">${S.n}</button>`).join('')}</div><div class="chips">${[15,30,60].map(n=>`<button data-gl="${n}" class="${GLEN==n?'on':''}">${n}s</button>`).join('')}</div><b style="font-size:13px">Sound effects</b><div class="chips">${SFXL.map(([k,l])=>`<button data-sf="${k}">${l}</button>`).join('')}</div>`}
 // ---- text: zoom, spheres ----
@@ -1157,7 +1178,7 @@ for(let y=0;y<h;y++)for(let x=0;x<w;x++){let p=st.m[Math.min(mh-1,y*mh/h|0)*mw+M
 function CUTP(c){const co=c.co||(c.co={on:0,inv:0,soft:2});return `<div class="chips"><button id="coon" class="${co.on?'on':''}">Cutout ${co.on?'on':'off'}</button><button data-coi="1" class="${co.inv?'on':''}">Invert</button></div>`+rg('cos','Edge softness',0,10,1,co.soft||0)+`<p class="mu">Status: ${SEGST=='ready'?'ready':SEGST=='loading'?'loading…':SEGST=='fail'?'couldn’t load (needs internet)':'not loaded yet'}. Cutout finds people in the picture. For a green or blue screen use the Chroma tab, which works offline. Then pick a Background.</p>`}
 // ---- panel builders ----
 const TRIMP=c=>(tmode=='main'?'<div class="chips"><button data-mv="-1">◀ Move earlier</button><button data-mv="1">Move later ▶</button></div>':'')+rg('in','Start',0,c.dur,.05,c.in,s2)+rg('out','End',0,c.dur,.05,c.out,s2)+(c.url?`<p class="mu">${esc(c.name)}. Tip: select the clip and drag its green ends in the timeline to trim.</p>`:`<div class="rw"><span>Colour</span>${SPH('cc',c.col,()=>cur().col,v=>{cur().col=v})}</div>`+SWR());
-const TFP=c=>{const q=kv(c,lt(c));return rg('op','Opacity',0,100,1,Math.round(q.o*100),x=>x+'%')+rg('scl','Scale',.1,5,.05,q.s,x=>(+x).toFixed(2)+'x')+rg('px','Move X',-1,1,.01,q.x,pc)+rg('py','Move Y',-1,1,.01,q.y,pc)+rg('rt','Rotate',-180,180,1,q.r,x=>x+'°')+`<p class="mu">${c.kf.length?'Keyframes on: changes are saved at the yellow line.':'Add keyframes in the Keys tab to animate these.'}</p>`};
+const TFP=c=>{const q=kv(c,lt(c));return rg('op','Opacity',0,100,1,Math.round(q.o*100),x=>x+'%')+rg('scl','Scale',.1,5,.05,q.s,x=>(+x).toFixed(2)+'x')+rg('px','Move X',-1,1,.01,q.x,pc)+rg('py','Move Y',-1,1,.01,q.y,pc)+rg('rt','Rotate',-180,180,1,q.r,x=>x+'°')+`<p class="mu">${c.kf.length?'Keyframes on: changes are saved at the current position.':'Add keyframes in the Keys tab to animate these.'}</p>`};
 const TRP0=c=>(tmode=='ov'||sel==0)?'<p class="mu">Select the second clip or a later one. A transition plays between the previous clip and the selected clip.</p>':`<div class="chips">${TRL.map(([k,l])=>`<button data-tr="${k}" class="${c.tr.type==k?'on':''}">${l}</button>`).join('')}</div>`+rg('trd','Length',.2,2,.1,c.tr.d,s1)+'<p class="mu">A preview plays when you pick one.</p>';
 const OVP=()=>{const o=ovs[selO];return `<div class="chips"><button class="ac" id="ao">Add overlay</button>${o?'<button id="do">Delete layer</button>':''}</div>`+(o?rg('ost','Start',0,Math.max(projEnd()+10,1),.1,o.st,s1)+'<p class="mu">Drag the overlay on the preview. Long-press its bar for more options, including Add to main track.</p>':'<p class="mu">Add a video or photo to place on top of the main video.</p>')};
 const CKP0=c=>{const k=c.ck;return `<div class="chips"><button data-ck="1" class="${k.on?'on':''}">Chroma key ${k.on?'on':'off'}</button><button data-cp="#00ff00">Green</button><button data-cp="#0000ff">Blue</button>${SPH('occ',k.col,()=>cur().ck.col,v=>{cur().ck.col=v;cur().ck.on=1})}</div>`+rg('ocs','Similarity',0,100,1,k.sim)+rg('ocm','Smooth',0,50,1,k.sm)+'<p class="mu">Removes the chosen colour from the selected video or overlay.</p>'};
@@ -1357,7 +1378,7 @@ $('#mb').addEventListener('click',async e=>{const b=e.target.closest('button');i
 function snapT(ns,q){const th=9/PPS,C=[t,0,projEnd()];ovs.forEach(o=>{if(o!==q.o)C.push(o.st,o.st+len(o))});texts.forEach(x=>{if(x!==q.o)C.push(x.s,x.e)});mtr.forEach(m=>{if(m!==q.o)C.push(m.st,m.st+m.dur)});let o0=0;clips.forEach(c=>{C.push(o0);o0+=len(c)});C.push(o0);
 const d=q.k=='t'?q.d:(q.k=='m'||q.k=='v')?q.o.dur:q.k=='s'?0:len(q.o);let best=null,bd=th;for(const c of C){let e=Math.abs(ns-c);if(e<bd){bd=e;best=c}e=Math.abs(ns+d-c);if(e<bd){bd=e;best=c-d}}return best==null?ns:Math.max(0,best)}
 // ---- freeze frame and voice-over ----
-async function freeze(){const p=at(t),c=clips[p.i];if(tmode!='main'||!c||!isV(c)||t>total()||p.l<.15||p.l>len(c)-.15)return toast('Select a main video and put the yellow line inside it');if(!v.videoWidth)return toast('Wait for the video to load');snap();const can=document.createElement('canvas');can.width=v.videoWidth;can.height=v.videoHeight;can.getContext('2d').drawImage(v,0,0);
+async function freeze(){const p=at(t),c=clips[p.i];if(tmode!='main'||!c||!isV(c)||t>total()||p.l<.15||p.l>len(c)-.15)return toast('Select a main video and put the playhead inside it');if(!v.videoWidth)return toast('Wait for the video to load');snap();const can=document.createElement('canvas');can.width=v.videoWidth;can.height=v.videoHeight;can.getContext('2d').drawImage(v,0,0);
 const blob=await new Promise(r=>can.toBlob(r,'image/jpeg',.92));const f=new File([blob],'Freeze.jpg',{type:'image/jpeg'}),url=URL.createObjectURL(f),[a,b]=splitObj(c,p.l),fr=D({url,mid:keep(f),name:'Freeze',img:true,dur:60,in:0,out:2,sp:1,vol:0,f:{b:100,c:100,s:100,x:''}});clips.splice(p.i,1,a,fr,b);sel=p.i+1;tmode='main';kfT=false;chg();toast('Freeze frame added')}
 $('#frz').onclick=freeze;
 let VO=null;const setVo=()=>{const b=$('#vo');if(b){b.innerHTML=ico(VO?'stop':'mic')+'<span>'+(VO?'Stop':'Voice')+'</span>';b.classList.toggle('rec',!!VO)}};
@@ -1534,14 +1555,14 @@ texts.forEach((x,i)=>h+=row(kfT&&selT==i,'Text '+((x.lane||0)+1)+' · '+x.txt.sp
 mtr.forEach((m,i)=>h+=row(tmode=='mus'&&selM==i,'♪ Track '+((m.lane||0)+1)+' · '+m.name,'u'+i,m,1));sfx.forEach((s,i)=>h+=row(tmode=='sfx'&&selS==i,'SFX · '+s.name,'s'+i,s,1));return h+'</div>'+(h.indexOf('lyr')<0?'<p class="mu">Nothing here yet. Use the buttons above to add a layer.</p>':'')}
 $('#pn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='alv'){NEWL=1;$('#fo').click()}else if(b.id=='alt'){snap();const x=newText(t);x.lane=Math.max(0,...texts.map(q=>(q.lane||0)+1));texts.push(x);selT=texts.length-1;kfT=true;tab='text';chg()}else if(b.id=='alm'){NEWL=1;$('#fm').click()}else if(b.id=='alx'){tab='vfx';ui();panel()}});
 // ---- copy, paste, duplicate, delete with every layer type ----
-function copyIt(){const o=tObj();if(!o)return toast('Select a layer first');const k=kfT?'t':tmode=='ov'?'o':tmode=='mus'?'u':tmode=='sfx'?'s':tmode=='vfx'?'v':'m';CLIP={k,o:cl(o)};toast('Copied. Move the yellow line and tap Paste.')}
+function copyIt(){const o=tObj();if(!o)return toast('Select a layer first');const k=kfT?'t':tmode=='ov'?'o':tmode=='mus'?'u':tmode=='sfx'?'s':tmode=='vfx'?'v':'m';CLIP={k,o:cl(o)};toast('Copied. Move the playhead and tap Paste.')}
 function pasteIt(){if(!CLIP)return toast('Copy something first');snap();const{k,o}=CLIP,n=cl(o);
 if(k=='t'){const d=n.e-n.s;n.s=t;n.e=t+d;n.lane=-1;texts.push(n);selT=texts.length-1;kfT=true;tab='text'}else if(k=='o'){n.st=t;n.lane=-1;ovs.push(n);selO=ovs.length-1;tmode='ov';kfT=false}
 else if(k=='u'){n.st=t;n.lane=-1;mtr.push(n);selM=mtr.length-1;mus=n;tmode='mus';kfT=false}else if(k=='s'){n.st=t;sfx.push(n);selS=sfx.length-1;tmode='sfx';kfT=false}else if(k=='v'){n.st=t;n.lane=-1;fxl.push(n);selV=fxl.length-1;tmode='vfx';kfT=false}
 else{const m=o.st!==undefined?toMain(o):n;insertMain(D({...m,tr:{type:'none',d:.6}}));tmode='main';kfT=false}chg()}
 $('#cpy').onclick=copyIt;$('#pst').onclick=pasteIt;
 function dupMenu(){const o=tObj();if(!o)return;if(kfT||tmode=='mus'||tmode=='sfx'||tmode=='vfx'){const n=cl(o);snap();if(kfT){const d=n.e-n.s;n.s=o.e+.1;n.e=n.s+d;n.lane=-1;texts.push(n);selT=texts.length-1}else if(tmode=='mus'){n.st=o.st+o.dur;n.lane=-1;mtr.push(n);selM=mtr.length-1;mus=n}else if(tmode=='vfx'){n.st=o.st+o.dur;n.lane=-1;fxl.push(n);selV=fxl.length-1}else{n.st=o.st+.3;sfx.push(n);selS=sfx.length-1}chg();return}
-const lanes=[...new Set(ovs.map(q=>q.lane||0))].sort();$('#mo').hidden=false;$('#mb').innerHTML=`<div style="font-size:16px;font-weight:700;margin-bottom:6px">Duplicate to…</div><div class="chips" style="flex-direction:column;align-items:stretch"><button data-dp="main">Main track (at the yellow line)</button><button data-dp="new">New layer</button>${lanes.map(l=>`<button data-dp="lane${l}">Existing layer ${l+1}</button>`).join('')}<button id="cl">Cancel</button></div>`}
+const lanes=[...new Set(ovs.map(q=>q.lane||0))].sort();$('#mo').hidden=false;$('#mb').innerHTML=`<div style="font-size:16px;font-weight:700;margin-bottom:6px">Duplicate to…</div><div class="chips" style="flex-direction:column;align-items:stretch"><button data-dp="main">Main track (at the current position)</button><button data-dp="new">New layer</button>${lanes.map(l=>`<button data-dp="lane${l}">Existing layer ${l+1}</button>`).join('')}<button id="cl">Cancel</button></div>`}
 $('#du').onclick=dupMenu;
 $('#de').onclick=()=>{snap();if(kfT&&texts[selT]){texts.splice(selT,1);selT=-1;kfT=false;tmode='main'}else if(tmode=='ov'&&ovs[selO]){ovs.splice(selO,1);selO=-1;tmode='main'}else if(tmode=='mus'&&mtr[selM]){mtr.splice(selM,1);selM=0;mus=mtr[0]||null;tmode='main'}else if(tmode=='sfx'&&sfx[selS]){sfx.splice(selS,1);selS=-1;tmode='main'}else if(tmode=='vfx'&&fxl[selV]){fxl.splice(selV,1);selV=-1;tmode='main'}else if(tmode=='main'&&clips.length&&clips[sel])clips.splice(sel,1);chg()};
 function tabsFor(){const V=['tf','kf','an','tr','fx','ck','cut','mk','cr','cg','fil','ln','vol','speed','trim'],g=['ov','text','stk','vfx','col','bgd','mus','bt','ai','cvs'];if(kfT&&texts[selT])return['lay','text','kf','an',...g.filter(k=>k!='text')];if(tmode=='vfx')return['lay','vfx',...g.filter(k=>k!='vfx')];if(tmode=='mus'||tmode=='sfx')return['lay','mus',...g.filter(k=>k!='mus')];if(tmode=='ov')return['lay',...V.filter(k=>k!='tr'),...g];return['lay',...V,...g]}
@@ -1566,7 +1587,7 @@ shock:(g,W,H,τ,o)=>{const per=1.4/o.spd,p=(τ%per)/per,r=p*Math.hypot(W,H)*.55;
 glitchbars:(g,W,H,τ,o)=>{const f=Math.floor(τ*10*o.spd),n=3+Math.round(o.amt/12);for(let i=0;i<n;i++){const r=hsh(f*7+i);if(r<.45)continue;const y=hsh(f*3+i+1)*H,h=(4+hsh(f+i)*26)*(W/540)*o.sz,x=(hsh(f+i*5)-.5)*40;g.fillStyle=['#ff2d6f','#22d3ee','#ffffff'][i%3];g.globalAlpha=.35;g.fillRect(x,y,W,h)}g.globalAlpha=1}};
 function drawVfx(W,H){for(const f of fxl){if(f.hid||t<f.st||t>=f.st+f.dur)continue;const τ=t-f.st,env=Math.min(1,τ/.35,(f.dur-τ)/.35);cx.save();cx.globalAlpha=Math.max(0,env);try{VX[f.type](cx,W,H,τ,f)}catch(_){}cx.restore()}}
 function addVfx(type){snap();const n=(VXL.find(a=>a[0]==type)||[0,type])[1];fxl.push({type,name:n,st:t,dur:4,amt:60,spd:1,sz:1,col:'#ffffff',lane:-1,hid:0});selV=fxl.length-1;tmode='vfx';kfT=false;tab='vfx';chg();toast(n+' added. Drag its green bar to move it.')}
-function VXP(){const f=fxl[selV];let h=TG(VXL.map(([k,l])=>TILE(`data-vx="${k}"`,'vx|'+k,l,tmode=='vfx'&&f&&f.type==k)).join(''));if(tmode=='vfx'&&f)h+=`<b class="sec">${esc(f.name)}</b>`+rg('vxa','Amount',5,100,1,f.amt)+rg('vxs','Speed',.3,3,.1,f.spd,x=>(+x).toFixed(1)+'x')+rg('vxz','Size',.4,3,.1,f.sz,x=>(+x).toFixed(1)+'x')+`<div class="rw"><span>Colour</span>${SPH('vxc',f.col,()=>(fxl[selV]||{}).col||'#ffffff',v=>{if(fxl[selV])fxl[selV].col=v})}</div><p class="mu">Drag the bar on the timeline to move it, drag its green ends to change the length.</p>`;else h+='<p class="mu">Tap a motion effect to add it at the yellow line.</p>';return h}
+function VXP(){const f=fxl[selV];let h=TG(VXL.map(([k,l])=>TILE(`data-vx="${k}"`,'vx|'+k,l,tmode=='vfx'&&f&&f.type==k)).join(''));if(tmode=='vfx'&&f)h+=`<b class="sec">${esc(f.name)}</b>`+rg('vxa','Amount',5,100,1,f.amt)+rg('vxs','Speed',.3,3,.1,f.spd,x=>(+x).toFixed(1)+'x')+rg('vxz','Size',.4,3,.1,f.sz,x=>(+x).toFixed(1)+'x')+`<div class="rw"><span>Colour</span>${SPH('vxc',f.col,()=>(fxl[selV]||{}).col||'#ffffff',v=>{if(fxl[selV])fxl[selV].col=v})}</div><p class="mu">Drag the bar on the timeline to move it, drag its green ends to change the length.</p>`;else h+='<p class="mu">Tap a motion effect to add it at the current position.</p>';return h}
 TD.vx=(g,w,h,a,b,τ)=>{sampleNow();g.fillStyle='#121722';g.fillRect(0,0,w,h);g.globalAlpha=.55;g.drawImage(SAMP,0,0,w,h);g.globalAlpha=1;try{VX[a](g,w,h,τ%6+.5,{amt:55,spd:1,sz:1.1,col:'#ffffff'})}catch(_){}};ANIMK.add('vx');
 $('#pn').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.vx)addVfx(b.dataset.vx)});
 $('#pn').addEventListener('input',e=>{const i=e.target.id,f=fxl[selV];if(f&&(i=='vxa'||i=='vxs'||i=='vxz'))f[i=='vxa'?'amt':i=='vxs'?'spd':'sz']=+e.target.value});
@@ -1577,7 +1598,7 @@ if(k==' '){e.preventDefault();playing?pause():play()}else if(k=='delete'||k=='ba
 Object.assign(LM,{'Pick':'eyedrop','Auto':'sparkle','Matte':'mask','Video layer':'video','Text layer':'text','Music layer':'music','Motion layer':'motion','Tap tempo':'beat','Mark beat here':'key','Reset marks':'reset','Create AI cut':'sparkle','Create again':'reset','Shuffle':'reset','Undo AI cut':'undo','Use main video':'video','Choose video':'plus','×2':'plus','÷2':'minus'});
 function MUSP(){const m=mtr[selM];let h=`<div class="chips"><button class="ac" id="am">♪ Import music</button>${m?'<button id="dm">Remove</button><button id="msp">Split</button>':''}<button id="asf">+ Own sound</button></div>`;
 if(mtr.length>1)h+=`<div class="chips">${mtr.map((q,i)=>`<button data-um="${i}" class="${i==selM&&tmode=='mus'?'on':''}">♪ ${i+1}</button>`).join('')}</div>`;
-if(m&&tmode!='sfx')h+=`<p class="mu">${esc(m.name)} · ${m.dur.toFixed(1)}s · track ${(m.lane||0)+1}</p>`+rg('mvo','Volume',0,2,.05,m.vol,pc)+rg('mdk','Ducking',0,90,1,m.duck||0,q=>q+'%')+rg('mfi','Fade in',0,8,.1,m.fi||0,s1)+rg('mfo','Fade out',0,8,.1,m.fo||0,s1)+rg('mst','Start',0,Math.max(projEnd()+10,1),.1,m.st,s1)+'<p class="mu">The waveform shows the loud parts, and the yellow line marks the loudest peak. Every music track plays together, each with its own volume, ducking and fades. Drag the green ends to trim.</p>';
+if(m&&tmode!='sfx')h+=`<p class="mu">${esc(m.name)} · ${m.dur.toFixed(1)}s · track ${(m.lane||0)+1}</p>`+rg('mvo','Volume',0,2,.05,m.vol,pc)+rg('mdk','Ducking',0,90,1,m.duck||0,q=>q+'%')+rg('mfi','Fade in',0,8,.1,m.fi||0,s1)+rg('mfo','Fade out',0,8,.1,m.fo||0,s1)+rg('mst','Start',0,Math.max(projEnd()+10,1),.1,m.st,s1)+'<p class="mu">The waveform shows the loud parts, and the playhead marks the loudest peak. Every music track plays together, each with its own volume, ducking and fades. Drag the green ends to trim.</p>';
 const s=sfx[selS];if(tmode=='sfx'&&s)h+=`<p class="mu">Sound effect: ${esc(s.name)}</p>`+rg('svo','SFX volume',0,2,.05,s.vol,pc)+rg('sst','Start',0,Math.max(projEnd()+10,1),.1,s.st,s1);
 return h+`<b class="sec">Create music</b><div class="chips">${Object.entries(MGS).map(([k,S])=>`<button data-gm="${k}">${S.n}</button>`).join('')}</div><div class="chips">${[15,30,60].map(n=>`<button data-gl="${n}" class="${GLEN==n?'on':''}">${n}s</button>`).join('')}</div><b class="sec">Sound effects</b><div class="chips">${SFXL.map(([k,l])=>`<button data-sf="${k}">${l}</button>`).join('')}</div>`}
 $('#pn').addEventListener('input',e=>{const i=e.target.id,m=mtr[selM];if(m&&(i=='mfi'||i=='mfo'))m[i=='mfi'?'fi':'fo']=+e.target.value});
@@ -1614,12 +1635,12 @@ if(!G){try{const g=gcv.getContext('webgl',{premultipliedAlpha:true,preserveDrawi
 gp=g.createProgram();g.attachShader(gp,mk(g.VERTEX_SHADER,VS));g.attachShader(gp,mk(g.FRAGMENT_SHADER,FSH));g.linkProgram(gp);if(!g.getProgramParameter(gp,g.LINK_STATUS))throw 0;g.useProgram(gp);
 const bf=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,bf);g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);const al=g.getAttribLocation(gp,'p');g.enableVertexAttribArray(al);g.vertexAttribPointer(al,2,g.FLOAT,false,0,0);
 const mkT=u=>{g.activeTexture(g.TEXTURE0+u);const tx=g.createTexture();g.bindTexture(g.TEXTURE_2D,tx);[[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR]].forEach(([k,x])=>g.texParameteri(g.TEXTURE_2D,k,x));return tx};
-tx0=mkT(0);tx1=mkT(1);g.activeTexture(g.TEXTURE0);const L=n=>g.getUniformLocation(gp,n);gU={px:L('px'),A:L('A'),B:L('B'),C:L('Cc'),E:L('E'),H:L('H[0]'),CVon:L('CVon'),P:L('P'),TM:L('TM'),sz:L('sz'),K:L('K'),KP:L('KP'),GS:L('GS'),GM:L('GM'),GHi:L('GHi'),GGl:L('GGl'),BW:L('BW')};
+tx0=mkT(0);tx1=mkT(1);g.activeTexture(g.TEXTURE0);const L=n=>g.getUniformLocation(gp,n);gU={px:L('px'),A:L('A'),B:L('B'),C:L('Cc'),E:L('E'),H:L('H[0]'),CVon:L('CVon'),P:L('P'),TM:L('TM'),sz:L('sz'),K:L('K'),KP:L('KP'),GS:L('GS'),GM:L('GM'),GHi:L('GHi'),GGl:L('GGl'),BW:L('BW'),PK:L('PK[0]'),PA:L('PA[0]')};
 g.uniform1i(L('T'),0);g.uniform1i(L('CV'),1);g.uniform1fv(L('HC[0]'),new Float32Array([0,30,60,120,180,240,275,320].map(x=>x/360)));G=g;if(main)GG=g}catch(e){G=false;if(main)GG=false;return null}}
 try{const g=G;if(gcv.width!==w||gcv.height!==h){gcv.width=w;gcv.height=h}g.viewport(0,0,w,h);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);const q=c.g||Gd(),f=c.f,d=100;g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,tx0);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,S);
 const cvon=!!(q.cv&&!q.cvOff&&!cvIdent(q.cv));if(cvon){let lut=CVL.get(q.cv);if(!lut){lut=lutOf(q.cv);CVL.set(q.cv,lut)}g.activeTexture(g.TEXTURE1);g.bindTexture(g.TEXTURE_2D,tx1);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,256,1,0,g.RGBA,g.UNSIGNED_BYTE,lut);g.activeTexture(g.TEXTURE0)}
 g.uniform1f(gU.CVon,cvon?1:0);g.uniform4f(gU.P,fp[0],fp[1],fp[2],fp[3]);g.uniform1f(gU.TM,performance.now()/1000%100);g.uniform2f(gU.sz,w,h);g.uniform2f(gU.px,1/w,1/h);
-g.uniform4f(gU.A,q.ex/d,q.ct/d,q.hl/d,f.b/100*br);g.uniform4f(gU.B,q.sh/d,q.wh/d,q.bk/d,f.c/100);g.uniform4f(gU.C,q.tp/d,q.tn/d,q.vb/d,q.sa/d);g.uniform4f(gU.E,q.fd/d,q.cl/d,q.sp/d,f.s/100);g.uniform3fv(gU.H,q.mixOff?new Float32Array(24):new Float32Array(q.hsl.flat().map(x=>x/d)));
+g.uniform4f(gU.A,q.ex/d,q.ct/d,q.hl/d,f.b/100*br);g.uniform4f(gU.B,q.sh/d,q.wh/d,q.bk/d,f.c/100);g.uniform4f(gU.C,q.tp/d,q.tn/d,q.vb/d,q.sa/d);g.uniform4f(gU.E,q.fd/d,q.cl/d,q.sp/d,f.s/100);g.uniform3fv(gU.H,q.mixOff?new Float32Array(24):new Float32Array(q.hsl.flat().map(x=>x/d)));{const pk=q.mixOff?[]:(q.pk||[]),A4=new Float32Array(24),A3=new Float32Array(18);pk.slice(0,6).forEach((o,i)=>{A4.set([o.c[0],o.c[1],o.c[2],1],i*4);A3.set(o.a.map(x=>x/100),i*3)});g.uniform4fv(gU.PK,A4);g.uniform3fv(gU.PA,A3)}
 const ck=c.ck||{},kc=parseInt((ck.col||'#00ff00').slice(1),16);g.uniform4f(gU.K,(kc>>16&255)/255,(kc>>8&255)/255,(kc&255)/255,ck.on?(ck.matte?2:1):0);g.uniform3f(gU.KP,(ck.sim??35)*.006,(ck.sm??15)*.008,(ck.spill??40)/100);gwSet(g,gU,q);
 g.drawArrays(g.TRIANGLE_STRIP,0,4);return gcv}catch(e){return null}}}
 const gradeM=mkGrade(true),gradeT=mkGrade(false);function grade(S,sw,sh,w,h,c,br,fp){return gradeM(S,sw,sh,w,h,c,br,fp)}
@@ -1676,7 +1697,7 @@ Object.assign(LM,{'Reverse':'reverse','Clear':'trash','Make grid':'collage','Sav
 const srcT=(c,l)=>c.rev?c.out-l*(c.sp||1):c.in+l*(c.sp||1);
 // ---- fewer GPU passes: only grade a layer when it really has a look applied ----
 const GFX=new Set(['rgb','glitch','vhs','mosaic']);
-function needsGrade(c,fxn){const q=c.g||{},f=c.f||{};if(c.ck&&c.ck.on)return true;if(GFX.has(fxn))return true;if((f.b||100)!=100||(f.c||100)!=100||(f.s||100)!=100||(c.iso||100)!=100||c.shut)return true;for(const k of['ex','ct','hl','sh','wh','bk','tp','tn','vb','sa','fd','cl','sp'])if(q[k])return true;if(q.hsl&&q.hsl.some(a=>a[0]||a[1]||a[2]))return true;if(q.cv&&!cvIdent(q.cv))return true;return false}
+function needsGrade(c,fxn){const q=c.g||{},f=c.f||{};if(c.ck&&c.ck.on)return true;if(GFX.has(fxn))return true;if((f.b||100)!=100||(f.c||100)!=100||(f.s||100)!=100||(c.iso||100)!=100||c.shut)return true;for(const k of['ex','ct','hl','sh','wh','bk','tp','tn','vb','sa','fd','cl','sp'])if(q[k])return true;if(q.hsl&&q.hsl.some(a=>a[0]||a[1]||a[2]))return true;if(q.pk&&q.pk.some(o=>o.a.some(Boolean))&&!q.mixOff)return true;if(q.cv&&!cvIdent(q.cv))return true;return false}
 const IMD=new Map();
 function imgDraw(url){let e=IMD.get(url);if(e)return e;const im=imgOf(url);if(!(im.complete&&im.naturalWidth))return null;const w=im.naturalWidth,h=im.naturalHeight,m=Math.max(w,h);if(m<=1600)e={el:im,w,h};else{const s=1600/m,c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);e={el:c,w:c.width,h:c.height}}IMD.set(url,e);return e}
 function dSrc(g,s,x,y,w,h){if(s&&s._r)g.drawImage(s,0,s._r.sy,s._r.w,s._r.h,x,y,w,h);else g.drawImage(s,x,y,w,h)}
@@ -1965,7 +1986,7 @@ const ang=a[0]*Math.PI/180,rad=a[1]/100*R,hx=cx0+Math.cos(ang)*rad,hy=cy0+Math.s
 function gwBind(){const cn=$('#gwc');if(!cn)return;const c=cur();if(!c)return;gwDraw();let down=0;const set=e=>{const r=cn.getBoundingClientRect(),S=cn.width,k=S/r.width,x=(e.clientX-r.left)*k-S/2,y=(e.clientY-r.top)*k-S/2,R=S/2-14,a=c.g.gw[gwSel];a[0]=Math.round((Math.atan2(y,x)*180/Math.PI+360)%360);a[1]=Math.round(Math.min(1,Math.hypot(x,y)/R)*100);if(c.g.gwOff)c.g.gwOff=0;gwDraw();const v=$('#gwv');if(v)v.textContent='Hue '+a[0]+' · Sat '+a[1];cgPush()};
 cn.onpointerdown=e=>{down=1;snap();try{cn.setPointerCapture(e.pointerId)}catch(_){}set(e)};cn.onpointermove=e=>{if(down)set(e)};cn.onpointerup=cn.onpointercancel=()=>{down=0}}
 {const _ph=panelHook;panelHook=function(){_ph();if(tab!='cg'&&CGM){CGM=null;cgBody()}document.body.classList.toggle('pnbig',tab=='ai'||tab=='cg');document.body.classList.toggle('pnai',tab=='ai');const k15=tab+'|'+CGM+'|'+cgs;if(window.LK15!==k15){window.LK15=k15;$('#pn').scrollTop=0}gwBind()}}
-$('#pn').addEventListener('input',e=>{const i=e.target.id,c=cur();if(!c||!c.g)return;if(i=='gw_l'&&c.g.gw){c.g.gw[gwSel][2]=+e.target.value;c.g.gwOff=0}else if(i=='mx_v'){c.g.hsl[hb][mxMode]=+e.target.value;c.g.mixOff=0}});
+$('#pn').addEventListener('input',e=>{const i=e.target.id,c=cur();if(!c||!c.g)return;if(i=='gw_l'&&c.g.gw){c.g.gw[gwSel][2]=+e.target.value;c.g.gwOff=0}else if(i=='mx_v'){mxSet(c.g,+e.target.value);c.g.mixOff=0}});
 $('#pn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=cur();
 if(b.dataset.cgm!==undefined){if(b.dataset.cgm==='')setCGM(null);else{if(c)setCGM(b.dataset.cgm)}return}
 if(!c||!c.g)return;
@@ -2361,8 +2382,8 @@ const endRD=()=>{if(!RD)return;const m=RD.mv,i=RD.i;RD=null;if(m){chg();seek(t);
 // ---- new videos can go anywhere: at the playhead, the start or the end ----
 function insertMainAt(newC,where){let idx,pos;if(where=='start'||!clips.length){idx=0;pos=0}else if(where=='here'){const p=at(t),c=clips[p.i],L=len(c);if(p.l>.05&&p.l<L-.05){const sp=c.sp||1;let b;if(!c.rev){const s=c.in+p.l*sp;b=D({...cl(c),in:s,tr:{type:'none',d:.6}});c.out=s}else{const s=c.out-p.l*sp;b=D({...cl(c),out:s,tr:{type:'none',d:.6}});c.in=s}clips.splice(p.i+1,0,b);idx=p.i+1;pos=off(p.i)+len(c)}else if(p.l<=.05){idx=p.i;pos=off(p.i)}else{idx=p.i+1;pos=off(p.i)+L}}else{idx=clips.length;pos=total()}
 const d=newC.reduce((a,c)=>a+len(c),0);tplShift(pos,d);clips.splice(idx,0,...newC);sel=idx;tmode='main';kfT=false;t=pos;chg()}
-{const _fi=$('#fi').onchange;$('#fi').onchange=async function(e){const n0=clips.length,t0=t,tb=n0?total():0;await _fi.call(this,e);if(!n0||clips.length<=n0||t0>=tb-.05)return;window.__pend={n0,t:t0};scr('<div class="pg"><h1 style="font-size:24px">Where should the new video go?</h1><p class="mu">Add it at any moment of your video, not only at the start or end. Layers that begin after that point move along so nothing gets out of sync.</p><button class="ac" id="mvh-here">At the yellow line ('+t0.toFixed(1)+'s)</button><button id="mvh-start">At the start</button><button id="mvh-end">Keep at the end</button></div>')}}
-$('#sc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!/^mvh-/.test(b.id))return;const P=window.__pend;window.__pend=null;closeS();if(!P)return;const w=b.id.slice(4);if(w=='end'){toast('Video kept at the end');return}const nw=clips.splice(P.n0);if(!nw.length)return;snap();t=P.t;insertMainAt(nw,w);toast('Video added '+(w=='here'?'at the yellow line':'at the start'))});
+{const _fi=$('#fi').onchange;$('#fi').onchange=async function(e){const n0=clips.length,t0=t,tb=n0?total():0;await _fi.call(this,e);if(!n0||clips.length<=n0||t0>=tb-.05)return;window.__pend={n0,t:t0};scr('<div class="pg"><h1 style="font-size:24px">Where should the new video go?</h1><p class="mu">Add it at any moment of your video, not only at the start or end. Layers that begin after that point move along so nothing gets out of sync.</p><button class="ac" id="mvh-here">At the current position ('+t0.toFixed(1)+'s)</button><button id="mvh-start">At the start</button><button id="mvh-end">Keep at the end</button></div>')}}
+$('#sc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!/^mvh-/.test(b.id))return;const P=window.__pend;window.__pend=null;closeS();if(!P)return;const w=b.id.slice(4);if(w=='end'){toast('Video kept at the end');return}const nw=clips.splice(P.n0);if(!nw.length)return;snap();t=P.t;insertMainAt(nw,w);toast('Video added '+(w=='here'?'at the current position':'at the start'))});
 
 // ===== v18: smoother effects, smooth fades, real voice ducking =====
 ['mvl','mvr','lfw','lbk'].forEach(id=>{const e=document.getElementById(id);e&&e.remove()});
@@ -2418,7 +2439,7 @@ function ovChip(){if(tmode=='ov'&&ovs[selO]&&!kfT)return void ovLaneMove(selO,1)
 $('#aov').onclick=ovChip;
 // ---- Overlay tab: pick a new video or photo from the gallery, choose its layer ----
 let OVL='auto';
-function OVX(){const o=ovs[selO],on=tmode=='ov'&&o;let h=`<b class="sec">Add a video or photo from your gallery or files</b><div class="chips">${['auto',1,2,3,4,5].map(n=>`<button data-ovl="${n}" class="${OVL==n?'on':''}">${n=='auto'?'Auto layer':'Layer '+n}</button>`).join('')}</div><p class="mu">It is placed at the yellow line on the layer you choose. If that layer is busy at that time, the other overlay moves down one layer.</p>`;
+function OVX(){const o=ovs[selO],on=tmode=='ov'&&o;let h=`<b class="sec">Add a video or photo from your gallery or files</b><div class="chips">${['auto',1,2,3,4,5].map(n=>`<button data-ovl="${n}" class="${OVL==n?'on':''}">${n=='auto'?'Auto layer':'Layer '+n}</button>`).join('')}</div><p class="mu">It is placed at the current position on the layer you choose. If that layer is busy at that time, the other overlay moves down one layer.</p>`;
 h+=on?`<b class="sec">Selected overlay · Layer ${(o.lane||0)+1}</b><div class="chips"><button data-ovm="-1">Layer up</button><button data-ovm="1">Layer down</button><button data-ovm="main">Send to main track</button></div>`:`<div class="chips"><button data-ovm="frommain">Send the selected main clip to an overlay</button></div>`;return h}
 {const _p=panel;panel=function(){_p();if(tab=='ov'){const P=$('#pn');P.insertAdjacentHTML('afterbegin',OVX())}}}
 {const _fo=$('#fo').onchange;$('#fo').onchange=async function(e){const n0=ovs.length;await _fo.call(this,e);if(ovs.length>n0){const o=ovs[ovs.length-1];snap();if(OVL!=='auto')placeOv(o,+OVL-1);else{let L=0;while(ovs.some(x=>x!==o&&x.lane>=0&&x.lane===L&&ovOverlap(o,x)))L++;o.lane=L}selO=ovs.indexOf(o);chg()}}}
@@ -2603,7 +2624,7 @@ async function cloudCall(path,body){const u=cloudUrl();if(!u)return{off:1};const
   return _dl()}
  const r=await cloudCall('/login',{key,h});
  if(r.status==200&&r.ok){const U=users();U[key]={name:r.name||'Creator',kind:r.kind||lk,joined:r.joined||Date.now(),h};LS.setItem('ed_users',JSON.stringify(U));return _dl()}
- if(r.status==404||r.status==401){const U=users();if(U[key]&&U[key].h==h){cloudCall('/signup',{key,name:U[key].name,kind:U[key].kind,h});return _dl()}return loginUI(r.status==404?'No account found. Tap “New here?” to create one.':'Details do not match. Check and try again.')}
+ if(r.status==404||r.status==401){const U=users();if(r.status==404&&U[key]&&U[key].h==h){cloudCall('/signup',{key,name:U[key].name,kind:U[key].kind,h});return _dl()}return loginUI(r.status==404?'No account found. Tap “New here?” to create one.':'Details do not match. Check and try again.')}
  return _dl()}}
 {const _l=loginUI;loginUI=function(m){_l(m);const p=$('#sc .pg');if(p&&p.insertAdjacentHTML&&!CLOUD_DEFAULT)p.insertAdjacentHTML('beforeend',`<details class="mu" style="margin-top:6px"><summary>Cloud login server (optional)</summary><input type="text" id="lcl" placeholder="https://your-api.onrender.com" value="${esc(LS.getItem('ed_cloud')||'')}" style="margin-top:6px"></details>`)}}
 document.addEventListener('change',e=>{if(e.target&&e.target.id=='lcl'){const v=e.target.value.trim();if(v)LS.setItem('ed_cloud',v);else LS.removeItem('ed_cloud');toast(v?'Cloud server saved':'Cloud server removed')}});
@@ -3620,7 +3641,7 @@ const SXFY=()=>{const o=[];SXC.forEach(c=>{Object.keys(SFXR).filter(k=>SFXR[k].c
 function sxIds(){const q=SXM.q.trim().toLowerCase().split(/\s+/).filter(Boolean);let ids=Object.keys(SFXR);if(q.length)return ids.filter(k=>{const s=SFXR[k],h=(s.n+' '+s.c+' '+k).toLowerCase();return q.every(w=>h.includes(w))});return SXM.cat=='For you'?SXFY():ids.filter(k=>SFXR[k].c==SXM.cat)}
 const sxDur=d=>(+d||0).toFixed(1)+'s';
 function sxRows(){const ids=sxIds();return ids.map(k=>{const s=SFXR[k],on=SXM.play==k;return`<div class="sxr ${on?'on':''}"><button class="sxp" data-sxp="${k}" aria-label="Preview ${esc(s.n)}">${on?'■':'▶'}</button><div class="sxi" data-sxp="${k}"><b>${esc(s.n)}</b><small>${esc(s.c)} · ${sxDur(SFXD[k]||s.d)}</small></div><button class="sxa" data-sxa="${k}" aria-label="Add ${esc(s.n)} to timeline">＋ Add</button></div>`}).join('')||'<p class="mu">No sound effects match. Try another word.</p>'}
-function sxPanel(){const s=sfx[selS];let h=`<div class="sxh"><input type="text" id="sxq" placeholder="Search sound effects…" value="${esc(SXM.q)}"><button id="sxx" aria-label="Back to music">Music</button></div><div class="chips sxcat">${['For you',...SXC].map(c=>`<button data-sxc="${c}" class="${!SXM.q&&SXM.cat==c?'on':''}">${c}</button>`).join('')}</div><p class="mu sxn">Tap a sound to listen. Tap “＋ Add” to put it on the timeline at the yellow line.</p><div id="sxl" class="sxl">${sxRows()}</div><div class="chips"><button id="asf">+ Own sound</button></div>`;
+function sxPanel(){const s=sfx[selS];let h=`<div class="sxh"><input type="text" id="sxq" placeholder="Search sound effects…" value="${esc(SXM.q)}"><button id="sxx" aria-label="Back to music">Music</button></div><div class="chips sxcat">${['For you',...SXC].map(c=>`<button data-sxc="${c}" class="${!SXM.q&&SXM.cat==c?'on':''}">${c}</button>`).join('')}</div><p class="mu sxn">Tap a sound to listen. Tap “＋ Add” to put it on the timeline at the current position.</p><div id="sxl" class="sxl">${sxRows()}</div><div class="chips"><button id="asf">+ Own sound</button></div>`;
  if(tmode=='sfx'&&s)h=`<p class="mu">Selected sound effect: ${esc(s.name)}</p>`+rg('svo','SFX volume',0,2,.05,s.vol,pc)+rg('sst','Start',0,Math.max(projEnd()+10,1),.1,s.st,s1)+h;return h}
 function sxStop(){if(SXM.src){try{SXM.src.onended=null;SXM.src.stop()}catch(_){}SXM.src=null}SXM.play=''}
 function sxRefresh(){const l=$('#sxl');if(l&&SXM.on&&tab=='mus')l.innerHTML=sxRows()}
@@ -3925,11 +3946,11 @@ const aiItems=()=>{if(AI2.mode=='script')return AI2.scenes.map((s,i)=>({key:'sc'
  h=h.replace('<b class="sec">Length</b>',look+'<b class="sec">Length</b>');
  if(AI2.pic!='vid'&&AI2.scenes.some(s=>s.blob&&s.state=='ok'))h=h.replace('<div class="chips"><button class="ac" id="ai2go">','<div class="chips"><button id="aipics">➕ Add the pictures to my video</button></div><div class="chips"><button class="ac" id="ai2go">');
  return h}}
-// ---- place picker (existing project / new project; yellow line / start / end) ----
+// ---- place picker (existing project / new project; playhead / start / end) ----
 const projHas=()=>clips.some(c=>c.url)||ovs.length>0||texts.length>0;
 let AIGO=0,AIPEND=null;
 const aiAsk=kind=>{AIPEND={kind};scr(`<div class="pg"><h1 style="font-size:23px">${kind=='pics'?'Add the AI pictures to…':'Add this AI video to…'}</h1><p class="mu">You already have a video in the editor. Choose where the new ${kind=='pics'?'pictures':'AI scenes'} should go. Nothing in your video is deleted.</p><button class="ac" id="aip-add">Add to my current project</button>${kind=='pics'?'':'<button id="aip-new">Open in a new project</button>'}<button id="aip-x">Cancel</button></div>`)};
-const aiWhere=()=>scr(`<div class="pg"><h1 style="font-size:23px">Where in your video?</h1><p class="mu">Layers that start after that point move along so everything stays in sync.</p><button class="ac" id="aip-here">At the yellow line (${t.toFixed(1)}s)</button><button id="aip-start">At the start</button><button id="aip-end">At the end</button><button id="aip-x">Cancel</button></div>`);
+const aiWhere=()=>scr(`<div class="pg"><h1 style="font-size:23px">Where in your video?</h1><p class="mu">Layers that start after that point move along so everything stays in sync.</p><button class="ac" id="aip-here">At the current position (${t.toFixed(1)}s)</button><button id="aip-start">At the start</button><button id="aip-end">At the end</button><button id="aip-x">Cancel</button></div>`);
 $('#sc').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!/^aip-/.test(b.id))return;const id=b.id,P=AIPEND;if(id=='aip-x'){AIPEND=null;closeS();return}if(!P)return;
  if(id=='aip-add'){aiWhere();return}
  if(id=='aip-new'){AIPEND=null;closeS();try{await saveP();resetP()}catch(_){}tab='ai';ui();await aiCore(null);return}
@@ -3955,7 +3976,7 @@ async function aiCore(where){if(AI2.busy)return;const O={clips,texts,ovs,mtr,sfx
  if(where){const nT=texts.filter(x=>!O.texts.includes(x)),nF=fxl.filter(f=>!O.fxl.includes(f)),nM=mtr.filter(m=>!O.mtr.includes(m));
   clips=O.clips;texts=O.texts;ovs=O.ovs;mtr=O.mtr;sfx=O.sfx;fxl=O.fxl;t=O.t;insertMainAt(newC,where);const pos=t;
   nT.forEach(x=>{x.s+=pos;x.e+=pos});nF.forEach(f=>{f.st+=pos});nM.forEach(m=>{m.st+=pos});texts.push(...nT);fxl.push(...nF);mtr.push(...nM);chg();seek(pos);
-  AI2.msg='Added '+newC.length+' AI scene(s) '+(where=='here'?'at the yellow line':where=='start'?'at the start':'at the end')+'. Your existing video is kept. Use Undo to remove them.'}
+  AI2.msg='Added '+newC.length+' AI scene(s) '+(where=='here'?'at the current position':where=='start'?'at the start':'at the end')+'. Your existing video is kept. Use Undo to remove them.'}
  // manual steps: go to the Music / Colour / Motion tab
  const steps=[];if(M.col=='manual')steps.push('cg');if(M.vx=='manual')steps.push('vfx');if(M.music=='manual'&&!mtr.some(m=>!m.ai))steps.push('mus');
  AI2.flow=steps.length?{steps,i:0,post:1}:null;if(AI2.flow)aiFlowGo(0);else{try{ui()}catch(_){}panel()}return true}
@@ -4121,7 +4142,7 @@ async function frAdd(where){if(FR.busy)return;const[W0,H0]=R[ratio],k=Math.min(1
  try{const c=frRender(W,H,FR,FR.imgs.length?FR.imgs:null,W/540),b=await new Promise(r=>c.toBlob(r,FR.tbg?'image/png':'image/jpeg',.92)),nm=(FRM[FR.frame]||FRC[FR.frame]).n+' photo art',f=new File([b],nm+(FR.tbg?'.png':'.jpg'),{type:FR.tbg?'image/png':'image/jpeg'});
   snap();const clip=D({url:URL.createObjectURL(f),mid:keep(f),name:nm,dur:60,in:0,out:FR.len,img:true,sp:1,vol:0,f:{b:100,c:100,s:100,x:''},tr:{type:'none',d:.5}});
   if(!clips.length){clips.push(clip);sel=0;tmode='main';kfT=false;t=0;chg()}else insertMainAt([clip],where);
-  FR.msg='Added “'+nm+'” '+(where=='here'?'at the yellow line':where=='start'?'at the start':'at the end')+'.';toast(FR.msg)}catch(e){FR.msg='Could not create the design: '+(e&&e.message||e)}panel()}
+  FR.msg='Added “'+nm+'” '+(where=='here'?'at the current position':where=='start'?'at the start':'at the end')+'.';toast(FR.msg)}catch(e){FR.msg='Could not create the design: '+(e&&e.message||e)}panel()}
 
 // ===================== v1.6: adjust every photo inside the collage =====================
 // tap a box -> select it; drag = move the photo inside the box; pinch / slider / Ctrl+scroll = zoom that photo only; swap boxes; pick which photo goes in a box.
@@ -4279,7 +4300,7 @@ async function csLoadAI(){if(ISST=='ready')return true;if(ISST=='loading')return
  ISEG=await m.InteractiveSegmenter.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/interactive_segmenter/magic_touch/float32/1/magic_touch.tflite'},outputCategoryMask:false,outputConfidenceMasks:true});ISST='ready';return true}catch(e){ISST='fail';return false}}
 function csSource(c){let el=null,sw=0,sh=0;
  if(c.img){const e=imgDraw(c.url);if(e){el=e.el;sw=e.w;sh=e.h}else{toast('Picture still loading, try again');return null}}
- else if(isV(c)){const ov=c.st!==undefined;if(ov){if(!(t>=c.st&&t<c.st+len(c))){toast('Move the yellow line onto this overlay first');return null}}else if(at(t).i!==clips.indexOf(c)){toast('Move the yellow line onto this clip first');return null}
+ else if(isV(c)){const ov=c.st!==undefined;if(ov){if(!(t>=c.st&&t<c.st+len(c))){toast('Move the playhead onto this overlay first');return null}}else if(at(t).i!==clips.indexOf(c)){toast('Move the playhead onto this clip first');return null}
   el=ov?(ovEl(c)||v2):v;sw=el.videoWidth;sh=el.videoHeight;if(!sw){toast('Video isn’t ready yet');return null}}
  else{toast('Select a video, photo or overlay first');return null}
  const m=Math.max(sw,sh),k=Math.min(1,720/m),W=Math.max(8,Math.round(sw*k)),H=Math.max(8,Math.round(sh*k)),cv=document.createElement('canvas');cv.width=W;cv.height=H;cv.getContext('2d').drawImage(el,0,0,W,H);return cv}
@@ -4355,7 +4376,7 @@ function csDone(){let n=0;const{cv,m}=csMaskCanvas();for(let i=0;i<m.length;i++)
  return `<div class="chips"><button class="ac" id="csopen">✂ Select object</button><button id="coon" class="${co.on?'on':''}">Cutout ${co.on?'on':'off'}</button><button data-coi="1" class="${co.inv?'on':''}">Invert</button></div>`+
  (has?`<div class="chips"><button data-comode="sel" class="${sel?'on':''}">My selection</button><button data-comode="auto" class="${sel?'':'on'}">Auto: people</button><button id="csrm">Remove selection</button></div>`:'')+
  rg('cos','Edge softness',0,10,1,co.soft||0)+
- `<p class="mu">${sel?'Using your selection. Tap <b>Select object</b> to change it.':'Tap <b>Select object</b> and pick exactly what to keep: paint over a person, pet or thing, tap it, or draw around it. “Auto: people” finds people by itself.'} For a green or blue screen use the Chroma tab, which works offline. Then pick a Background.${c.img?'':' For video, the selection is drawn on the frame under the yellow line and used for the whole clip, so it suits steady shots.'}</p>`}}
+ `<p class="mu">${sel?'Using your selection. Tap <b>Select object</b> to change it.':'Tap <b>Select object</b> and pick exactly what to keep: paint over a person, pet or thing, tap it, or draw around it. “Auto: people” finds people by itself.'} For a green or blue screen use the Chroma tab, which works offline. Then pick a Background.${c.img?'':' For video, the selection is drawn on the frame under the playhead and used for the whole clip, so it suits steady shots.'}</p>`}}
 $('#pn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=cur();if(!c)return;
  if(b.id=='csopen'){e.stopImmediatePropagation();if(!c.co)c.co={on:0,inv:0,soft:2};csOpen(c)}
  else if(b.id=='csrm'){e.stopImmediatePropagation();snap();delete c.co.mk;c.co.mode='auto';CSM.delete(c);chg()}
@@ -4434,7 +4455,7 @@ let CMS=null;
 function cmSrc(c){const S=LAYSRC(c);return S}
 function cmOpen(c){if(!c)return;const S=cmSrc(c),asp=S?S.w/S.h:cv.width/cv.height,MW=asp>=1?640:Math.round(640*asp),MH=asp>=1?Math.round(640/asp):640;
   const d=document.createElement('div');d.id='cme';d.style.cssText='position:fixed;inset:0;z-index:99998;background:#0b0f1a;color:#fff;display:flex;flex-direction:column;font:14px system-ui,sans-serif';
-  d.innerHTML=`<div style="display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #222"><button id="cmx" style="background:#222;color:#fff;border:0;border-radius:10px;padding:8px 14px">Cancel</button><b style="flex:1;text-align:center">Draw custom shape</b><button id="cmok" style="background:#7c5cff;color:#fff;border:0;border-radius:10px;padding:8px 16px;font-weight:700">Done</button></div>
+  d.innerHTML=`<div style="display:flex;align-items:center;gap:8px;padding:calc(max(env(safe-area-inset-top,0px),34px) + 12px) 12px 12px;border-bottom:1px solid #222"><button id="cmx" style="background:#222;color:#fff;border:0;border-radius:10px;padding:8px 14px">Cancel</button><b style="flex:1;text-align:center">Draw custom shape</b><button id="cmok" style="background:#7c5cff;color:#fff;border:0;border-radius:10px;padding:8px 16px;font-weight:700">Done</button></div>
   <div id="cmw" style="flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:8px"><canvas id="cmc" width="${MW}" height="${MH}" style="max-width:100%;max-height:100%;touch-action:none;border-radius:8px;background:#111"></canvas></div>
   <div style="padding:8px 12px 14px;border-top:1px solid #222"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><button data-cmm="draw" class="on">Brush</button><button data-cmm="erase">Eraser</button><button id="cmfill">Fill inside</button><button id="cmund">Undo</button><button id="cmcl">Clear</button></div>
   <label style="display:flex;align-items:center;gap:10px">Brush size <input id="cmsz" type="range" min="6" max="140" value="48" style="flex:1"></label><div style="opacity:.7;font-size:12px;margin-top:6px">Draw the area you want to keep. Draw a closed outline and tap “Fill inside”, or just paint the area with a thick brush.</div></div>`;
@@ -4758,9 +4779,7 @@ function cgeOff(){cmpOff();B.classList.remove('cge','cge-img');try{cgBody()}catc
 function cgeSync(){const c=cur();B.classList.toggle('cge-img',!!(c&&c.img));const u=$$('#cge_un'),r=$$('#cge_rd');try{u.disabled=!hist.length}catch(_){}try{if(typeof REDO!=='undefined')r.disabled=!REDO.length}catch(_){}}
 {const _ph=panelHook;panelHook=function(){_ph();const c=cur(),want=tab=='cg'&&!!c&&!exporting;if(want!==inCge())want?cgeOn():cgeOff();else if(want){cgeSync();try{cvoLayout()}catch(_){}}
  // gradient track for the Colour Mix slider follows the chosen colour and mode
- const m=$$('#mx_v');if(m&&typeof hb!=='undefined'){const hue=[0,30,60,120,180,240,275,320][hb]||0,c1=`hsl(${hue},100%,50%)`;m.style.setProperty('--trk',mxMode==0?`linear-gradient(90deg,hsl(${hue-45},100%,50%),${c1},hsl(${hue+45},100%,50%))`:mxMode==1?`linear-gradient(90deg,#8a8a8a,${c1})`:`linear-gradient(90deg,#000,${c1},#fff)`)}}}
-// Colour Mix: say clearly when touch editing is on
-{const _m=MXP;MXP=function(c,g){let h=_m(c,g);const on=mxTgt&&!g.mixOff;return h.replace(/<p class="mu">[\s\S]*?<\/p>$/,`<p class="mu">${g.mixOff?'Mix is Off. Turn it On to change colours.':on?'Touch mode is ON: touch a colour in the picture and drag up or down. Tap the target again to stop.':'Touch mode is off. Change colours with the sliders, or tap the target icon to edit by touching the picture.'}</p>`)}}
+ const m=$$('#mx_v');if(m&&typeof hb!=='undefined'){const hue=[0,30,60,120,180,240,275,320][hb]||0,pd=document.querySelector('.dot.pkd.on'),c1=pd?pd.style.getPropertyValue('--c'):`hsl(${hue},100%,50%)`;m.style.setProperty('--trk',mxMode==0?(pd?`linear-gradient(90deg,#ff5f6d,${c1},#3ac7ff)`:`linear-gradient(90deg,hsl(${hue-45},100%,50%),${c1},hsl(${hue+45},100%,50%))`):mxMode==1?`linear-gradient(90deg,#8a8a8a,${c1})`:`linear-gradient(90deg,#000,${c1},#fff)`)}}}
 // ---- colour wheel popup (replaces the phone's plain colour box) ----
 B.insertAdjacentHTML('beforeend','<div id="cwp"><div class="cwi"><canvas id="cww" width="480" height="480"></canvas><div class="cwr"><span>Bright</span><input type="range" id="cwv" min="0" max="100" value="100"></div><div class="cwr"><i class="cwp" id="cwpv"></i><input type="text" id="cwh" maxlength="7" spellcheck="false"><button class="cwd" id="cwd">Done</button></div><div class="cws" id="cws"></div></div></div>');
 const CW={inp:null,h:0,s:0,v:1,sel:null};
@@ -4780,6 +4799,182 @@ $$('#cws').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 $$('#cwd').onclick=cwClose;
 document.addEventListener('click',e=>{const i=e.target;if(i&&i.tagName=='INPUT'&&i.type=='color'){e.preventDefault();e.stopPropagation();cwOpen(i)}else if($$('#cwp').classList.contains('on')&&!e.target.closest('#cwp')){cwClose()}},true);
 window.CWOPEN=cwOpen;
+}
+
+// ===== v1.6 update 4: Colour Mix by touch = picks the EXACT colour you touch =====
+{
+let pkSel=-1;window.mxPkSel=()=>pkSel;
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+const hsl=(r,g,b)=>{const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;let h=0,s=0;if(d>1e-4){s=d/(1-Math.abs(2*l-1)+1e-4);h=mx==r?((g-b)/d+6)%6:mx==g?(b-r)/d+2:(r-g)/d+4;h/=6}return[h,cl(s,0,1),l]};
+const hex=(h,s,l)=>{const q=l<.5?l*(1+s):l+s-l*s,p=2*l-q,f=t=>{t=((t%1)+1)%1;return t<1/6?p+(q-p)*6*t:t<.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p},c=s<1e-4?[l,l,l]:[f(h+1/3),f(h),f(h-1/3)];return'#'+c.map(x=>Math.round(cl(x,0,1)*255).toString(16).padStart(2,'0')).join('')};
+// what the picked colour looks like on screen right now (after its own adjustment)
+const shown=o=>[((o.c[0]+o.a[0]*.12)%1+1)%1,cl(o.c[1]*(1+o.a[1]/100*1.3),0,1),cl(o.c[2]+o.a[2]/100*.3,0,1)];
+window.mxSet=(g,v)=>{if(pkSel>=0&&g.pk&&g.pk[pkSel])g.pk[pkSel].a[mxMode]=v;else g.hsl[hb][mxMode]=v};
+const cur_=()=>{const c=cur();return c&&c.g?c:null};
+MXP=function(c,g){const pk=g.pk||[],sel=pkSel>=0&&pk[pkSel]?pkSel:-1,val=sel>=0?pk[sel].a[mxMode]:g.hsl[hb][mxMode];
+ const on=mxTgt&&!g.mixOff;
+ return cgHead('Color Mix',`<button class="cgt ${mxTgt?'on':''}" data-cga="tgt" aria-label="Touch the picture to pick a colour">${CGI.tgt}</button><button class="cgt ${g.mixOff?'':'on'}" data-cga="mixoff">${g.mixOff?'Off':'On'}</button>`)
+ +`<div class="dots">${pk.map((o,i)=>`<button class="dot pkd ${sel==i?'on':''}" data-pkc="${i}" style="--c:${hex(...shown(o))}" aria-label="Picked colour ${i+1}">${o.a.some(Boolean)?`<i>${o.a[mxMode]||''}</i>`:''}</button>`).join('')}${HN.map((n,i)=>`<button class="dot ${sel<0&&hb==i?'on':''}" data-mxc="${i}" style="--c:${HCOL[i]}" aria-label="${n}">${g.hsl[i][mxMode]?`<i>${g.hsl[i][mxMode]}</i>`:''}</button>`).join('')}</div>`
+ +`<div class="mxm">${['Hue','Saturation','Luminance'].map((n,i)=>`<button data-mxm="${i}" class="${mxMode==i?'on':''}">${n}</button>`).join('')}</div>`
+ +rg('mx_v',sel>=0?'Picked '+(sel+1):HN[hb],-100,100,1,val)
+ +`<p class="mu">${g.mixOff?'Mix is Off. Turn it On to change colours.':on?(sel>=0?'Drag up or down on the picture to change this colour everywhere it appears. Touch another colour to pick it.':'Touch the colour you want to change (for example the skin), then drag up or down.'):'Touch mode is off. Use the sliders, or tap the target icon, then touch a colour in the picture.'}</p>`+(sel>=0?`<div class="cgrow"><button class="cgb" data-pkx="1">Remove picked colour</button></div>`:'')};
+// panel clicks
+$('#pn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=cur_();if(!c)return;
+ if(b.dataset.pkc!==undefined){pkSel=+b.dataset.pkc;e.stopPropagation();panel();cgPush();return}
+ if(b.dataset.mxc!==undefined){pkSel=-1}
+ if(b.dataset.pkx){snap();c.g.pk.splice(pkSel,1);pkSel=-1;e.stopPropagation();panel();cgPush();return}
+ if(b.dataset.cga=='tgt'||b.dataset.cgm){}},true);
+{const _s=setCGM;setCGM=function(m){if(m!='mix')pkSel=-1;return _s(m)}}
+// sample the picture colour under the finger (average of a small patch, ignores single noisy pixels)
+function sampleAt(x,y,w,h){const sx=Math.floor(x/w*cv.width),sy=Math.floor(y/h*cv.height),R=Math.max(1,Math.round(cv.width/220)),x0=cl(sx-R,0,cv.width-1),y0=cl(sy-R,0,cv.height-1),ww=Math.min(cv.width-x0,2*R+1),hh=Math.min(cv.height-y0,2*R+1);try{const d=cx.getImageData(x0,y0,ww,hh).data;let r=0,g=0,b=0,n=0;for(let i=0;i<d.length;i+=4){if(d[i+3]<8)continue;r+=d[i];g+=d[i+1];b+=d[i+2];n++}if(!n)return null;return hsl(r/n/255,g/n/255,b/n/255)}catch(_){return null}}
+// touch handlers on the picture overlay (only active when Mix is On and the target is on)
+const o=$('#cvo'),od=o.onpointerdown,om=o.onpointermove,ou=o.onpointerup;let DR=null;
+const pos=e=>{const r=o.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top,r.width,r.height]};
+o.onpointerdown=function(e){const c=cur_();if(!c||CGM!='mix')return od.call(this,e);
+ if(!mxTgt||c.g.mixOff)return;const[x,y,w,h]=pos(e);try{o.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault();
+ const hs=sampleAt(x,y,w,h);if(!hs){toast('Touch the picture');return}
+ const g=c.g,pk=g.pk||(g.pk=[]);let idx=pk.findIndex(q=>{const s=shown(q);let dh=Math.abs(s[0]-hs[0]);dh=Math.min(dh,1-dh);return(hs[1]<.1||s[1]<.1?true:dh<.05)&&Math.abs(s[1]-hs[1])<.14&&Math.abs(s[2]-hs[2])<.14});
+ snap();if(idx<0){if(pk.length>=6){pk.shift()}pk.push({c:hs,a:[0,0,0]});idx=pk.length-1}
+ pkSel=idx;g.mixOff=0;DR={y0:y,v0:pk[idx].a[mxMode],h,x,y,col:hex(...hs)};panel();cgPush()};
+o.onpointermove=function(e){const c=cur_();if(!c||CGM!='mix')return om.call(this,e);if(!DR)return;const[x,y]=pos(e),g=c.g,q=g.pk&&g.pk[pkSel];if(!q)return;
+ q.a[mxMode]=cl(Math.round(DR.v0+(DR.y0-y)/(DR.h*.4)*100),-100,100);DR.x=x;DR.y=y;const s=$('#mx_v');if(s){s.value=q.a[mxMode];const op=$('#o_mx_v');if(op)op.textContent=q.a[mxMode]}cgPush()};
+o.onpointerup=o.onpointercancel=function(e){if(DR){DR=null;cvoDraw();panel();return}return ou&&ou.call(this,e)};
+{const _d=cvoDraw;cvoDraw=function(){const m=MXP0;MXP0=null;_d();MXP0=m;if(!(CGM=='mix'&&DR&&document.body.classList.contains('cvo-on')))return;const g=o.getContext('2d'),d=o.width/o.getBoundingClientRect().width||1,x=DR.x*d,y=DR.y*d;g.strokeStyle='#fff';g.lineWidth=2*d;g.shadowColor='#000';g.shadowBlur=4*d;g.beginPath();g.arc(x,y,16*d,0,7);g.stroke();g.shadowBlur=0;g.fillStyle=DR.col;g.beginPath();g.arc(x,y,9*d,0,7);g.fill();g.stroke();
+  const v=(cur_()&&cur_().g.pk[pkSel]||{a:[0,0,0]}).a[mxMode];g.font=(13*d)+'px system-ui';g.fillStyle='#fff';g.shadowColor='#000';g.shadowBlur=4*d;g.textAlign='center';g.fillText((v>0?'+':'')+v,x,y-24*d)}}
+}
+
+// ===== v1.6 update 4: track header column (eye / speaker / layer type) at the left of the timeline =====
+{
+const inn=$('#in');inn.insertAdjacentHTML('afterbegin','<div id="thd"></div>');
+const SV=p=>`<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const TI={
+ c:SV('<rect x="3" y="5" width="14" height="14" rx="2.5"/><path d="M17 10l4-2.5v9L17 14"/>'),
+ o:SV('<rect x="3" y="4" width="14" height="12" rx="2"/><path d="M6 13l3-3.5 2.5 2.5 2-2 2 3"/><circle cx="17.5" cy="17.5" r="4.5" fill="var(--pn)"/><path d="M17.5 15.2v4.6M15.2 17.5h4.6"/>'),
+ t:SV('<path d="M5 6V4.5h11V6M10.5 4.5V17M8 17h5"/><circle cx="17.5" cy="17.5" r="4.5" fill="var(--pn)"/><path d="M17.5 15.2v4.6M15.2 17.5h4.6"/>'),
+ m:SV('<path d="M8 17V6l9-2v11"/><circle cx="6" cy="17" r="2.5"/><circle cx="15" cy="15" r="2.5"/>'),
+ v:SV('<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>'),
+ s:SV('<path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/>')};
+const CLR={c:'#4da3ff',o:'#ff9f45',t:'#b883ff',m:'#3ddc97',v:'#ff6bb5',s:'#3ddc97'};
+const TIT={c:'Main video — tap to add a video',o:'Overlay — tap to add an overlay',t:'Text — tap to add text',m:'Music — tap to add music',v:'Motion effects',s:'Sound effects'};
+const items=(k,l)=>k=='c'?clips:k=='o'?ovs.filter(o=>(o.lane||0)==l):k=='t'?texts.filter(o=>(o.lane||0)==l):k=='m'?mtr.filter(o=>(o.lane||0)==l):k=='v'?fxl.filter(o=>(o.lane||0)==l):sfx;
+const top=id=>parseFloat($(id).style.top)||0;
+function buildTH(){const el=$('#thd');if(!el)return;const rows=[];
+ rows.push({k:'c',l:0,y:28,h:48});
+ const nl=a=>Math.max(1,...a.map(o=>(o.lane||0)+1));
+ for(let l=0;l<nl(ovs);l++)rows.push({k:'o',l,y:top('#or')+l*RH,h:RH});
+ for(let l=0;l<nl(texts);l++)rows.push({k:'t',l,y:top('#xr')+l*RH,h:RH});
+ if(fxl.length)for(let l=0;l<nl(fxl);l++)rows.push({k:'v',l,y:top('#vx')+l*RH,h:RH});
+ const nm=nl(mtr);for(let l=0;l<nm;l++)rows.push({k:'m',l,y:top('#mu')+l*RHM,h:RHM});
+ if(sfx.length)rows.push({k:'s',l:0,y:top('#mu')+nm*RHM+2,h:RH});
+ el.innerHTML=rows.map(r=>{const it=items(r.k,r.l),has=it.length>0,hid=has&&it.every(o=>o.hid),mut=has&&it.every(o=>o.mut),eye=r.k!='m'&&r.k!='s',spk=r.k=='c'||r.k=='o'||r.k=='m'||r.k=='s',first=r.l==0;
+  return `<div class="th ${r.h>30?'big':''}" style="top:${r.y}px;height:${r.h}px" data-k="${r.k}" data-l="${r.l}">`
+   +(eye?`<button class="te ${hid?'off':''}" data-th="eye" aria-label="${hid?'Show':'Hide'} layer">${ico(hid?'eyeoff':'eye')}</button>`:'<i></i>')
+   +(spk?`<button class="te ${mut?'off':''}" data-th="spk" aria-label="${mut?'Unmute':'Mute'} layer">${ico(mut?'voloff':'vol')}</button>`:'<i></i>')
+   +`<button class="tk" data-th="add" style="--c:${CLR[r.k]}" aria-label="${TIT[r.k]}" title="${TIT[r.k]}">${TI[r.k]}</button></div>`}).join('')}
+{const _r=renderTL;renderTL=function(){const x=_r.apply(this,arguments);try{buildTH()}catch(e){console.error(e)}return x}}
+// a new item added from a header row goes into that row if it is free there
+let THL=null;
+{const _f=fixLanes;fixLanes=function(){if(THL){const q=THL;THL=null;const arr=q.k=='o'?ovs:q.k=='t'?texts:q.k=='m'?mtr:null;if(arr){const it=arr.filter(o=>o.lane===-1||o.lane===undefined&&0);const st=o=>o.st!==undefined?o.st:o.s,en=o=>q.k=='o'?o.st+len(o):q.k=='t'?o.e:o.st+o.dur;for(const n of it){if(!arr.some(o=>o!==n&&(o.lane||0)===q.l&&st(o)<en(n)-1e-6&&en(o)>st(n)+1e-6))n.lane=q.l}}}return _f.apply(this,arguments)}}
+$('#thd').addEventListener('pointerdown',e=>e.stopPropagation());
+$('#thd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();const r=b.closest('.th'),k=r.dataset.k,l=+r.dataset.l,a=b.dataset.th,it=items(k,l);
+ if(a=='eye'||a=='spk'){if(!it.length){toast('Nothing on this layer yet');return}const f=a=='eye'?'hid':'mut',to=!it.every(o=>o[f]);snap();it.forEach(o=>o[f]=to);chg();toast((a=='eye'?(to?'Layer hidden':'Layer shown'):(to?'Layer muted':'Layer sound on')));return}
+ if(a=='add'){if(k=='c'){$('#ad').click()}else if(k=='o'){THL={k,l};$('#fo').click()}else if(k=='m'){THL={k,l};$('#amu').click()}
+  else if(k=='t'){snap();const x=newText(t);x.lane=-1;THL={k,l};texts.push(x);selT=texts.length-1;kfT=true;tab='text';chg()}
+  else if(k=='v'){tab='fx';ui();panel()}else{tab='mus';ui();panel()}}});
+}
+
+// ===== v1.6 update 4: more shapes & collage layouts =====
+{
+const P2=Math.PI*2;
+const fill=(g,f)=>{g.fillStyle='#000';f();g.fill()};
+const circ=(g,x,y,r)=>{g.beginPath();g.arc(x,y,r,0,7);g.fill()};
+const ell=(g,x,y,rx,ry,a)=>{g.beginPath();g.ellipse(x,y,rx,ry,a||0,0,7);g.fill()};
+Object.assign(FRM,{
+cloud:{n:'Cloud',a:1.5,mask:(g,w,h)=>{g.fillStyle='#000';circ(g,w*.28,h*.62,h*.26);circ(g,w*.5,h*.45,h*.34);circ(g,w*.72,h*.6,h*.28);g.beginPath();g.roundRect?g.roundRect(w*.1,h*.58,w*.8,h*.32,h*.16):g.rect(w*.1,h*.58,w*.8,h*.32);g.fill()}},
+moon:{n:'Crescent moon',a:.85,mask:(g,w,h)=>{g.fillStyle='#000';circ(g,w*.5,h*.5,Math.min(w,h)*.5);g.globalCompositeOperation='destination-out';circ(g,w*.74,h*.4,Math.min(w,h)*.4);g.globalCompositeOperation='source-over'}},
+bolt:{n:'Lightning',a:.7,mask:(g,w,h)=>{g.fillStyle='#000';poly(g,[[w*.62,0],[w*.12,h*.56],[w*.45,h*.56],[w*.32,h],[w*.9,h*.38],[w*.55,h*.38]]);g.fill()}},
+drop:{n:'Water drop',a:.75,mask:(g,w,h)=>{g.fillStyle='#000';g.beginPath();g.moveTo(w/2,0);g.bezierCurveTo(w*.62,h*.25,w*.98,h*.5,w*.98,h*.68);g.arc(w/2,h*.68,w*.48,0,Math.PI);g.bezierCurveTo(w*.02,h*.5,w*.38,h*.25,w/2,0);g.fill()}},
+leaf:{n:'Leaf',a:.8,mask:(g,w,h)=>{g.fillStyle='#000';g.beginPath();g.moveTo(w*.5,0);g.bezierCurveTo(w*1.05,h*.3,w*.95,h*.82,w*.5,h*.9);g.bezierCurveTo(w*.05,h*.82,w*-.05,h*.3,w*.5,0);g.fill();g.fillRect(w*.47,h*.82,w*.06,h*.18)}},
+note:{n:'Music note',a:.85,mask:(g,w,h)=>{g.fillStyle='#000';ell(g,w*.3,h*.8,w*.22,h*.15,-.35);g.fillRect(w*.46,h*.1,w*.1,h*.7);g.beginPath();g.moveTo(w*.5,h*.1);g.bezierCurveTo(w*.9,h*.2,w*.95,h*.45,w*.78,h*.62);g.bezierCurveTo(w*.86,h*.4,w*.72,h*.3,w*.52,h*.3);g.fill()}},
+crown:{n:'Crown',a:1.2,mask:(g,w,h)=>{g.fillStyle='#000';poly(g,[[w*.05,h*.85],[0,h*.25],[w*.25,h*.55],[w*.5,h*.05],[w*.75,h*.55],[w,h*.25],[w*.95,h*.85]]);g.fill();g.fillRect(w*.05,h*.88,w*.9,h*.12)}},
+shield:{n:'Shield',a:.85,mask:(g,w,h)=>{g.fillStyle='#000';g.beginPath();g.moveTo(w*.5,0);g.bezierCurveTo(w*.7,h*.1,w*.85,h*.12,w,h*.12);g.lineTo(w,h*.5);g.bezierCurveTo(w,h*.78,w*.7,h*.92,w*.5,h);g.bezierCurveTo(w*.3,h*.92,0,h*.78,0,h*.5);g.lineTo(0,h*.12);g.bezierCurveTo(w*.15,h*.12,w*.3,h*.1,w*.5,0);g.fill()}},
+paw:{n:'Paw',a:1,mask:(g,w,h)=>{g.fillStyle='#000';ell(g,w*.5,h*.68,w*.3,h*.24);ell(g,w*.17,h*.42,w*.1,h*.14,-.3);ell(g,w*.38,h*.2,w*.1,h*.15,-.1);ell(g,w*.62,h*.2,w*.1,h*.15,.1);ell(g,w*.83,h*.42,w*.1,h*.14,.3)}},
+bubble:{n:'Speech bubble',a:1.2,mask:(g,w,h)=>{g.fillStyle='#000';g.beginPath();g.roundRect?g.roundRect(0,0,w,h*.78,h*.18):g.rect(0,0,w,h*.78);g.fill();poly(g,[[w*.2,h*.7],[w*.12,h],[w*.42,h*.74]]);g.fill()}},
+gift:{n:'Gift',a:1,mask:(g,w,h)=>{g.fillStyle='#000';g.fillRect(w*.08,h*.42,w*.84,h*.58);g.fillRect(0,h*.28,w,h*.16);ell(g,w*.35,h*.14,w*.17,h*.12,-.5);ell(g,w*.65,h*.14,w*.17,h*.12,.5);g.globalCompositeOperation='destination-out';g.fillRect(w*.47,h*.28,w*.06,h*.72);g.globalCompositeOperation='source-over'}},
+balloon:{n:'Balloon',a:.62,mask:(g,w,h)=>{g.fillStyle='#000';ell(g,w/2,h*.38,w*.46,h*.36);poly(g,[[w*.5,h*.72],[w*.42,h*.79],[w*.58,h*.79]]);g.fill();g.strokeStyle='#000';g.lineWidth=h*.012;g.beginPath();g.moveTo(w/2,h*.79);g.bezierCurveTo(w*.35,h*.88,w*.65,h*.94,w/2,h);g.stroke()}},
+sun:{n:'Sun',a:1,mask:(g,w,h)=>{g.fillStyle='#000';circ(g,w/2,h/2,Math.min(w,h)*.27);for(let i=0;i<12;i++){const a=i/12*P2,c=Math.cos(a),s=Math.sin(a),r0=Math.min(w,h)*.34,r1=Math.min(w,h)*.5,d=.09;poly(g,[[w/2+c*r0-s*r0*d,h/2+s*r0+c*r0*d],[w/2+c*r0+s*r0*d,h/2+s*r0-c*r0*d],[w/2+c*r1,h/2+s*r1]]);g.fill()}}},
+blossom:{n:'Blossom',a:1,mask:(g,w,h)=>{g.fillStyle='#000';const R=Math.min(w,h);for(let i=0;i<6;i++){const a=i/6*P2;circ(g,w/2+Math.cos(a)*R*.27,h/2+Math.sin(a)*R*.27,R*.23)}circ(g,w/2,h/2,R*.22)}},
+infinity:{n:'Infinity',a:1.8,mask:(g,w,h)=>{g.strokeStyle='#000';g.lineWidth=h*.3;g.lineCap='round';g.beginPath();for(let i=0;i<=120;i++){const a=i/120*P2,d=1+Math.sin(a)*Math.sin(a),x=w/2+Math.cos(a)/d*w*.4,y=h/2+Math.sin(a)*Math.cos(a)/d*h*.9;i?g.lineTo(x,y):g.moveTo(x,y)}g.closePath();g.stroke()}},
+ring:{n:'Ring',a:1,mask:(g,w,h)=>{g.fillStyle='#000';circ(g,w/2,h/2,Math.min(w,h)/2);g.globalCompositeOperation='destination-out';circ(g,w/2,h/2,Math.min(w,h)*.26);g.globalCompositeOperation='source-over'}},
+arch:{n:'Arch',a:.75,mask:(g,w,h)=>{g.fillStyle='#000';g.beginPath();g.moveTo(0,h);g.lineTo(0,w/2);g.arc(w/2,w/2,w/2,Math.PI,0);g.lineTo(w,h);g.closePath();g.fill()}},
+plus:{n:'Plus',a:1,mask:(g,w,h)=>{g.fillStyle='#000';g.fillRect(w*.34,0,w*.32,h);g.fillRect(0,h*.34,w,h*.32)}},
+pentagon:{n:'Pentagon',a:1,mask:(g,w,h)=>{g.fillStyle='#000';poly(g,[0,1,2,3,4].map(i=>[w/2+Math.cos(-Math.PI/2+i*P2/5)*w/2,h*.54+Math.sin(-Math.PI/2+i*P2/5)*h*.5]));g.fill()}},
+octagon:{n:'Octagon',a:1,mask:(g,w,h)=>{g.fillStyle='#000';poly(g,[0,1,2,3,4,5,6,7].map(i=>[w/2+Math.cos(Math.PI/8+i*P2/8)*w*.54,h/2+Math.sin(Math.PI/8+i*P2/8)*h*.54]));g.fill()}},
+starburst:{n:'Star burst',a:1,mask:(g,w,h)=>{g.fillStyle='#000';const P=[];for(let i=0;i<24;i++){const r=i%2?.38:.5,a=-Math.PI/2+i*P2/24;P.push([w/2+Math.cos(a)*r*w,h/2+Math.sin(a)*r*h])}poly(g,P);g.fill()}},
+plane:{n:'Paper plane',a:1.2,mask:(g,w,h)=>{g.fillStyle='#000';poly(g,[[0,h*.45],[w,0],[w*.7,h],[w*.46,h*.62]]);g.fill()}},
+});
+// more collage layouts (rectangles)
+{const c=COL.custom;delete COL.custom;const g3=(n,m)=>Array.from({length:n*m},(_,i)=>[(i%m)/m,Math.floor(i/m)/n,1/m,1/n]);Object.assign(COL,{
+'8 grid':g3(4,2),'10 grid':g3(5,2),'15 grid':g3(5,3),'20 grid':g3(5,4),
+'2 + 3':[[0,0,.5,.5],[.5,0,.5,.5],[0,.5,1/3,.5],[1/3,.5,1/3,.5],[2/3,.5,1/3,.5]],
+'3 + 2':[[0,0,1/3,.5],[1/3,0,1/3,.5],[2/3,0,1/3,.5],[0,.5,.5,.5],[.5,.5,.5,.5]],
+'Tall + 4':[[0,0,.4,1],[.4,0,.6,.25],[.4,.25,.6,.25],[.4,.5,.6,.25],[.4,.75,.6,.25]],
+'Magazine':[[0,0,.62,.5],[.62,0,.38,.3],[.62,.3,.38,.2],[0,.5,.38,.5],[.38,.5,.62,.5]],
+'Polaroids':[[.04,.03,.44,.44],[.52,.03,.44,.44],[.04,.52,.44,.44],[.52,.52,.44,.44]],
+'Triptych':[[0,.1,.3,.8],[.35,.1,.3,.8],[.7,.1,.3,.8]],
+'Cross':[[.33,0,.34,.33],[0,.33,.33,.34],[.33,.33,.34,.34],[.67,.33,.33,.34],[.33,.67,.34,.33]],
+'Frame of 8':[[0,0,.34,.34],[.34,0,.32,.34],[.66,0,.34,.34],[0,.34,.34,.32],[.66,.34,.34,.32],[0,.66,.34,.34],[.34,.66,.32,.34],[.66,.66,.34,.34]],
+'Wide + 2':[[0,0,1,.6],[0,.6,.5,.4],[.5,.6,.5,.4]],
+'Steps':[[0,0,.25,1],[.25,.15,.25,.85],[.5,.3,.25,.7],[.75,.45,.25,.55]]});COL.custom=c}
+}
+
+// ===== v1.6 update 4: max 3 devices per login, reset password with a code, auto log-out, installs counter =====
+{
+const DEV=(()=>{let d=LS.getItem('ed_dev');if(!/^[0-9a-f]{32}$/.test(d||'')){d=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');try{LS.setItem('ed_dev',d)}catch(_){}}return d})();
+const PLAT=hasNative()?'apk':'web';window.EDDEV=DEV;
+{const _c=cloudCall;cloudCall=function(p,b){return _c(p,{dev:DEV,plat:PLAT,...(b||{})})}}
+// ---- the white "more than 3 devices" screen (menu stays usable) ----
+document.body.insertAdjacentHTML('beforeend','<div id="devlock" hidden><div class="dlb"><div class="dli">!</div><h2>Too many devices</h2><p>We observed the same login in more than 3 devices. Please reset the password.</p><p class="dls">Open the menu (☰) and choose <b>Reset password</b>.</p></div></div>');
+const lockPos=()=>{const h=document.querySelector('header');document.documentElement.style.setProperty('--dlt',(h?Math.ceil(h.getBoundingClientRect().bottom):56)+'px')};
+function setLock(on){const e=$('#devlock');if(!e)return;if(on){lockPos();if(playing)try{pause()}catch(_){}if(document.body.classList.contains('cge')){tab='trim';try{ui();panel()}catch(_){}}}e.hidden=!on;document.body.classList.toggle('devlock',!!on)}
+window.devLock=setLock;
+async function forceLogout(msg){setLock(false);try{await saveP()}catch(_){}LS.removeItem('ed_me');LS.removeItem('ed_guest');me=null;try{resetP()}catch(_){}closeS();ui();panel();lm='in';loginUI(msg)}
+let SKIPLO=false;
+{const _lo=logout;logout=async function(){const u=users()[me];if(!SKIPLO&&me&&u&&u.h&&cloudUrl())cloudCall('/logout',{key:me,h:u.h});setLock(false);return _lo()}}
+async function devCheck(){if(!me||!cloudUrl()||document.hidden)return;const u=users()[me];if(!u||!u.h)return;const r=await cloudCall('/status',{key:me,h:u.h});if(!me)return;if(r.status==401){forceLogout('Your password was changed or reset. Please log in with your new password.');return}if(r.ok)setLock(!!r.over)}
+window.devCheck=devCheck;
+setTimeout(devCheck,2500);setInterval(devCheck,40000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)devCheck()});addEventListener('online',devCheck);
+{const _dl=doLogin;doLogin=async function(){const x=await _dl.apply(this,arguments);setTimeout(devCheck,900);return x}}
+// count this phone once a day (anonymous)
+setTimeout(()=>{try{if(!cloudUrl())return;const k=+LS.getItem('ed_ping')||0;if(Date.now()-k>12*36e5){cloudCall('/ping',{}).then(r=>{if(r&&r.ok)LS.setItem('ed_ping',String(Date.now()))})}}catch(_){}},3500);
+// ---- reset password ----
+let RS={step:0,key:'',tok:'',to:''};
+const eh=s=>esc(String(s||''));
+function resetUI(msg,ok){const e=RS;let body='';
+ if(e.step==0)body=`<p class="mu">Enter the email or mobile number of your account. We will send a 6-digit code to it.</p><input type="text" id="rsk" placeholder="name@example.com" value="${eh(e.key)}" inputmode="email" autocomplete="off"><button class="ac" id="rsgo">Send code</button>`;
+ else if(e.step==1)body=`<p class="mu">We will send a 6-digit code to your registered ${/@/.test(e.key)?'email':'mobile number'}: <b>${eh(e.key)}</b></p><button class="ac" id="rssend">Send code</button>`;
+ else if(e.step==2)body=`<p class="mu">Enter the 6-digit code we sent to <b>${eh(e.to||e.key)}</b>.</p><input type="text" id="rsotp" placeholder="6-digit code" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><button class="ac" id="rsver">Verify code</button><button id="rsagain">Send a new code</button>`;
+ else body=`<p class="mu">Code verified. Choose a new password (at least 6 characters).</p><input type="password" id="rsp1" placeholder="New password" autocomplete="new-password"><input type="password" id="rsp2" placeholder="Confirm password" autocomplete="new-password"><button class="ac" id="rsset">Change password</button>`;
+ scr(`<div class="pg"><div class="row" style="padding:0"><button id="rsback">Back</button><b style="flex:1;text-align:center;font-size:18px">Reset password</b></div><div class="card">${body}<p class="mu" id="rsmsg" style="color:${ok?'#34c759':'#ff7a7a'}">${eh(msg||'')}</p></div></div>`);scrN='rs'}
+window.resetUI=(k)=>{RS={step:k?1:0,key:k||'',tok:'',to:''};resetUI()};
+const rsErr=r=>r.net?'Could not reach the server. Check your internet and try again.':r.off?'Password reset needs the Editor cloud server, which is not switched on in this build.':(r.error||'Something went wrong. Please try again.');
+$('#sc').addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('button');if(!b||scrN!='rs')return;const id=b.id,say=(m,ok)=>{const q=$('#rsmsg');if(q){q.textContent=m;q.style.color=ok?'#34c759':'#ff7a7a'}};
+ if(id=='rsback'){closeS();if(!me){lm='in';loginUI()}return}
+ const wait=t=>{b.disabled=true;b.dataset.t=b.textContent;b.textContent=t},done=()=>{b.disabled=false;if(b.dataset.t)b.textContent=b.dataset.t};
+ if(id=='rsgo'||id=='rssend'||id=='rsagain'){if(id=='rsgo'){const v=($('#rsk').value||'').trim().toLowerCase();if(v.length<5)return say('Enter your email or mobile number.');RS.key=/@/.test(v)?v:v.replace(/[^\d+]/g,'')}
+  wait('Sending…');const r=await cloudCall('/reset/otp',{key:RS.key});done();
+  if(r.status==202&&r.ok){RS.step=2;RS.to=r.to||RS.key;resetUI('Code sent. It is valid for 5 minutes.',1)}else say(r.status==404?'No account found for this email or number.':rsErr(r));return}
+ if(id=='rsver'){const c=($('#rsotp').value||'').trim();if(!/^\d{6}$/.test(c))return say('Enter the 6-digit code.');wait('Checking…');const r=await cloudCall('/reset/verify',{key:RS.key,otp:c});done();
+  if(r.status==200&&r.token){RS.tok=r.token;RS.step=3;resetUI()}else say(r.status==401?'Wrong code. Please check and try again.':rsErr(r));return}
+ if(id=='rsset'){const a=$('#rsp1').value,c=$('#rsp2').value;if(a.length<6)return say('Password must be at least 6 characters.');if(a!==c)return say('Entered password is not matching. Please re-enter and submit.');
+  wait('Saving…');const r=await cloudCall('/reset/set',{key:RS.key,token:RS.tok,h:await hash(a)});done();
+  if(r.status==200&&r.ok){SKIPLO=true;try{await logout()}finally{SKIPLO=false}loginUI('Password changed. Please log in with your new password.')}else say(rsErr(r))}});
+// menu + login entries
+{const _m=menuUI;menuUI=function(){_m.apply(this,arguments);const b=$('#m_lo'),dp=$('#dp');if(me&&b)b.insertAdjacentHTML('beforebegin','<button id="m_rp">🔑 Reset password</button>');
+ if(PLAT=='web'&&cloudUrl()&&dp){dp.insertAdjacentHTML('beforeend','<span class="mu" id="m_ins">Devices using Editor: …</span>');fetch(cloudUrl()+'/stats').then(r=>r.json()).then(j=>{const e=$('#m_ins');if(e&&j&&j.ok)e.innerHTML=`Devices using Editor: <b>${j.installs}</b> <span style="opacity:.75">(Android app ${j.apk} · web ${j.web} · active in 30 days ${j.active30})</span>`}).catch(()=>{const e=$('#m_ins');if(e)e.remove()})}}}
+$('#dr').addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#m_rp')){$('#dr').hidden=true;RS={step:me?1:0,key:me||'',tok:'',to:''};resetUI()}});
+{const _l=loginUI;loginUI=function(m){_l(m);const p=$('#sc .pg');if(p&&lm=='in'&&!$('#lfp'))p.insertAdjacentHTML('beforeend','<button id="lfp" style="margin-top:4px">Forgot password?</button>')}}
+$('#sc').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#lfp');if(b){RS={step:0,key:'',tok:'',to:''};resetUI()}});
 }
 
 ui();panel();tick();boot();if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});

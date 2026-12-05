@@ -73,3 +73,24 @@ The selection is saved with the project and used in export. "Auto: people" still
 **Grand intros (14 new templates, first tab in Templates).** Curtain Opening, Ribbon Cutting, Red Carpet Welcome, Grand Gates, Cinema Iris, Royal Blue Premiere, Welcome Balloons, Golden Gala, Emerald Launch, Inauguration Day, Premiere Night, Welcome Home, Purple Show Curtain, Birthday Curtain Reveal. They are drawn as sharp vector animation (curtains part, ribbon is cut with confetti, gates open with light, etc.) on 1080-wide backgrounds, with the title appearing as the reveal finishes. The 15 effects behind them (curtains, ribbon, gates, iris, carpet, flashes, poppers, balloons, gold frame, shine, searchlights) are also in the Effects list.
 
 **Manual beats: accurate waveform.** The wave is now a true min/max peak display at 5 ms resolution (no flattening), so high notes and hits show at their real height. Detected hits are marked with small teal triangles, **Add beat** snaps to the nearest hit within a tiny window (switch with "Snap to hits"), zoom -/+ for pinpoint placement, a seconds grid, and a bigger tap area on beat dots. Drawing is cached and only redraws when something changes, so it no longer lags.
+
+
+## Update 4
+
+**Colour > Mix now picks exact colours.** With Mix on, touch the picture: the exact colour under your finger is picked (up to 6 picks), and dragging up/down raises or lowers it everywhere that colour appears in the image (face and hands change together). Mix off = normal sliders. Each pick can be selected or removed from the Mix panel.
+
+**Custom mask screen.** The Done / Back bar now sits below the status/notification bar.
+
+**Timeline header (like VN / Edits / LR).** A fixed column left of 0 s with one row per layer: eye (hide/show), speaker (mute/unmute) and the layer icon (main video, overlay, text T+, music). Texts group under the text icon (eye only), music under the music icon (speaker only), overlays under the overlay icon (each new overlay goes into the same group). Every sub-layer has its own controls; the icon adds a new item to that group.
+
+**Playhead line** is now a thin multicolour line like the sliders. The end-markers stay yellow. Wording like "add at yellow line" now reads "current position".
+
+**More shapes and frames.** About 22 new mask shapes and 12 new collage layouts in the Collage tab.
+
+**Max 3 devices per login.** A 4th device shows a white screen "We observed the same login in more than 3 devices. Please reset the password." The editor is blocked; only the Menu works. Logging out on one of the devices also clears the warning. Tester accounts are exempt.
+
+**Reset password (Menu, and "Forgot password?" on login).** A 6-digit code goes to the registered email/phone, then new password + confirm. If they differ: "Entered password is not matching. Please re-enter and submit." After saving, you must log in again. Every other device using the old password is logged out automatically and asked to log in again (checked every 40 s and when the app is opened).
+
+**Devices counter (web version only, Menu).** Shows how many devices use Editor (Android app / web / active in 30 days). Hidden in the APK.
+
+**Server must be redeployed on Render** (server.js in this package; env MAX_DEVICES optional, default 3). Without it the device limit and reset do nothing.
