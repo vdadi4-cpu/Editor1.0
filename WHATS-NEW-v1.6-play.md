@@ -94,3 +94,12 @@ The selection is saved with the project and used in export. "Auto: people" still
 **Devices counter (web version only, Menu).** Shows how many devices use Editor (Android app / web / active in 30 days). Hidden in the APK.
 
 **Server must be redeployed on Render** (server.js in this package; env MAX_DEVICES optional, default 3). Without it the device limit and reset do nothing.
+
+
+## Update 5
+
+**Layer controls are hidden until you want them.** The timeline's left column now shows only a small eye button. Tap it to show every row's eye / speaker / layer icons; tap again to hide them. Your choice is remembered.
+
+**Bottom tools collapse automatically.** The tool tabs (Cutout, Mask, Crop, Colour ... and their sliders) stay folded behind a slim "Edit tools" bar, so the preview and timeline get the space (about 130 px more timeline on a normal phone, and a much bigger preview on small phones). Tap the bar or a tool to open it. Selecting a layer, Split, Duplicate, Copy, Paste, Delete, Add video or Overlay folds it again. Desktop layout is unchanged.
+
+**Overlay button now copies instead of moving.** On a main video it puts a copy on the overlay layer and the main video stays. On a selected overlay it puts a copy on the next free layer and the original stays. Press again to go one layer further. Delete either one with Delete; Layer up / Layer down (Overlay tab) still switch layers. "Send to main track" is unchanged.
