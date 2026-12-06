@@ -110,3 +110,10 @@ The selection is saved with the project and used in export. "Auto: people" still
 - Edit tools: the strip is now just a thin arrow line (no text) in both states; no automatic collapse.
 - Timeline layer icons are smaller with a clear gap, so overlay and text icons no longer merge.
 - Saved music: after restoring a backup the saved list is merged with what was on the phone and any music still stored in the app but missing from the list is recovered automatically (also checked at start-up). If an old backup truly contains no music, nothing can be recovered.
+
+
+## Update 7
+
+- **Sound effects open in their own screen** (Sound effects button, and the sound-effects icon in the timeline column): search, categories, preview and "+ Add" at the current position; you can add several, then tap Done. The Music tab at the bottom is unchanged and only shows music.
+- The music "+" in the timeline column now opens the Music tab (it used to open sound effects).
+- Edit tools bar: when collapsed it reads "Edit tools" with an arrow; when expanded it is just the thin arrow line.

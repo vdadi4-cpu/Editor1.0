@@ -343,6 +343,16 @@ body.cge #bth,body.cgm #bth,body.pnbig #bth{display:none}
 #thd .th .te{height:22px}
 #thd #thx{min-width:28px}
 #bth{min-height:0;height:18px}
+
+#bth.lb{height:24px;gap:6px;font-size:12.5px;font-weight:700}
+#bth.lb span{letter-spacing:.02em}
+/* sound effects screen */
+#sxs[hidden]{display:none}
+#sxs{position:fixed;inset:0;z-index:9;background:var(--bg);display:flex;flex-direction:column}
+#sxs .sxsb{display:flex;flex-direction:column;flex:1;min-height:0;padding:calc(max(env(safe-area-inset-top,0px),30px) + 10px) 14px calc(max(env(safe-area-inset-bottom,0px),12px) + 8px);max-width:640px;width:100%;margin:0 auto;box-sizing:border-box}
+#sxs .sxst{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:19px}
+#sxs .sxl{flex:1;min-height:0;max-height:none}
+body.sxsopen #thd{display:none}
 </style></head><body>
 <header><div style="display:flex;align-items:center;gap:8px"><button id="mn" aria-label="Menu">☰</button><h1>Editor</h1><span class="mu" style="margin:0;font-size:11px">v1.6</span></div><div style="display:flex;gap:6px"><button id="un">Undo</button><button class="ac" id="ex">Export</button></div></header>
 <div id="stage"><canvas id="cv"></canvas><div id="fsc"><button id="fsp" class="ac">Play</button><span id="fst"></span><button id="fsx">Exit</button></div>
@@ -4904,9 +4914,9 @@ let THL=null;
 $('#thd').addEventListener('pointerdown',e=>e.stopPropagation());
 $('#thd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();const r=b.closest('.th'),k=r.dataset.k,l=+r.dataset.l,a=b.dataset.th,it=items(k,l);
  if(a=='eye'||a=='spk'){if(!it.length){toast('Nothing on this layer yet');return}const f=a=='eye'?'hid':'mut',to=!it.every(o=>o[f]);snap();it.forEach(o=>o[f]=to);chg();toast((a=='eye'?(to?'Layer hidden':'Layer shown'):(to?'Layer muted':'Layer sound on')));return}
- if(a=='add'){if(k=='c'){$('#ad').click()}else if(k=='o'){THL={k,l};$('#fo').click()}else if(k=='m'){THL={k,l};$('#amu').click()}
+ if(a=='add'){if(k=='c'){$('#ad').click()}else if(k=='o'){THL={k,l};$('#fo').click()}else if(k=='m'){THL={k,l};SXM.on=0;sxStop();tab='mus';ui();panel();window.bSet&&bSet(false)}
   else if(k=='t'){snap();const x=newText(t);x.lane=-1;THL={k,l};texts.push(x);selT=texts.length-1;kfT=true;tab='text';chg()}
-  else if(k=='v'){tab='fx';ui();panel()}else{tab='mus';ui();panel()}}});
+  else if(k=='v'){tab='fx';ui();panel()}else{window.openSfx?openSfx():(tab='mus',ui(),panel())}}});
 }
 
 // ===== v1.6 update 4: more shapes & collage layouts =====
@@ -5018,7 +5028,7 @@ putThx();
 let BC=(()=>{const v=LS.getItem('ed_bcol');return v==='1'?true:v==='0'?false:!navigator.webdriver})();   // remembered; fully controlled by the user (test browsers start open)
 document.querySelector('#tgl').insertAdjacentHTML('beforebegin','<button id="bth" type="button"></button>');
 const bth=$('#bth');
-function bthDraw(){bth.innerHTML=SVG(BC?'<path d="M6 15l6-6 6 6"/>':'<path d="M6 9l6 6 6-6"/>');bth.setAttribute('aria-expanded',String(!BC));bth.setAttribute('aria-label',BC?'Show edit tools':'Hide edit tools');bth.title=BC?'Show edit tools':'Hide edit tools'}
+function bthDraw(){bth.innerHTML=(BC?'<span>Edit tools</span>':'')+SVG(BC?'<path d="M6 15l6-6 6 6"/>':'<path d="M6 9l6 6 6-6"/>');bth.classList.toggle('lb',BC);bth.setAttribute('aria-expanded',String(!BC));bth.setAttribute('aria-label',BC?'Show edit tools':'Hide edit tools');bth.title=BC?'Show edit tools':'Hide edit tools'}
 function bSync(){const on=BC&&!MOBQ.matches;B.classList.toggle('bcol',on);bth.hidden=MOBQ.matches;bthDraw();clearTimeout(bSync.t);bSync.t=setTimeout(()=>{try{cvoLayout();cvoDraw()}catch(_){}},120)}
 function bSet(c){if(BC===c)return;BC=c;try{LS.setItem('ed_bcol',c?'1':'0')}catch(_){}bSync();if(!c)try{panel()}catch(_){}}
 window.bSet=bSet;
@@ -5047,6 +5057,20 @@ async function ovCopy(){
   tmode='ov';chg();toast('Copied to Overlay Layer '+(((ovs[selO]||{}).lane||0)+1)+'. The main video is still in place; delete either one if you do not need it.');return}
  toast('Select a main-track video or an overlay, then tap Overlay to copy it to the next layer.')}
 $('#aov').onclick=()=>{ovCopy()};
+
+// ---- 4. Sound effects open in their own screen (the Music tab stays exactly as it was) ----
+document.body.insertAdjacentHTML('beforeend','<div id="sxs" hidden role="dialog" aria-label="Sound effects"><div class="sxsb"><div class="sxst"><b>Sound effects</b><button id="sxsd" class="ac">Done</button></div><div class="sxh"><input type="text" id="sxsq" placeholder="Search sound effects…" autocomplete="off"></div><div class="chips sxcat" id="sxsc"></div><p class="mu sxn">Tap a sound to listen. Tap “＋ Add” to put it on the timeline at the current position.</p><div id="sxsl" class="sxl"></div><div class="chips"><button id="sxso">+ Own sound</button></div></div></div>');
+let XS=false;
+const xs=$('#sxs');
+function xsDraw(){$('#sxsc').innerHTML=['For you',...SXC].map(c=>`<button data-sxc="${c}" class="${!SXM.q&&SXM.cat==c?'on':''}">${c}</button>`).join('');$('#sxsl').innerHTML=sxRows()}
+window.openSfx=function(){if(playing)try{pause()}catch(_){}XS=true;SXM.on=0;SXM.q='';$('#sxsq').value='';xs.hidden=false;B.classList.add('sxsopen');xsDraw()};
+function xsClose(){XS=false;sxStop();xs.hidden=true;B.classList.remove('sxsopen')}
+{const _r=sxRefresh;sxRefresh=function(){if(XS){const l=$('#sxsl');if(l)l.innerHTML=sxRows()}_r()}}
+{const _a=addSfx;addSfx=async function(id){if(!XS)return _a.apply(this,arguments);await _a.apply(this,arguments);if(XS)toast('Added “'+((SFXL.find(a=>a[0]==id)||[0,id])[1])+'” at '+t.toFixed(1)+' s')}}
+xs.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,[data-sxp]');if(!b)return;const d=b.dataset;
+ if(b.id=='sxsd')xsClose();else if(d.sxp)sxPrev(d.sxp);else if(d.sxa){sxStop();addSfx(d.sxa)}else if(d.sxc){SXM.cat=d.sxc;SXM.q='';$('#sxsq').value='';sxStop();xsDraw()}else if(b.id=='sxso'){sxStop();$('#asf').click()}});
+$('#sxsq').addEventListener('input',e=>{SXM.q=e.target.value;sxRefresh()});
+$('#amu').onclick=()=>openSfx();
 }
 
 ui();panel();tick();boot();if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
