@@ -100,6 +100,13 @@ The selection is saved with the project and used in export. "Auto: people" still
 
 **Layer controls are hidden until you want them.** The timeline's left column now shows only a small eye button. Tap it to show every row's eye / speaker / layer icons; tap again to hide them. Your choice is remembered.
 
-**Bottom tools collapse automatically.** The tool tabs (Cutout, Mask, Crop, Colour ... and their sliders) stay folded behind a slim "Edit tools" bar, so the preview and timeline get the space (about 130 px more timeline on a normal phone, and a much bigger preview on small phones). Tap the bar or a tool to open it. Selecting a layer, Split, Duplicate, Copy, Paste, Delete, Add video or Overlay folds it again. Desktop layout is unchanged.
+**Bottom tools collapse automatically.** The tool tabs (Cutout, Mask, Crop, Colour ... and their sliders) stay folded behind a slim "Edit tools" bar, so the preview and timeline get the space (about 130 px more timeline on a normal phone, and a much bigger preview on small phones). It is controlled only by you through one thin arrow line; nothing opens or closes automatically (your last choice is remembered). Desktop layout is unchanged.
 
 **Overlay button now copies instead of moving.** On a main video it puts a copy on the overlay layer and the main video stays. On a selected overlay it puts a copy on the next free layer and the original stays. Press again to go one layer further. Delete either one with Delete; Layer up / Layer down (Overlay tab) still switch layers. "Send to main track" is unchanged.
+
+
+## Update 6
+
+- Edit tools: the strip is now just a thin arrow line (no text) in both states; no automatic collapse.
+- Timeline layer icons are smaller with a clear gap, so overlay and text icons no longer merge.
+- Saved music: after restoring a backup the saved list is merged with what was on the phone and any music still stored in the app but missing from the list is recovered automatically (also checked at start-up). If an old backup truly contains no music, nothing can be recovered.
