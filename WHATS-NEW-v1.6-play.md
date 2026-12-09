@@ -117,3 +117,18 @@ The selection is saved with the project and used in export. "Auto: people" still
 - **Sound effects open in their own screen** (Sound effects button, and the sound-effects icon in the timeline column): search, categories, preview and "+ Add" at the current position; you can add several, then tap Done. The Music tab at the bottom is unchanged and only shows music.
 - The music "+" in the timeline column now opens the Music tab (it used to open sound effects).
 - Edit tools bar: when collapsed it reads "Edit tools" with an arrow; when expanded it is just the thin arrow line.
+
+
+## Update 8
+
+- **Keyframes stay independent per layer.** "Apply to all" on the Keys and Animate tabs used to be remembered and copied keyframes to every clip and overlay, which is why deleting keyframes on one layer changed the main track. It now starts off every time, switches off when you select another layer, and only reaches layers of the same kind (main to main, overlay to overlay). Copies and duplicates of a layer carry their own separate keyframes.
+- **Split keeps the animation exactly.** Both halves keep their original keyframes and the cut point gets a keyframe whose curve is fitted so the motion matches the unsplit layer.
+- **Batch keyframes (Keys tab).** Tap "Batch keyframes", tick the keyframes you want, tap Copy. Select any other layer (video/overlay to video/overlay, text to text), open Keys and use "Batch paste at playhead" or "Paste at start". Paste options only appear after a batch copy; normal keyframe use is unchanged. Undo works.
+- **Layer rows close up.** When a whole overlay (or text / music) layer is deleted, the layers below move up and the left-column rows follow; at least one row always stays.
+
+
+## Update 9
+
+- **Masks belong to one layer only.** The cause of the main-track mask also changing the overlay was the "Apply to all" switch (it was remembered and copied the mask to every clip and overlay). It now starts OFF every time, switches itself off when you select another layer, and never reaches a different kind of layer. Each video / overlay keeps its own mask, size, rotation, feather and invert.
+- **Mask handles on the picture.** With a mask shape chosen, the mask is outlined on the preview. Drag the picture to move it, drag ⟳ to rotate, ↔ (or ↕ for Mirror) to resize, the ⌄ arrows to feather, or pinch with two fingers to resize and turn. The sliders and shapes still work as before. (Custom drawn masks keep their own editor.)
+- **Speed 0.25x – 100x** (video and overlay): log slider, preset chips (0.5x … 100x) and an exact number box. Above 16x the preview steps through the clip because browsers cannot play faster; export is unaffected.

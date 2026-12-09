@@ -353,6 +353,11 @@ body.cge #bth,body.cgm #bth,body.pnbig #bth{display:none}
 #sxs .sxst{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:19px}
 #sxs .sxl{flex:1;min-height:0;max-height:none}
 body.sxsopen #thd{display:none}
+/* batch keyframes */
+.kfbx{margin-top:8px}.kfbx b{font-size:13px;display:block}.kfbx .kfpb{margin-top:6px;padding:8px;border-radius:12px;background:rgba(52,199,89,.12)}
+.kfd.bsl{opacity:.75;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.kfd.bsel{background:#34c759!important;box-shadow:0 0 0 3px rgba(52,199,89,.45)!important;opacity:1}
+.kph{pointer-events:none}
 </style></head><body>
 <header><div style="display:flex;align-items:center;gap:8px"><button id="mn" aria-label="Menu">☰</button><h1>Editor</h1><span class="mu" style="margin:0;font-size:11px">v1.6</span></div><div style="display:flex;gap:6px"><button id="un">Undo</button><button class="ac" id="ex">Export</button></div></header>
 <div id="stage"><canvas id="cv"></canvas><div id="fsc"><button id="fsp" class="ac">Play</button><span id="fst"></span><button id="fsx">Exit</button></div>
@@ -374,13 +379,13 @@ const fmt=s=>{s=Math.max(0,s);return String(Math.floor(s/60)).padStart(2,'0')+':
 const toast=m=>{const e=$('#ts');e.textContent=m;e.style.display='block';clearTimeout(toast.k);toast.k=setTimeout(()=>e.style.display='none',2200)};
 function at(tm){let a=0;for(let i=0;i<clips.length;i++){const l=len(clips[i]);if(tm<a+l||i==clips.length-1)return{i,l:Math.min(Math.max(tm-a,0),l)};a+=l}return{i:0,l:0}}
 function audio(){if(ac)return ac.resume();ac=new AudioContext();const s=ac.createMediaElementSource(v);gain=ac.createGain();dest=ac.createMediaStreamDestination();s.connect(gain);gain.connect(ac.destination);gain.connect(dest);an=ac.createAnalyser();an.fftSize=512;s.connect(an);const ms=ac.createMediaElementSource(au);mg=ac.createGain();ms.connect(mg);mg.connect(ac.destination);mg.connect(dest);v2.muted=false;const s2=ac.createMediaElementSource(v2);gain2=ac.createGain();s2.connect(gain2);gain2.connect(ac.destination);gain2.connect(dest)}
-function load(i,l,go){const c=clips[i];if(!c)return;pi=i;if(!isV(c)){v.pause();return}const ap=()=>{v.currentTime=srcT(c,l);v.playbackRate=c.sp;if(gain)gain.gain.value=c.rev?0:c.vol;go&&!c.rev?v.play().catch(()=>{}):v.pause()};
+function load(i,l,go){const c=clips[i];if(!c)return;pi=i;if(!isV(c)){v.pause();return}const ap=()=>{v.currentTime=srcT(c,l);v.playbackRate=c.sp;if(gain)gain.gain.value=c.rev?0:c.vol;go&&!c.rev&&!(c.sp>16)?v.play().catch(()=>{}):v.pause()};
 if(v.dataset.u!==c.url){v.dataset.u=c.url;v.src=c.url;v.onloadedmetadata=ap}else ap()}
 function seek(tm){t=Math.min(Math.max(tm,0),projEnd());sfxMark();if(!clips.length)return;const p=at(t);load(p.i,p.l,playing&&t<total()-.001);syncScroll()}
 function play(){if(!clips.length)return;audio();if(t>=projEnd()-.05)t=0;playing=true;sfxMark();const p=at(t);load(p.i,p.l,t<total()-.001);ui()}
 function pause(){playing=false;v.pause();ui();if(exporting)fin()}
 function tick0(n){const dt=tick.l&&n?Math.min(1,(n-tick.l)/1000):0;tick.l=n;if(playing&&(t>=total()-.0005||!clips.length)){if(t>=projEnd()-.03){t=projEnd();pause()}else{t=Math.min(projEnd(),t+dt);if(!v.paused)v.pause()}}else if(playing&&clips[pi]&&!isV(clips[pi])){const c=clips[pi],e=off(pi)+len(c);t=Math.min(t+dt,e);if(t>=e-.001){if(pi<clips.length-1)load(pi+1,0,true);else{t=total();if(projEnd()<=total()+.05)pause()}}}else if(playing&&clips[pi]&&clips[pi].rev&&isV(clips[pi])){const c=clips[pi],e=off(pi)+len(c);t=Math.min(t+dt,e);if(t>=e-.001){if(pi<clips.length-1)load(pi+1,0,true);else{t=total();if(projEnd()<=total()+.05)pause()}}}else if(playing&&v.readyState>=1){const c=clips[pi];if(c){if(v.currentTime>=c.out-.04||v.ended){if(pi<clips.length-1)load(pi+1,0,true);else{t=total();if(projEnd()<=total()+.05)pause()}}else if(v.dataset.u===c.url&&!v.seeking){t=off(pi)+Math.max(0,(v.currentTime-c.in)/c.sp)}}}
-if(playing&&clips.length&&t>=projEnd()-.06){t=projEnd();pause()}if(playing&&t<total()-.001&&isV(clips[pi])&&!clips[pi].rev&&v.paused&&!v.seeking&&v.readyState>=3&&!v.ended)v.play().catch(()=>{});{const c=clips[pi];if(gain&&isV(c)){const l=t-off(pi),L=len(c);gain.gain.value=Math.max(0,c.vol*fadeG(c.fi,c.fo,l,L))*(c.mut||c.hid||c.rev?0:1)}}syncRev();syncOv();syncMus();sfxTick();draw();outCopy();head()}
+if(playing&&clips.length&&t>=projEnd()-.06){t=projEnd();pause()}if(playing&&t<total()-.001&&isV(clips[pi])&&!clips[pi].rev&&!(clips[pi].sp>16)&&v.paused&&!v.seeking&&v.readyState>=3&&!v.ended)v.play().catch(()=>{});{const c=clips[pi];if(gain&&isV(c)){const l=t-off(pi),L=len(c);gain.gain.value=Math.max(0,c.vol*fadeG(c.fi,c.fo,l,L))*(c.mut||c.hid||c.rev?0:1)}}syncRev();syncOv();syncMus();sfxTick();draw();outCopy();head()}
 const NF=(()=>{const k=document.createElement('canvas').getContext('2d');k.filter='blur(1px)';return k.filter!=='blur(1px)'})();
 let GL,gp,gu;
 function glDraw(f,W,H,w,h){if(!GL){const c=document.createElement('canvas');GL=c.getContext('webgl',{preserveDrawingBuffer:true});const g=GL,sh=(t,x)=>{const o=g.createShader(t);g.shaderSource(o,x);g.compileShader(o);return o};gp=g.createProgram();
@@ -710,7 +715,7 @@ function vid(W,H,tr){const p=at(t),c=clips[p.i];if(c)drawClip(c,v,p.l,W,H,tr)}
 function ovl(W,H){if(ai>=0&&ovs[ai])drawClip(ovs[ai],v2,t-ovs[ai].st,W,H,null)}
 function syncOv(){const i=ovs.findIndex(o=>t>=o.st&&t<o.st+len(o));ai=i;if(i<0){if(!v2.paused)v2.pause();return}const o=ovs[i];if(!isV(o)){if(!v2.paused)v2.pause();return}const g2=o.in+(t-o.st)*o.sp;
 if(v2.dataset.u!==o.url){v2.dataset.u=o.url;v2.src=o.url;v2.onloadedmetadata=()=>{v2.currentTime=g2;v2.playbackRate=o.sp;if(playing)v2.play().catch(()=>{})}}
-else{v2.playbackRate=o.sp;if(Math.abs(v2.currentTime-g2)>(playing?.35:.04))v2.currentTime=g2;if(playing&&v2.paused)v2.play().catch(()=>{});if(!playing&&!v2.paused)v2.pause()}
+else{v2.playbackRate=o.sp;if(Math.abs(v2.currentTime-g2)>(playing?.35:.04))v2.currentTime=g2;if(playing&&v2.paused&&!(o.sp>16))v2.play().catch(()=>{});if((!playing||o.sp>16)&&!v2.paused)v2.pause();if(o.sp>16&&!v2.seeking&&Math.abs(v2.currentTime-g2)>.02)v2.currentTime=g2}
 if(gain2){const l=t-o.st,L=len(o);gain2.gain.value=Math.max(0,o.vol*fadeG(o.fi,o.fo,l,L))*(o.mut||o.hid?0:1)}}
 function tgl(){const e=$('#tgl'),x=texts[selT];e.textContent=kfT&&x?'Editing: Text “'+x.txt+'”':tmode=='ov'&&ovs[selO]?'Editing: Overlay · '+ovs[selO].name:clips[sel]?'Editing: Main video · '+clips[sel].name:'';$('#fsp').textContent=playing?'Pause':'Play'}
 function hit(e){const[px,py]=cpos(e),[W0,H0]=R[ratio];let b=null,bd=9;
@@ -1551,7 +1556,7 @@ function ensureAEl(e,own){if(!ac||e._g)return;if(own){e._g=own;return}try{const 
 const ovEl=o=>{const e=OVM.get(o);return e&&ELO.get(e)===o?e:null},activeOvs=()=>ovs.filter(o=>!o.hid&&t>=o.st&&t<o.st+len(o));
 function syncOv(){const A=activeOvs();ai=ovs.findIndex(o=>A.includes(o));assignPool(A,OVPOOL,OVM,ELO,mkVid);const act=new Set(A);for(const e of OVPOOL){const o=ELO.get(e);if(!o||!act.has(o)||OVM.get(o)!==e||!isV(o)){if(!e.paused)e.pause()}}
 for(const o of A){if(!isV(o))continue;const e=ovEl(o),g2=o.in+(t-o.st)*o.sp;if(e.dataset.u!==o.url){e.dataset.u=o.url;e.src=o.url;e.onloadedmetadata=()=>{e.currentTime=g2;e.playbackRate=o.sp;if(playing)e.play().catch(()=>{})}}
-else{e.playbackRate=o.sp;if(Math.abs(e.currentTime-g2)>(playing?.35:.04))e.currentTime=g2;if(playing&&e.paused)e.play().catch(()=>{});if(!playing&&!e.paused)e.pause()}
+else{e.playbackRate=o.sp;if(Math.abs(e.currentTime-g2)>(playing?.35:.04))e.currentTime=g2;if(playing&&e.paused&&!(o.sp>16))e.play().catch(()=>{});if((!playing||o.sp>16)&&!e.paused)e.pause();if(o.sp>16&&!e.seeking&&Math.abs(e.currentTime-g2)>.02)e.currentTime=g2}
 ensureAEl(e,e===v2?gain2:null);if(e._g){const l=t-o.st,L=len(o);e._g.gain.value=Math.max(0,o.vol*fadeG(o.fi,o.fo,l,L))*(o.mut||o.hid?0:1)}}}
 function ovl(W,H){const A=activeOvs().map((o,i)=>[o,i]).sort((a,b)=>(a[0].lane||0)-(b[0].lane||0)||a[1]-b[1]);for(const[o]of A)drawClip(o,isV(o)?(ovEl(o)||v2):v2,t-o.st,W,H,null)}
 function syncMus(){const A=mtr.filter(m=>!m.mut&&m.url&&t>=m.st&&t<m.st+m.dur);assignPool(A,AUP,AUM,AUE,mkAud);const act=new Set(A);for(const e of AUP){const m=AUE.get(e);if(!m||!act.has(m)||AUM.get(m)!==e){if(!e.paused)e.pause()}}
@@ -1960,7 +1965,7 @@ if(!WD.at||Math.abs(t-WD.t)>.0005){WD.t=t;WD.at=now;return}
 const stuck=now-WD.at;if(stuck<700)return;WD.stall=1;
 const c=clips[pi],why='video '+(v.error?'error '+v.error.code:'state '+v.readyState)+(v.paused?', paused':'')+(v.seeking?', seeking':'');window.__wd=why;
 if(now-WD.msg>7000){WD.msg=now;try{toast('Preview was stuck ('+why+'). Recovering…')}catch(_){}}
-if(c&&isV(c)&&!c.rev){if(v.paused&&v.readyState>=2&&!v.seeking){v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})}
+if(c&&isV(c)&&!c.rev&&!(c.sp>16)){if(v.paused&&v.readyState>=2&&!v.seeking){v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})}
 if((v.error||v.readyState<2)&&stuck>1500&&now-WD.rl>4000){WD.rl=now;relinkClip(c).then(ok=>{if(!ok){v.dataset.u='';const p=at(t);load(p.i,p.l,true)}})}}
 t=Math.min(projEnd(),t+dt);WD.t=t}}
 // the music waveform no longer blocks the screen: it waits, works in small pieces and skips giant files
@@ -5071,6 +5076,110 @@ xs.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('butt
  if(b.id=='sxsd')xsClose();else if(d.sxp)sxPrev(d.sxp);else if(d.sxa){sxStop();addSfx(d.sxa)}else if(d.sxc){SXM.cat=d.sxc;SXM.q='';$('#sxsq').value='';sxStop();xsDraw()}else if(b.id=='sxso'){sxStop();$('#asf').click()}});
 $('#sxsq').addEventListener('input',e=>{SXM.q=e.target.value;sxRefresh()});
 $('#amu').onclick=()=>openSfx();
+}
+
+// ===== v1.6 update 8: independent keyframes per layer, exact split, Batch keyframes, tidy layer rows =====
+{
+// ---- A. "Apply to all" is a one-time convenience and can never leak into another layer: it starts off every time (never remembered),
+//         switches off the moment you select another layer, and only reaches layers of the SAME kind (main <-> main, overlay <-> overlay).
+try{for(const k in AAT)AAT[k]=false;ALL=false;LS.setItem('ed_aat',JSON.stringify(AAT));LS.setItem('ed_all','0')}catch(_){}
+let lastT=null;
+{const _p=panel;panel=function(){const T=(typeof tg=='function')?tg():cur();if(T!==lastT){if(lastT!==null){for(const k in AAT)AAT[k]=false;ALL=false}lastT=T}return _p.apply(this,arguments)}}
+{const _b=bcast;bcast=function(){if(ALL&&!kfT&&tab!='trim'&&tab!='vol'&&tab!='tr'&&tab!='mus'){const c=cur();if(!c)return;const pool=tmode=='ov'?ovs:clips;
+  if(tab=='kf'||tab=='an'){pool.forEach(o=>{if(o!==c)o.kf=cl1(c.kf)});return}
+  const K=BK[tab];if(!K)return _b.apply(this,arguments);pool.forEach(o=>{if(o!==c)K.forEach(k=>o[k]=cl1(c[k]))});return}
+  if(ALL&&!kfT&&tab=='tr'&&tmode=='ov')return;return _b.apply(this,arguments)}}
+// ---- B. Split keeps the animation EXACTLY: the cut gets a keyframe whose easing is fitted to the part of the curve it covers
+const EZB=(a,p0,p1)=>{const e=a.e||'io';if(e=='lin'||e=='hold')return{e};const f=p=>ezf({e:a.e,bz:a.bz},p),d=f(p1)-f(p0);if(Math.abs(d)<1e-4)return{e:'lin'};
+ let sAA=0,sAB=0,sBB=0,sAg=0,sBg=0;for(let i=1;i<24;i++){const u=i/24,g=(f(p0+(p1-p0)*u)-f(p0))/d-u*u*u,A=3*u*(1-u)*(1-u),B=3*u*u*(1-u);sAA+=A*A;sAB+=A*B;sBB+=B*B;sAg+=A*g;sBg+=B*g}
+ const det=sAA*sBB-sAB*sAB;if(Math.abs(det)<1e-9)return{e:'lin'};const y1=(sAg*sBB-sBg*sAB)/det,y2=(sBg*sAA-sAg*sAB)/det;return{e:'bz',bz:[1/3,+y1.toFixed(4),2/3,+y2.toFixed(4)]}};
+{const _s=splitObj;splitObj=function(c,l){const r=_s.apply(this,arguments);try{const K=c.kf||[];if(K.length<2)return r;const[a,b]=r;
+  let pi=-1,ni=-1;K.forEach((k,i)=>{if(k.t<l-.02)pi=i});for(let i=0;i<K.length;i++)if(K[i].t>l+.02){ni=i;break}
+  if(pi<0||ni<0||ni<=pi)return r;const kp=K[pi],kn=K[ni],sp=kn.t-kp.t;if(sp<=1e-4)return r;const p0=(l-kp.t)/sp,fa=EZB(kp,0,p0),fb=EZB(kp,p0,1);
+  const ia=a.kf.findIndex(k=>Math.abs(k.t-kp.t)<1e-6);if(ia>=0){a.kf[ia].e=fa.e;if(fa.bz)a.kf[ia].bz=fa.bz;else delete a.kf[ia].bz}
+  if(b.kf[0]&&Math.abs(b.kf[0].t)<1e-6){b.kf[0].e=fb.e;if(fb.bz)b.kf[0].bz=fb.bz;else delete b.kf[0].bz}}catch(e){console.error(e)}return r}}
+// ---- C. Batch keyframes: select several keyframes, copy them, paste them on any other layer (or later on the same one)
+const KB={on:0,sel:new Set(),T:null,clip:null};
+const kind=T=>T.txt!==undefined?'text':'media';
+const nameOf=T=>T.txt!==undefined?('Text “'+String(T.txt).slice(0,14)+'”'):(T.name||'Layer').slice(0,18);
+{const _k=KFP;KFP=function(){let h=_k.apply(this,arguments);const T=tg();if(!T)return h;if(KB.T!==T){KB.T=T;KB.sel=new Set();KB.on=0}const K=T.kf||[];KB.sel.forEach(i=>{if(i>=K.length)KB.sel.delete(i)});
+  if(KB.on)h=h.replace(/class="kfd([^"]*)" data-k2="(\d+)"/g,(m,o,i)=>`class="kfd${o.trimEnd()} ${KB.sel.has(+i)?'bsel':'bsl'}" data-k2="${i}"`);
+  let x=`<div class="kfbx" id="kfbx">`;
+  if(KB.on){x+=`<b>Batch keyframes</b><small class="mu">Tap the keyframes you want (${KB.sel.size} of ${K.length} selected), then Copy.</small><div class="chips"><button data-kfb="all">Select all</button><button data-kfb="none">None</button><button class="ac" data-kfb="copy"${KB.sel.size?'':' disabled'}>Copy ${KB.sel.size||''}</button><button data-kfb="done">Done</button></div>`}
+  else{x+=`<div class="chips"><button data-kfb="mode"${K.length?'':' disabled'}>▦ Batch keyframes</button></div>`;
+   if(KB.clip){const same=kind(T)==KB.clip.kind;x+=`<div class="kfpb"><small class="mu">📋 ${KB.clip.keys.length} keyframe${KB.clip.keys.length>1?'s':''} copied from <b>${esc(KB.clip.name)}</b>${same?'':' · can only be pasted on '+(KB.clip.kind=='text'?'text':'video / overlay')+' layers'}</small><div class="chips"><button class="ac" data-kfb="pp"${same?'':' disabled'}>Batch paste at playhead</button><button data-kfb="ps"${same?'':' disabled'}>Paste at start</button><button data-kfb="clr">Clear copied</button></div></div>`}}
+  return h+x+'</div>'}}
+$('#pn').addEventListener('click',e=>{if(tab!='kf')return;const T=tg();if(!T)return;
+ const d=e.target.closest&&e.target.closest('[data-k2]');
+ if(KB.on&&d){e.stopImmediatePropagation();e.preventDefault();const i=+d.dataset.k2;KB.sel.has(i)?KB.sel.delete(i):KB.sel.add(i);panel();return}
+ const b=e.target.closest&&e.target.closest('[data-kfb]');if(!b||b.disabled)return;e.stopImmediatePropagation();const a=b.dataset.kfb,K=T.kf||[];
+ if(a=='mode'){KB.on=1;KB.sel=new Set();panel()}
+ else if(a=='done'){KB.on=0;KB.sel=new Set();panel()}
+ else if(a=='all'){KB.sel=new Set(K.map((_,i)=>i));panel()}
+ else if(a=='none'){KB.sel=new Set();panel()}
+ else if(a=='copy'){const idx=[...KB.sel].sort((x,y)=>x-y);if(!idx.length)return toast('Select at least one keyframe');const t0=K[idx[0]].t;KB.clip={kind:kind(T),name:nameOf(T),t0,keys:idx.map(i=>({...cl(K[i]),t:K[i].t-t0}))};KB.on=0;KB.sel=new Set();panel();toast(idx.length+' keyframe'+(idx.length>1?'s':'')+' copied. Select another layer, open Keys and tap Batch paste.')}
+ else if(a=='clr'){KB.clip=null;panel()}
+ else if(a=='pp'||a=='ps'){const C=KB.clip;if(!C)return;if(kind(T)!=C.kind)return toast('These keyframes can only be pasted on '+(C.kind=='text'?'text':'video / overlay')+' layers');
+  const L=kfSpan(T),base=a=='pp'?Math.min(lt(T),L):0;snap();let kept=0,drop=0;const add=[];C.keys.forEach(k=>{const nt=+(k.t+base).toFixed(3);if(nt>L+.001){drop++;return}add.push({...cl(k),t:Math.min(nt,L)});kept++});
+  if(!kept){return toast('No room: move the timeline earlier or use Paste at start')}
+  if(T.klock)T.klock=0;T.kf=[...(T.kf||[]).filter(q=>!add.some(n=>Math.abs(n.t-q.t)<.05)),...add].sort((p,q)=>p.t-q.t);ks=Math.max(0,T.kf.findIndex(q=>Math.abs(q.t-add[0].t)<.05));ui();panel();draw();toast(kept+' keyframe'+(kept>1?'s':'')+' pasted'+(drop?' · '+drop+' did not fit in this layer':''))}
+},true);
+// ---- D. Layer rows in the left column close up when a whole layer is deleted (layer 3 moves into empty layer 2)
+function compactLanes(){for(const A of [ovs,texts,fxl,mtr]){const ls=[...new Set(A.filter(o=>(o.lane|0)>=0&&o.lane!==undefined&&o.lane!==-1).map(o=>o.lane|0))].sort((a,b)=>a-b);if(!ls.length)continue;let gap=false;ls.forEach((l,i)=>{if(l!==i)gap=true});if(!gap)continue;const m=new Map(ls.map((l,i)=>[l,i]));A.forEach(o=>{if(o.lane!==undefined&&o.lane>=0)o.lane=m.get(o.lane|0)})}}
+{const _r=renderTL;renderTL=function(){try{compactLanes()}catch(e){console.error(e)}return _r.apply(this,arguments)}}
+}
+
+// ===== v1.6 update 9: speed up to 100x, on-screen mask handles for every video / overlay layer =====
+{
+// ---- 1. Speed 0.25x - 100x ----
+{const d=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,'playbackRate');if(d&&d.set&&!HTMLMediaElement.prototype.__pbr){HTMLMediaElement.prototype.__pbr=1;Object.defineProperty(HTMLMediaElement.prototype,'playbackRate',{get:d.get,set(x){try{d.set.call(this,Math.min(16,Math.max(.0625,+x||1)))}catch(_){}},configurable:true})}}
+const SPMIN=.25,SPMAX=100,spPos=s=>Math.round(1000*Math.log(Math.min(SPMAX,Math.max(SPMIN,s))/SPMIN)/Math.log(SPMAX/SPMIN)),spVal=p=>{const v=SPMIN*Math.pow(SPMAX/SPMIN,p/1000);return v<10?+v.toFixed(2):v<30?+v.toFixed(1):Math.round(v)};
+const spFmt=x=>(+x<10?(+x).toFixed(2):+x<30?(+x).toFixed(1):String(Math.round(+x)))+'x';
+{const _S=SPP;SPP=function(c){let h=_S.apply(this,arguments);const row=`<label class="rw"><span>Speed</span><input type="range" id="spl" min="0" max="1000" step="1" value="${spPos(c.sp||1)}"><output id="o_spl">${spFmt(c.sp||1)}</output></label><div class="chips spq">${[.5,1,2,4,8,16,30,60,100].map(v=>`<button data-spv="${v}" class="${Math.abs((c.sp||1)-v)<.01?'on':''}">${v}x</button>`).join('')}</div><label class="rw"><span>Exact</span><input type="number" id="spn" min="${SPMIN}" max="${SPMAX}" step="0.05" inputmode="decimal" value="${+(c.sp||1).toFixed(2)}" style="width:90px"><output>0.25x – 100x</output></label>`;
+  const r=/<label class="rw"><span>Speed<\/span>[\s\S]*?<\/label>/;return r.test(h)?h.replace(r,row):row+h}}
+function setSp(v,live){const c=cur();if(!c||!isV(c))return;v=Math.min(SPMAX,Math.max(SPMIN,+v||1));c.sp=v;renderTL();head();if(!live){panel()}else{const o=$('#o_spl');if(o)o.textContent=spFmt(v);const n=$('#spn');if(n&&document.activeElement!==n)n.value=+v.toFixed(2)}try{seek(t)}catch(_){}}
+$('#pn').addEventListener('pointerdown',e=>{if(e.target.id=='spl')snap()});
+$('#pn').addEventListener('input',e=>{if(e.target.id=='spl')setSp(spVal(+e.target.value),true)});
+$('#pn').addEventListener('change',e=>{if(e.target.id=='spn'){snap();setSp(e.target.value)}});
+$('#pn').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-spv]');if(b){snap();setSp(b.dataset.spv)}});
+// beyond 16x the browser cannot play fast enough, so the preview steps through the clip (export is unaffected)
+{const _d=draw;draw=function(){try{if(!exporting){const p=clips.length&&t<=total()+.001?at(t):null,c=p&&clips[p.i];if(c&&isV(c)&&!c.rev&&c.sp>16&&v){if(!v.paused)v.pause();const s=srcT(c,p.l);if(!v.seeking&&v.readyState>=1&&Math.abs(v.currentTime-s)>.02)v.currentTime=s}}}catch(_){}return _d.apply(this,arguments)}}
+// ---- 2. Mask handles on the picture (video / overlay), like the text mask ----
+const mkc=v=>Math.max(.05,Math.min(3,v)),P2=new Map();let D2=null;
+function mkLayer(){if(exporting||ESon||playing||document.body.classList.contains('cge')||tab!='mk'||kfT)return null;const c=cur();if(!c||!c.mk||c.mk=='none'||c.mk=='custom')return null;
+ const W=cv.width,H=cv.height;let l,el;if(c.st!==undefined){const e0=ovEl(c);if(!e0||!activeOvs().includes(c))return null;l=t-c.st;el=e0}else{if(t>total()+.001)return null;const p=at(t);if(clips[p.i]!==c)return null;l=p.l;el=v}
+ let sw=W,sh=H;if(c.url){const S=c.img?imgOf(c.url):el;sw=c.img?S.naturalWidth:S.videoWidth;sh=c.img?S.naturalHeight:S.videoHeight;if(!sw)return null}
+ const k=kv(c,l),s0=c.url?(c.st!==undefined||fit=='fit'?Math.min:Math.max)(W/sw,H/sh):1,bw=c.url?sw*s0:W,bh=c.url?sh*s0:H,z=Math.max(.02,k.s*c.fl),th=(k.r||0)*Math.PI/180,u=W/540,m=c.mk;
+ const ph=th+(k.mr||0)*Math.PI/180,cth=Math.cos(th),sth=Math.sin(th),ox=k.mx*bw,oy=k.my*bh,cxm=W/2+k.x*W+z*(ox*cth-oy*sth),cym=H/2+k.y*H+z*(ox*sth+oy*cth),mn=Math.min(bw,bh),R=z*mn*k.ms/2,cp=Math.cos(ph),sp=Math.sin(ph),L=(a,b)=>[cxm+a*cp-b*sp,cym+a*sp+b*cp],fd=36*u+(c.mf||0)*1.2*u;
+ const ell=m=='ellipse',rx=ell?z*W*k.ms/2:R,ry=ell?z*H*k.ms/2:R,rect=m=='box'||m=='rbox',mir=m=='mirror',line=m=='line',hx=rect?(m=='rbox'?1.2:1):1;
+ return{c,W,H,k,bw,bh,z,th,ph,u,m,cxm,cym,R,rx,ry,ell,mir,line,fd,mn,L,h:{rot:L(0,-110*u),siz:line?null:mir?L(0,R*.5):L(rx*hx,0),fb:L(0,fd),ft:L(0,-fd)}}}
+window.mkMediaGeo=mkLayer;
+window.mkToClient=(px,py)=>{const r=cv.getBoundingClientRect(),[W,H]=R_[ratio],s=Math.min(r.width/W,r.height/H),dw=W*s,dh=H*s;return[r.left+(r.width-dw)/2+px/cv.width*dw,r.top+(r.height-dh)/2+py/cv.height*dh]};
+const R_=R;
+function drawGuide(W,H){const G=mkLayer();if(!G)return;const{c,k,u}=G;cx.save();cx.setTransform(1,0,0,1,0,0);cx.lineJoin='round';cx.lineCap='round';cx.shadowColor='rgba(0,0,0,.65)';cx.shadowBlur=3*u;
+ cx.save();cx.translate(W/2+k.x*W,H/2+k.y*H);cx.rotate(G.th);cx.scale(G.z,G.z);cx.translate(-W/2,-H/2);cx.translate(W/2+k.mx*G.bw,H/2+k.my*G.bh);cx.rotate((k.mr||0)*Math.PI/180);cx.translate(-G.bw/2,-G.bh/2);mask(c.mk,G.bw,G.bh,k.ms,cx);cx.strokeStyle='#ffd84a';cx.lineWidth=2.4*u/G.z;cx.stroke();cx.restore();
+ cx.beginPath();cx.arc(G.cxm,G.cym,6*u,0,7);cx.strokeStyle='#fff';cx.lineWidth=2*u;cx.stroke();
+ const dot=(p,txt)=>{cx.beginPath();cx.arc(p[0],p[1],14*u,0,7);cx.fillStyle='#fff';cx.fill();cx.shadowBlur=0;cx.fillStyle='#111';cx.font='700 '+(16*u)+'px system-ui';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(txt,p[0],p[1]+1*u);cx.shadowBlur=3*u};
+ if(G.h.siz)dot(G.h.siz,G.mir?'↕':'↔');dot(G.h.rot,'⟳');
+ cx.shadowBlur=0;cx.lineWidth=3*u;for(const[p,d]of[[G.h.fb,1],[G.h.ft,-1]]){cx.save();cx.translate(p[0],p[1]);cx.rotate(G.ph);cx.beginPath();cx.moveTo(-9*u,-4*u*d);cx.lineTo(0,4*u*d);cx.lineTo(9*u,-4*u*d);cx.strokeStyle='#fff';cx.stroke();cx.restore()}
+ cx.restore()}
+{const _sb=selBox;selBox=function(W,H){const r=_sb.apply(this,arguments);try{drawGuide(W,H)}catch(_){}return r}}
+const pt=e=>{const[px,py]=cpos(e);return[px*cv.width,py*cv.height]};
+function down(e){const G=mkLayer();if(!G)return;e.stopImmediatePropagation();e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}P2.set(e.pointerId,pt(e));const c=G.c;
+ if(P2.size==2){const Q=[...P2.values()];D2={m:'pinch',c,d0:Math.hypot(Q[0][0]-Q[1][0],Q[0][1]-Q[1][1]),a0:Math.atan2(Q[1][1]-Q[0][1],Q[1][0]-Q[0][0]),ms:G.k.ms,mr:G.k.mr||0};return}
+ const[X,Y]=pt(e),tol=32*G.u,hit=p=>p&&Math.hypot(X-p[0],Y-p[1])<tol;let m='move';if(hit(G.h.rot))m='rot';else if(hit(G.h.siz))m='siz';else if(hit(G.h.fb)||hit(G.h.ft))m='fth';
+ snap();D2={m,c,X0:X,Y0:Y,mx0:G.k.mx,my0:G.k.my}}
+function move(e){if(!D2||!P2.has(e.pointerId))return;e.stopImmediatePropagation();const c=D2.c;P2.set(e.pointerId,pt(e));
+ if(D2.m=='pinch'){if(P2.size<2)return;const Q=[...P2.values()],d=Math.hypot(Q[0][0]-Q[1][0],Q[0][1]-Q[1][1]),a=Math.atan2(Q[1][1]-Q[0][1],Q[1][0]-Q[0][0]);setp(c,'ms',mkc(D2.ms*d/Math.max(8,D2.d0)));let r=Math.round(D2.mr+(a-D2.a0)*180/Math.PI);r=((r+180)%360+360)%360-180;setp(c,'mr',r);draw();return}
+ const G=mkLayer();if(!G||G.c!==c)return;const[X,Y]=pt(e),dx=X-G.cxm,dy=Y-G.cym,cp=Math.cos(G.ph),sp=Math.sin(G.ph),lx=dx*cp+dy*sp,ly=-dx*sp+dy*cp,m=D2.m;
+ if(m=='move'){const ddx=X-D2.X0,ddy=Y-D2.Y0,ct=Math.cos(G.th),st=Math.sin(G.th),lx2=(ddx*ct+ddy*st)/G.z,ly2=(-ddx*st+ddy*ct)/G.z;setp(c,'mx',Math.max(-1,Math.min(1,D2.mx0+lx2/G.bw)));setp(c,'my',Math.max(-1,Math.min(1,D2.my0+ly2/G.bh)))}
+ else if(m=='rot'){let r=Math.round(Math.atan2(dx,-dy)*180/Math.PI-G.th*180/Math.PI);r=((r+180)%360+360)%360-180;setp(c,'mr',r)}
+ else if(m=='siz'){const hx=G.m=='rbox'?1.2:1;if(G.mir)setp(c,'ms',mkc(4*Math.abs(ly)/(G.z*G.mn)));else if(G.ell)setp(c,'ms',mkc(2*Math.abs(lx)/(G.z*G.W)));else setp(c,'ms',mkc(2*Math.abs(lx)/(hx*G.z*G.mn)))}
+ else if(m=='fth')c.mf=Math.max(0,Math.min(100,Math.round((Math.abs(ly)-36*G.u)/(1.2*G.u))));
+ draw()}
+function up(e){P2.delete(e.pointerId);if(!D2)return;if(D2.m=='pinch'&&P2.size>0)return;D2=null;panel()}
+cv.addEventListener('pointerdown',down,true);cv.addEventListener('pointermove',move,true);cv.addEventListener('pointerup',up,true);cv.addEventListener('pointercancel',up,true);
+{const _M=MKP;MKP=function(c){let h=_M.apply(this,arguments);return h+(c.mk&&c.mk!='none'&&c.mk!='custom'?'<p class="mu">Drag the picture to move the mask · ⟳ rotate · ↔ size · ⌄ feather · pinch with two fingers to resize and turn. Every layer keeps its own mask.</p>':'')}}
 }
 
 ui();panel();tick();boot();if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
