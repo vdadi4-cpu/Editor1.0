@@ -353,11 +353,6 @@ body.cge #bth,body.cgm #bth,body.pnbig #bth{display:none}
 #sxs .sxst{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:19px}
 #sxs .sxl{flex:1;min-height:0;max-height:none}
 body.sxsopen #thd{display:none}
-/* batch keyframes */
-.kfbx{margin-top:8px}.kfbx b{font-size:13px;display:block}.kfbx .kfpb{margin-top:6px;padding:8px;border-radius:12px;background:rgba(52,199,89,.12)}
-.kfd.bsl{opacity:.75;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
-.kfd.bsel{background:#34c759!important;box-shadow:0 0 0 3px rgba(52,199,89,.45)!important;opacity:1}
-.kph{pointer-events:none}
 </style></head><body>
 <header><div style="display:flex;align-items:center;gap:8px"><button id="mn" aria-label="Menu">☰</button><h1>Editor</h1><span class="mu" style="margin:0;font-size:11px">v1.6</span></div><div style="display:flex;gap:6px"><button id="un">Undo</button><button class="ac" id="ex">Export</button></div></header>
 <div id="stage"><canvas id="cv"></canvas><div id="fsc"><button id="fsp" class="ac">Play</button><span id="fst"></span><button id="fsx">Exit</button></div>
@@ -5076,54 +5071,6 @@ xs.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('butt
  if(b.id=='sxsd')xsClose();else if(d.sxp)sxPrev(d.sxp);else if(d.sxa){sxStop();addSfx(d.sxa)}else if(d.sxc){SXM.cat=d.sxc;SXM.q='';$('#sxsq').value='';sxStop();xsDraw()}else if(b.id=='sxso'){sxStop();$('#asf').click()}});
 $('#sxsq').addEventListener('input',e=>{SXM.q=e.target.value;sxRefresh()});
 $('#amu').onclick=()=>openSfx();
-}
-
-// ===== v1.6 update 8: independent keyframes per layer, exact split, Batch keyframes, tidy layer rows =====
-{
-// ---- A. "Apply to all" on Keys / Animate is a one-time convenience: never remembered, switches off when you pick another layer,
-//         and only reaches layers of the same kind (main <-> main, overlay <-> overlay). Layers stay independent.
-try{AAT.kf=false;AAT.an=false;LS.setItem('ed_aat',JSON.stringify(AAT))}catch(_){}
-let lastT=null;
-{const _p=panel;panel=function(){if(tab=='kf'||tab=='an'){const T=tg();if(T!==lastT){if(lastT!==null&&(AAT.kf||AAT.an)){AAT.kf=false;AAT.an=false;ALL=false}lastT=T}}return _p.apply(this,arguments)}}
-{const _b=bcast;bcast=function(){if(ALL&&(tab=='kf'||tab=='an')&&!kfT){const c=cur();if(!c)return;const pool=tmode=='ov'?ovs:clips;pool.forEach(o=>{if(o!==c)o.kf=cl1(c.kf)});return}return _b.apply(this,arguments)}}
-// ---- B. Split keeps the animation EXACTLY: the cut gets a keyframe whose easing is fitted to the part of the curve it covers
-const EZB=(a,p0,p1)=>{const e=a.e||'io';if(e=='lin'||e=='hold')return{e};const f=p=>ezf({e:a.e,bz:a.bz},p),d=f(p1)-f(p0);if(Math.abs(d)<1e-4)return{e:'lin'};
- let sAA=0,sAB=0,sBB=0,sAg=0,sBg=0;for(let i=1;i<24;i++){const u=i/24,g=(f(p0+(p1-p0)*u)-f(p0))/d-u*u*u,A=3*u*(1-u)*(1-u),B=3*u*u*(1-u);sAA+=A*A;sAB+=A*B;sBB+=B*B;sAg+=A*g;sBg+=B*g}
- const det=sAA*sBB-sAB*sAB;if(Math.abs(det)<1e-9)return{e:'lin'};const y1=(sAg*sBB-sBg*sAB)/det,y2=(sBg*sAA-sAg*sAB)/det;return{e:'bz',bz:[1/3,+y1.toFixed(4),2/3,+y2.toFixed(4)]}};
-{const _s=splitObj;splitObj=function(c,l){const r=_s.apply(this,arguments);try{const K=c.kf||[];if(K.length<2)return r;const[a,b]=r;
-  let pi=-1,ni=-1;K.forEach((k,i)=>{if(k.t<l-.02)pi=i});for(let i=0;i<K.length;i++)if(K[i].t>l+.02){ni=i;break}
-  if(pi<0||ni<0||ni<=pi)return r;const kp=K[pi],kn=K[ni],sp=kn.t-kp.t;if(sp<=1e-4)return r;const p0=(l-kp.t)/sp,fa=EZB(kp,0,p0),fb=EZB(kp,p0,1);
-  const ia=a.kf.findIndex(k=>Math.abs(k.t-kp.t)<1e-6);if(ia>=0){a.kf[ia].e=fa.e;if(fa.bz)a.kf[ia].bz=fa.bz;else delete a.kf[ia].bz}
-  if(b.kf[0]&&Math.abs(b.kf[0].t)<1e-6){b.kf[0].e=fb.e;if(fb.bz)b.kf[0].bz=fb.bz;else delete b.kf[0].bz}}catch(e){console.error(e)}return r}}
-// ---- C. Batch keyframes: select several keyframes, copy them, paste them on any other layer (or later on the same one)
-const KB={on:0,sel:new Set(),T:null,clip:null};
-const kind=T=>T.txt!==undefined?'text':'media';
-const nameOf=T=>T.txt!==undefined?('Text “'+String(T.txt).slice(0,14)+'”'):(T.name||'Layer').slice(0,18);
-{const _k=KFP;KFP=function(){let h=_k.apply(this,arguments);const T=tg();if(!T)return h;if(KB.T!==T){KB.T=T;KB.sel=new Set();KB.on=0}const K=T.kf||[];KB.sel.forEach(i=>{if(i>=K.length)KB.sel.delete(i)});
-  if(KB.on)h=h.replace(/class="kfd([^"]*)" data-k2="(\d+)"/g,(m,o,i)=>`class="kfd${o.trimEnd()} ${KB.sel.has(+i)?'bsel':'bsl'}" data-k2="${i}"`);
-  let x=`<div class="kfbx" id="kfbx">`;
-  if(KB.on){x+=`<b>Batch keyframes</b><small class="mu">Tap the keyframes you want (${KB.sel.size} of ${K.length} selected), then Copy.</small><div class="chips"><button data-kfb="all">Select all</button><button data-kfb="none">None</button><button class="ac" data-kfb="copy"${KB.sel.size?'':' disabled'}>Copy ${KB.sel.size||''}</button><button data-kfb="done">Done</button></div>`}
-  else{x+=`<div class="chips"><button data-kfb="mode"${K.length?'':' disabled'}>▦ Batch keyframes</button></div>`;
-   if(KB.clip){const same=kind(T)==KB.clip.kind;x+=`<div class="kfpb"><small class="mu">📋 ${KB.clip.keys.length} keyframe${KB.clip.keys.length>1?'s':''} copied from <b>${esc(KB.clip.name)}</b>${same?'':' · can only be pasted on '+(KB.clip.kind=='text'?'text':'video / overlay')+' layers'}</small><div class="chips"><button class="ac" data-kfb="pp"${same?'':' disabled'}>Batch paste at playhead</button><button data-kfb="ps"${same?'':' disabled'}>Paste at start</button><button data-kfb="clr">Clear copied</button></div></div>`}}
-  return h+x+'</div>'}}
-$('#pn').addEventListener('click',e=>{if(tab!='kf')return;const T=tg();if(!T)return;
- const d=e.target.closest&&e.target.closest('[data-k2]');
- if(KB.on&&d){e.stopImmediatePropagation();e.preventDefault();const i=+d.dataset.k2;KB.sel.has(i)?KB.sel.delete(i):KB.sel.add(i);panel();return}
- const b=e.target.closest&&e.target.closest('[data-kfb]');if(!b||b.disabled)return;e.stopImmediatePropagation();const a=b.dataset.kfb,K=T.kf||[];
- if(a=='mode'){KB.on=1;KB.sel=new Set();panel()}
- else if(a=='done'){KB.on=0;KB.sel=new Set();panel()}
- else if(a=='all'){KB.sel=new Set(K.map((_,i)=>i));panel()}
- else if(a=='none'){KB.sel=new Set();panel()}
- else if(a=='copy'){const idx=[...KB.sel].sort((x,y)=>x-y);if(!idx.length)return toast('Select at least one keyframe');const t0=K[idx[0]].t;KB.clip={kind:kind(T),name:nameOf(T),t0,keys:idx.map(i=>({...cl(K[i]),t:K[i].t-t0}))};KB.on=0;KB.sel=new Set();panel();toast(idx.length+' keyframe'+(idx.length>1?'s':'')+' copied. Select another layer, open Keys and tap Batch paste.')}
- else if(a=='clr'){KB.clip=null;panel()}
- else if(a=='pp'||a=='ps'){const C=KB.clip;if(!C)return;if(kind(T)!=C.kind)return toast('These keyframes can only be pasted on '+(C.kind=='text'?'text':'video / overlay')+' layers');
-  const L=kfSpan(T),base=a=='pp'?Math.min(lt(T),L):0;snap();let kept=0,drop=0;const add=[];C.keys.forEach(k=>{const nt=+(k.t+base).toFixed(3);if(nt>L+.001){drop++;return}add.push({...cl(k),t:Math.min(nt,L)});kept++});
-  if(!kept){return toast('No room: move the timeline earlier or use Paste at start')}
-  if(T.klock)T.klock=0;T.kf=[...(T.kf||[]).filter(q=>!add.some(n=>Math.abs(n.t-q.t)<.05)),...add].sort((p,q)=>p.t-q.t);ks=Math.max(0,T.kf.findIndex(q=>Math.abs(q.t-add[0].t)<.05));ui();panel();draw();toast(kept+' keyframe'+(kept>1?'s':'')+' pasted'+(drop?' · '+drop+' did not fit in this layer':''))}
-},true);
-// ---- D. Layer rows in the left column close up when a whole layer is deleted (layer 3 moves into empty layer 2)
-function compactLanes(){for(const A of [ovs,texts,fxl,mtr]){const ls=[...new Set(A.filter(o=>(o.lane|0)>=0&&o.lane!==undefined&&o.lane!==-1).map(o=>o.lane|0))].sort((a,b)=>a-b);if(!ls.length)continue;let gap=false;ls.forEach((l,i)=>{if(l!==i)gap=true});if(!gap)continue;const m=new Map(ls.map((l,i)=>[l,i]));A.forEach(o=>{if(o.lane!==undefined&&o.lane>=0)o.lane=m.get(o.lane|0)})}}
-{const _r=renderTL;renderTL=function(){try{compactLanes()}catch(e){console.error(e)}return _r.apply(this,arguments)}}
 }
 
 ui();panel();tick();boot();if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
