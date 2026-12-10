@@ -132,3 +132,10 @@ The selection is saved with the project and used in export. "Auto: people" still
 - **Masks belong to one layer only.** The cause of the main-track mask also changing the overlay was the "Apply to all" switch (it was remembered and copied the mask to every clip and overlay). It now starts OFF every time, switches itself off when you select another layer, and never reaches a different kind of layer. Each video / overlay keeps its own mask, size, rotation, feather and invert.
 - **Mask handles on the picture.** With a mask shape chosen, the mask is outlined on the preview. Drag the picture to move it, drag ⟳ to rotate, ↔ (or ↕ for Mirror) to resize, the ⌄ arrows to feather, or pinch with two fingers to resize and turn. The sliders and shapes still work as before. (Custom drawn masks keep their own editor.)
 - **Speed 0.25x – 100x** (video and overlay): log slider, preset chips (0.5x … 100x) and an exact number box. Above 16x the preview steps through the clip because browsers cannot play faster; export is unaffected.
+
+## Update 10 – Chroma key rebuilt
+- New keyer: keys by "how much of the key colour is in the pixel", so dark/shadowed and uneven green or blue screens are removed, while white, skin and hair are protected. Tolerance now increases smoothly; Edge softness widens the blend.
+- Spill removal now removes only the key tint (green fringe) and keeps brightness, instead of greying the whole picture.
+- Solid "Colour" layers can now be keyed (the layer disappears when its colour matches the key colour) – on main and overlay.
+- Phones without WebGL use the same maths (CPU fallback), and Matte view works there too.
+- Pick / Auto / swatches / presets / Apply-to-all behave as before.
