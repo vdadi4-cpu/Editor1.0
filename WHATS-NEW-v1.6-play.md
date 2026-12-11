@@ -139,3 +139,13 @@ The selection is saved with the project and used in export. "Auto: people" still
 - Solid "Colour" layers can now be keyed (the layer disappears when its colour matches the key colour) – on main and overlay.
 - Phones without WebGL use the same maths (CPU fallback), and Matte view works there too.
 - Pick / Auto / swatches / presets / Apply-to-all behave as before.
+
+## Update 11 – Fast speeds and Cutout selection
+- Clips faster than 3x are now driven by the timeline clock: the picture steps to the exact source frame for every moment, so a 10-second clip at 10x shows all of its content in 1 second, then moves on to the next clip. The editor and the full-screen preview now run at the same pace. Same for overlays (including masked ones). Normal and slow speeds are unchanged.
+- Cutout > Select object has new tools, with no more red and green dots:
+  - Auto subject: finds the main subject in one tap.
+  - Tap: tap the object. Add includes more, Remove takes out the colour area you tap.
+  - Box: drag a box around the object and the edges snap to the real outline.
+  - Paint, Wand, Lasso, Touch up and Move are still there.
+- The selection is shown as a bright outline with the outside dimmed. Edges are refined at full resolution.
+- Tap with the AI model (needs internet the first time) is still used when available; everything above also works offline.

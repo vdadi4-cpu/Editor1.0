@@ -379,13 +379,13 @@ const fmt=s=>{s=Math.max(0,s);return String(Math.floor(s/60)).padStart(2,'0')+':
 const toast=m=>{const e=$('#ts');e.textContent=m;e.style.display='block';clearTimeout(toast.k);toast.k=setTimeout(()=>e.style.display='none',2200)};
 function at(tm){let a=0;for(let i=0;i<clips.length;i++){const l=len(clips[i]);if(tm<a+l||i==clips.length-1)return{i,l:Math.min(Math.max(tm-a,0),l)};a+=l}return{i:0,l:0}}
 function audio(){if(ac)return ac.resume();ac=new AudioContext();const s=ac.createMediaElementSource(v);gain=ac.createGain();dest=ac.createMediaStreamDestination();s.connect(gain);gain.connect(ac.destination);gain.connect(dest);an=ac.createAnalyser();an.fftSize=512;s.connect(an);const ms=ac.createMediaElementSource(au);mg=ac.createGain();ms.connect(mg);mg.connect(ac.destination);mg.connect(dest);v2.muted=false;const s2=ac.createMediaElementSource(v2);gain2=ac.createGain();s2.connect(gain2);gain2.connect(ac.destination);gain2.connect(dest)}
-function load(i,l,go){const c=clips[i];if(!c)return;pi=i;if(!isV(c)){v.pause();return}const ap=()=>{v.currentTime=srcT(c,l);v.playbackRate=c.sp;if(gain)gain.gain.value=c.rev?0:c.vol;go&&!c.rev&&!(c.sp>16)?v.play().catch(()=>{}):v.pause()};
+function load(i,l,go){const c=clips[i];if(!c)return;pi=i;if(!isV(c)){v.pause();return}const ap=()=>{v.currentTime=srcT(c,l);v.playbackRate=c.sp;if(gain)gain.gain.value=c.rev?0:c.vol;go&&!c.rev&&!(c.sp>SKS)?v.play().catch(()=>{}):v.pause()};
 if(v.dataset.u!==c.url){v.dataset.u=c.url;v.src=c.url;v.onloadedmetadata=ap}else ap()}
 function seek(tm){t=Math.min(Math.max(tm,0),projEnd());sfxMark();if(!clips.length)return;const p=at(t);load(p.i,p.l,playing&&t<total()-.001);syncScroll()}
 function play(){if(!clips.length)return;audio();if(t>=projEnd()-.05)t=0;playing=true;sfxMark();const p=at(t);load(p.i,p.l,t<total()-.001);ui()}
 function pause(){playing=false;v.pause();ui();if(exporting)fin()}
 function tick0(n){const dt=tick.l&&n?Math.min(1,(n-tick.l)/1000):0;tick.l=n;if(playing&&(t>=total()-.0005||!clips.length)){if(t>=projEnd()-.03){t=projEnd();pause()}else{t=Math.min(projEnd(),t+dt);if(!v.paused)v.pause()}}else if(playing&&clips[pi]&&!isV(clips[pi])){const c=clips[pi],e=off(pi)+len(c);t=Math.min(t+dt,e);if(t>=e-.001){if(pi<clips.length-1)load(pi+1,0,true);else{t=total();if(projEnd()<=total()+.05)pause()}}}else if(playing&&clips[pi]&&clips[pi].rev&&isV(clips[pi])){const c=clips[pi],e=off(pi)+len(c);t=Math.min(t+dt,e);if(t>=e-.001){if(pi<clips.length-1)load(pi+1,0,true);else{t=total();if(projEnd()<=total()+.05)pause()}}}else if(playing&&v.readyState>=1){const c=clips[pi];if(c){if(v.currentTime>=c.out-.04||v.ended){if(pi<clips.length-1)load(pi+1,0,true);else{t=total();if(projEnd()<=total()+.05)pause()}}else if(v.dataset.u===c.url&&!v.seeking){t=off(pi)+Math.max(0,(v.currentTime-c.in)/c.sp)}}}
-if(playing&&clips.length&&t>=projEnd()-.06){t=projEnd();pause()}if(playing&&t<total()-.001&&isV(clips[pi])&&!clips[pi].rev&&!(clips[pi].sp>16)&&v.paused&&!v.seeking&&v.readyState>=3&&!v.ended)v.play().catch(()=>{});{const c=clips[pi];if(gain&&isV(c)){const l=t-off(pi),L=len(c);gain.gain.value=Math.max(0,c.vol*fadeG(c.fi,c.fo,l,L))*(c.mut||c.hid||c.rev?0:1)}}syncRev();syncOv();syncMus();sfxTick();draw();outCopy();head()}
+if(playing&&clips.length&&t>=projEnd()-.06){t=projEnd();pause()}if(playing&&t<total()-.001&&isV(clips[pi])&&!clips[pi].rev&&!(clips[pi].sp>SKS)&&v.paused&&!v.seeking&&v.readyState>=3&&!v.ended)v.play().catch(()=>{});{const c=clips[pi];if(gain&&isV(c)){const l=t-off(pi),L=len(c);gain.gain.value=Math.max(0,c.vol*fadeG(c.fi,c.fo,l,L))*(c.mut||c.hid||c.rev?0:1)}}syncRev();syncOv();syncMus();sfxTick();draw();outCopy();head()}
 const NF=(()=>{const k=document.createElement('canvas').getContext('2d');k.filter='blur(1px)';return k.filter!=='blur(1px)'})();
 let GL,gp,gu;
 function glDraw(f,W,H,w,h){if(!GL){const c=document.createElement('canvas');GL=c.getContext('webgl',{preserveDrawingBuffer:true});const g=GL,sh=(t,x)=>{const o=g.createShader(t);g.shaderSource(o,x);g.compileShader(o);return o};gp=g.createProgram();
@@ -715,7 +715,7 @@ function vid(W,H,tr){const p=at(t),c=clips[p.i];if(c)drawClip(c,v,p.l,W,H,tr)}
 function ovl(W,H){if(ai>=0&&ovs[ai])drawClip(ovs[ai],v2,t-ovs[ai].st,W,H,null)}
 function syncOv(){const i=ovs.findIndex(o=>t>=o.st&&t<o.st+len(o));ai=i;if(i<0){if(!v2.paused)v2.pause();return}const o=ovs[i];if(!isV(o)){if(!v2.paused)v2.pause();return}const g2=o.in+(t-o.st)*o.sp;
 if(v2.dataset.u!==o.url){v2.dataset.u=o.url;v2.src=o.url;v2.onloadedmetadata=()=>{v2.currentTime=g2;v2.playbackRate=o.sp;if(playing)v2.play().catch(()=>{})}}
-else{v2.playbackRate=o.sp;if(Math.abs(v2.currentTime-g2)>(playing?.35:.04))v2.currentTime=g2;if(playing&&v2.paused&&!(o.sp>16))v2.play().catch(()=>{});if((!playing||o.sp>16)&&!v2.paused)v2.pause();if(o.sp>16&&!v2.seeking&&Math.abs(v2.currentTime-g2)>.02)v2.currentTime=g2}
+else{v2.playbackRate=o.sp;if(Math.abs(v2.currentTime-g2)>(playing?.35:.04))v2.currentTime=g2;if(playing&&v2.paused&&!(o.sp>SKS))v2.play().catch(()=>{});if((!playing||o.sp>SKS)&&!v2.paused)v2.pause();if(o.sp>SKS&&!v2.seeking&&Math.abs(v2.currentTime-g2)>.02)v2.currentTime=g2}
 if(gain2){const l=t-o.st,L=len(o);gain2.gain.value=Math.max(0,o.vol*fadeG(o.fi,o.fo,l,L))*(o.mut||o.hid?0:1)}}
 function tgl(){const e=$('#tgl'),x=texts[selT];e.textContent=kfT&&x?'Editing: Text “'+x.txt+'”':tmode=='ov'&&ovs[selO]?'Editing: Overlay · '+ovs[selO].name:clips[sel]?'Editing: Main video · '+clips[sel].name:'';$('#fsp').textContent=playing?'Pause':'Play'}
 function hit(e){const[px,py]=cpos(e),[W0,H0]=R[ratio];let b=null,bd=9;
@@ -1556,7 +1556,7 @@ function ensureAEl(e,own){if(!ac||e._g)return;if(own){e._g=own;return}try{const 
 const ovEl=o=>{const e=OVM.get(o);return e&&ELO.get(e)===o?e:null},activeOvs=()=>ovs.filter(o=>!o.hid&&t>=o.st&&t<o.st+len(o));
 function syncOv(){const A=activeOvs();ai=ovs.findIndex(o=>A.includes(o));assignPool(A,OVPOOL,OVM,ELO,mkVid);const act=new Set(A);for(const e of OVPOOL){const o=ELO.get(e);if(!o||!act.has(o)||OVM.get(o)!==e||!isV(o)){if(!e.paused)e.pause()}}
 for(const o of A){if(!isV(o))continue;const e=ovEl(o),g2=o.in+(t-o.st)*o.sp;if(e.dataset.u!==o.url){e.dataset.u=o.url;e.src=o.url;e.onloadedmetadata=()=>{e.currentTime=g2;e.playbackRate=o.sp;if(playing)e.play().catch(()=>{})}}
-else{e.playbackRate=o.sp;if(Math.abs(e.currentTime-g2)>(playing?.35:.04))e.currentTime=g2;if(playing&&e.paused&&!(o.sp>16))e.play().catch(()=>{});if((!playing||o.sp>16)&&!e.paused)e.pause();if(o.sp>16&&!e.seeking&&Math.abs(e.currentTime-g2)>.02)e.currentTime=g2}
+else{e.playbackRate=o.sp;if(Math.abs(e.currentTime-g2)>(playing?.35:.04))e.currentTime=g2;if(playing&&e.paused&&!(o.sp>SKS))e.play().catch(()=>{});if((!playing||o.sp>SKS)&&!e.paused)e.pause();if(o.sp>SKS&&!e.seeking&&Math.abs(e.currentTime-g2)>.02)e.currentTime=g2}
 ensureAEl(e,e===v2?gain2:null);if(e._g){const l=t-o.st,L=len(o);e._g.gain.value=Math.max(0,o.vol*fadeG(o.fi,o.fo,l,L))*(o.mut||o.hid?0:1)}}}
 function ovl(W,H){const A=activeOvs().map((o,i)=>[o,i]).sort((a,b)=>(a[0].lane||0)-(b[0].lane||0)||a[1]-b[1]);for(const[o]of A)drawClip(o,isV(o)?(ovEl(o)||v2):v2,t-o.st,W,H,null)}
 function syncMus(){const A=mtr.filter(m=>!m.mut&&m.url&&t>=m.st&&t<m.st+m.dur);assignPool(A,AUP,AUM,AUE,mkAud);const act=new Set(A);for(const e of AUP){const m=AUE.get(e);if(!m||!act.has(m)||AUM.get(m)!==e){if(!e.paused)e.pause()}}
@@ -1965,7 +1965,7 @@ if(!WD.at||Math.abs(t-WD.t)>.0005){WD.t=t;WD.at=now;return}
 const stuck=now-WD.at;if(stuck<700)return;WD.stall=1;
 const c=clips[pi],why='video '+(v.error?'error '+v.error.code:'state '+v.readyState)+(v.paused?', paused':'')+(v.seeking?', seeking':'');window.__wd=why;
 if(now-WD.msg>7000){WD.msg=now;try{toast('Preview was stuck ('+why+'). Recovering…')}catch(_){}}
-if(c&&isV(c)&&!c.rev&&!(c.sp>16)){if(v.paused&&v.readyState>=2&&!v.seeking){v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})}
+if(c&&isV(c)&&!c.rev&&!(c.sp>SKS)){if(v.paused&&v.readyState>=2&&!v.seeking){v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})}
 if((v.error||v.readyState<2)&&stuck>1500&&now-WD.rl>4000){WD.rl=now;relinkClip(c).then(ok=>{if(!ok){v.dataset.u='';const p=at(t);load(p.i,p.l,true)}})}}
 t=Math.min(projEnd(),t+dt);WD.t=t}}
 // the music waveform no longer blocks the screen: it waits, works in small pieces and skips giant files
@@ -5143,7 +5143,7 @@ $('#pn').addEventListener('input',e=>{if(e.target.id=='spl')setSp(spVal(+e.targe
 $('#pn').addEventListener('change',e=>{if(e.target.id=='spn'){snap();setSp(e.target.value)}});
 $('#pn').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-spv]');if(b){snap();setSp(b.dataset.spv)}});
 // beyond 16x the browser cannot play fast enough, so the preview steps through the clip (export is unaffected)
-{const _d=draw;draw=function(){try{if(!exporting){const p=clips.length&&t<=total()+.001?at(t):null,c=p&&clips[p.i];if(c&&isV(c)&&!c.rev&&c.sp>16&&v){if(!v.paused)v.pause();const s=srcT(c,p.l);if(!v.seeking&&v.readyState>=1&&Math.abs(v.currentTime-s)>.02)v.currentTime=s}}}catch(_){}return _d.apply(this,arguments)}}
+{const _d=draw;draw=function(){try{if(!exporting){const p=clips.length&&t<=total()+.001?at(t):null,c=p&&clips[p.i];if(c&&isV(c)&&!c.rev&&c.sp>SKS&&v){if(!v.paused)v.pause();const s=srcT(c,p.l);if(!v.seeking&&v.readyState>=1&&Math.abs(v.currentTime-s)>.02)v.currentTime=s}}}catch(_){}return _d.apply(this,arguments)}}
 // ---- 2. Mask handles on the picture (video / overlay), like the text mask ----
 const mkc=v=>Math.max(.05,Math.min(3,v)),P2=new Map();let D2=null;
 function mkLayer(){if(exporting||ESon||playing||document.body.classList.contains('cge')||tab!='mk'||kfT)return null;const c=cur();if(!c||!c.mk||c.mk=='none'||c.mk=='custom')return null;
@@ -5206,6 +5206,136 @@ window.chroma=function(S,sw,sh,ck){
 // panel hint
 const CKP0=window.CKP;
 window.CKP=function(c){let h=CKP0(c);if(!c.url)h+='<p class="mu">Colour layer: the layer disappears when its colour matches the key colour. Use it to test or to build a coloured backdrop.</p>';return h};
+})();
+var SKS=3;
+// ===== V18l: fast-speed playback driven by the timeline clock + modern Cutout selection =====
+// ---- 1. speeds above SKS: the timeline clock runs on wall time and the picture steps to the exact source frame ----
+const HG=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,'currentTime'),SG=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,'seeking');let VV=null;
+const realT=e=>HG.get.call(e),realSeeking=e=>SG.get.call(e);
+Object.defineProperty(v,'currentTime',{configurable:true,get(){return VV==null?HG.get.call(this):VV},set(x){HG.set.call(this,x)}});
+Object.defineProperty(v,'seeking',{configurable:true,get(){return VV==null?SG.get.call(this):false}});
+{const SK={l:0};const _t=tick0;tick0=function(n){const now=n||performance.now(),dt=SK.l?Math.min(.1,(now-SK.l)/1000):0;SK.l=now;
+ const c=clips[pi];let on=false;
+ if(playing&&!exporting&&c&&isV(c)&&!c.rev&&c.sp>SKS&&t<total()-.001&&at(t).i===pi){on=true;const l=Math.max(0,Math.min(len(c),t+dt-off(pi)));VV=srcT(c,l)}
+ try{_t.apply(this,arguments)}finally{VV=null}}}
+// the pause/seek step for the picture (replaces the old 16x-only version)
+{const _d=draw;draw=function(){try{if(!exporting){const p=clips.length&&t<=total()+.001?at(t):null,c=p&&clips[p.i];if(c&&isV(c)&&!c.rev&&c.sp>SKS&&v){if(!v.paused)v.pause();const s=srcT(c,p.l);if(!realSeeking(v)&&v.readyState>=1&&Math.abs(realT(v)-s)>.015)v.currentTime=s}}}catch(_){}return _d.apply(this,arguments)}}
+// ---- 2. Cutout: Auto subject, Tap and Box selection with edge snapping ----
+(function(){
+const LR=320;
+function cl(a,b,x){return x<a?a:x>b?b:x}
+// downsample helpers
+function lowOf(C,W,H,k){const w=Math.max(8,Math.round(W*k)),h=Math.max(8,Math.round(H*k)),L=new Float32Array(w*h*3);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const sx=Math.min(W-1,Math.floor((x+.5)/k)),sy=Math.min(H-1,Math.floor((y+.5)/k)),j=(sy*W+sx)*3,o=(y*w+x)*3;L[o]=C[j];L[o+1]=C[j+1];L[o+2]=C[j+2]}return{L,w,h}}
+function lowMask(M,W,H,w,h,thr){const o=new Uint8Array(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const sx=Math.min(W-1,Math.floor((x+.5)*W/w)),sy=Math.min(H-1,Math.floor((y+.5)*H/h));o[y*w+x]=M[sy*W+sx]>thr?1:0}return o}
+function upMask(m,w,h,W,H){const o=new Uint8Array(W*H);for(let y=0;y<H;y++){const sy=Math.min(h-1,Math.floor(y*h/H));for(let x=0;x<W;x++)o[y*W+x]=m[sy*w+Math.min(w-1,Math.floor(x*w/W))]?255:0}return o}
+// separable min / max filter on binary masks (erode / dilate)
+function morph(m,W,H,r,dil){if(r<=0)return m;const t=new Uint8Array(m.length),o=new Uint8Array(m.length),v0=dil?0:1;
+ for(let y=0;y<H;y++){let last=-1e9;const row=y*W;if(dil){for(let x=0;x<W;x++){if(m[row+x])last=x;t[row+x]=x-last<=r?255:0}last=1e9;for(let x=W-1;x>=0;x--){if(m[row+x])last=x;if(last-x<=r)t[row+x]=255}}
+  else{let lastz=-1e9;for(let x=0;x<W;x++){if(!m[row+x])lastz=x;t[row+x]=x-lastz>r?255:0}lastz=1e9;for(let x=W-1;x>=0;x--){if(!m[row+x])lastz=x;if(lastz-x<=r)t[row+x]=0}}}
+ for(let x=0;x<W;x++){if(dil){let last=-1e9;for(let y=0;y<H;y++){if(t[y*W+x])last=y;o[y*W+x]=y-last<=r?255:0}last=1e9;for(let y=H-1;y>=0;y--){if(t[y*W+x])last=y;if(last-y<=r)o[y*W+x]=255}}
+  else{let lastz=-1e9;for(let y=0;y<H;y++){if(!t[y*W+x])lastz=y;o[y*W+x]=y-lastz>r?255:0}lastz=1e9;for(let y=H-1;y>=0;y--){if(!t[y*W+x])lastz=y;if(lastz-y<=r)o[y*W+x]=0}}}
+ return o}
+// keep the connected pieces that matter (touching seeds, or the biggest) and drop specks
+function clean(m,w,h,seed){const N=w*h,lab=new Int32Array(N),sz=[0];let n=0;const q=new Int32Array(N);
+ for(let i=0;i<N;i++){if(!m[i]||lab[i])continue;n++;let a=0,b=0;q[b++]=i;lab[i]=n;let c=0,hit=0;while(a<b){const j=q[a++];c++;if(seed&&seed[j])hit=1;const x=j%w,y=(j/w)|0;if(x>0&&m[j-1]&&!lab[j-1]){lab[j-1]=n;q[b++]=j-1}if(x<w-1&&m[j+1]&&!lab[j+1]){lab[j+1]=n;q[b++]=j+1}if(y>0&&m[j-w]&&!lab[j-w]){lab[j-w]=n;q[b++]=j-w}if(y<h-1&&m[j+w]&&!lab[j+w]){lab[j+w]=n;q[b++]=j+w}}sz[n]=c*(hit?1e6:1)}
+ let best=0;for(let k=1;k<=n;k++)if(sz[k]>best)best=sz[k];const keep=new Uint8Array(n+1);for(let k=1;k<=n;k++)keep[k]=(sz[k]>=1e6||sz[k]>=Math.max(N*.004,best*.02))?1:0;
+ const o=new Uint8Array(N);for(let i=0;i<N;i++)o[i]=m[i]&&keep[lab[i]]?1:0;
+ // fill small holes: background pieces not touching the border and smaller than 0.4% of the picture
+ const bl=new Int32Array(N);let bn=0;const bs=[0];for(let i=0;i<N;i++){if(o[i]||bl[i])continue;bn++;let a=0,b=0;q[b++]=i;bl[i]=bn;let c=0,edge=0;while(a<b){const j=q[a++];c++;const x=j%w,y=(j/w)|0;if(x==0||y==0||x==w-1||y==h-1)edge=1;if(x>0&&!o[j-1]&&!bl[j-1]){bl[j-1]=bn;q[b++]=j-1}if(x<w-1&&!o[j+1]&&!bl[j+1]){bl[j+1]=bn;q[b++]=j+1}if(y>0&&!o[j-w]&&!bl[j-w]){bl[j-w]=bn;q[b++]=j-w}if(y<h-1&&!o[j+w]&&!bl[j+w]){bl[j+w]=bn;q[b++]=j+w}}bs[bn]=edge?0:c}
+ for(let i=0;i<N;i++)if(!o[i]&&bs[bl[i]]&&bs[bl[i]]<N*.004)o[i]=1;return o}
+// GrabCut-style: colour models learned from the current guess, edge-aware smoothing, repeat
+// m0: 1 = probably object; region: 1 = may be object (0 = surely background); hf/hb: hard object/background pixels
+function grab(L,w,h,m0,region,hf,hb,iters){const N=w*h,lab=Uint8Array.from(m0),u=new Float32Array(N),u2=new Float32Array(N),BIG=6;
+ for(let i=0;i<N;i++){if(!region[i])lab[i]=0;if(hf[i])lab[i]=1;if(hb[i])lab[i]=0}
+ // contrast weights
+ let sd=0,cn=0;const dd=(a,b)=>{const r=L[a*3]-L[b*3],g=L[a*3+1]-L[b*3+1],bb=L[a*3+2]-L[b*3+2];return r*r+g*g+bb*bb};
+ for(let y=0;y<h-1;y++)for(let x=0;x<w-1;x++){const i=y*w+x;sd+=dd(i,i+1)+dd(i,i+w);cn+=2}const beta=1/(2*(sd/cn+1e-3)*.6);
+ const wr=new Float32Array(N),wd=new Float32Array(N);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;wr[i]=x<w-1?Math.exp(-beta*dd(i,i+1)):0;wd[i]=y<h-1?Math.exp(-beta*dd(i,i+w)):0}
+ const bin=new Uint16Array(N);for(let i=0;i<N;i++){const r=L[i*3]>>3,g=L[i*3+1]>>3,b=L[i*3+2]>>3;bin[i]=(cl(0,31,r)<<10)|(cl(0,31,g)<<5)|cl(0,31,b)}
+ const F=new Float32Array(32768),B=new Float32Array(32768),S=new Float32Array(32768);
+ for(let it=0;it<(iters||6);it++){F.fill(0);B.fill(0);let nf=0,nb=0;for(let i=0;i<N;i++){if(lab[i]){F[bin[i]]++;nf++}else{B[bin[i]]++;nb++}}if(!nf||!nb)break;
+  // spread each histogram to neighbouring bins so near colours share evidence
+  const sp=(A,O)=>{O.fill(0);for(let r=0;r<32;r++)for(let g=0;g<32;g++)for(let b=0;b<32;b++){const v=A[(r<<10)|(g<<5)|b];if(!v)continue;for(let dr=-1;dr<=1;dr++){const rr=r+dr;if(rr<0||rr>31)continue;for(let dg=-1;dg<=1;dg++){const gg=g+dg;if(gg<0||gg>31)continue;for(let db=-1;db<=1;db++){const bb=b+db;if(bb<0||bb>31)continue;O[(rr<<10)|(gg<<5)|bb]+=v/(1+Math.abs(dr)+Math.abs(dg)+Math.abs(db))}}}}};
+  sp(F,S);const F2=Float32Array.from(S);sp(B,S);const B2=S;let sf=0,sb=0;for(let k=0;k<32768;k++){sf+=F2[k];sb+=B2[k]}
+  for(let i=0;i<N;i++){const k=bin[i],pf=(F2[k]+.5)/sf,pb=(B2[k]+.5)/sb;u[i]=Math.max(-BIG,Math.min(BIG,Math.log(pf/pb)))}
+  const u0=Float32Array.from(u);for(let i=0;i<N;i++){if(!region[i])u0[i]=-BIG*3;if(hf[i])u0[i]=BIG*3;if(hb[i])u0[i]=-BIG*3}
+  let a=u0,b=u2;a=Float32Array.from(u0);
+  for(let s=0;s<28;s++){for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;let sm=0,ws=0;if(x>0){const k=wr[i-1];sm+=k*a[i-1];ws+=k}if(x<w-1){const k=wr[i];sm+=k*a[i+1];ws+=k}if(y>0){const k=wd[i-w];sm+=k*a[i-w];ws+=k}if(y<h-1){const k=wd[i];sm+=k*a[i+w];ws+=k}b[i]=(u0[i]*.6+sm*1.3)/(.6+ws*1.3+1e-6)}if(s%3==2)for(let i=0;i<N;i++){if(!region[i]||hb[i])b[i]=-BIG*3;else if(hf[i])b[i]=BIG*3}const t=a;a=b;b=t}
+  let ch=0;for(let i=0;i<N;i++){const v=a[i]>0?1:0;if(v!==lab[i])ch++;lab[i]=v}if(ch<N*.0008)break}
+ return lab}
+// snap the rough mask to real edges at full resolution
+function snapEdges(W,H,C,lowM,w,h){const full=upMask(lowM,w,h,W,H),r=Math.max(2,Math.ceil(2.2*W/w)),sf=morph(full,W,H,r,false),notD=morph(full,W,H,r,true);for(let i=0;i<notD.length;i++)notD[i]=notD[i]?0:255;
+ let any=0;for(let i=0;i<sf.length;i++)if(sf[i]){any=1;break}if(!any)return full;return CSA.smart(W,H,C,sf,notD)}
+function hardOf(arr,W,H,w,h,val){const o=new Uint8Array(w*h);for(let y=0;y<h;y++){const sy0=Math.floor(y*H/h),sy1=Math.max(sy0+1,Math.floor((y+1)*H/h));for(let x=0;x<w;x++){const sx0=Math.floor(x*W/w),sx1=Math.max(sx0+1,Math.floor((x+1)*W/w));let hit=0;for(let yy=sy0;yy<sy1&&!hit;yy++)for(let xx=sx0;xx<sx1;xx++)if(arr[yy*W+xx]==val){hit=1;break}o[y*w+x]=hit}}return o}
+// ---- the tools ----
+function curMask(){const m=csFinal(),o=new Uint8Array(m.length);for(let i=0;i<m.length;i++)o[i]=m[i]>127?255:0;return o}
+function hasSel(){const m=csFinal();for(let i=0;i<m.length;i+=7)if(m[i])return true;return false}
+function commit(M){const N=CS.N;CS.S=M;CS.sf.fill(0);CS.sb.fill(0);CS.adj.fill(0)}
+function run(init,region,tag){// init, region are full-res 0/255 masks (region null = everywhere)
+ const{W,H,C}=CS,k=Math.min(1,LR/Math.max(W,H)),{L,w,h}=lowOf(C,W,H,k);
+ const m0=lowMask(init,W,H,w,h,127),rg=region?lowMask(region,W,H,w,h,127):new Uint8Array(w*h).fill(1),
+  hf=hardOf(CS.hF,W,H,w,h,1),hb=hardOf(CS.hB,W,H,w,h,1);
+ // manual touch-ups count as hard evidence too
+ const ad=CS.adj;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const sy=Math.min(H-1,Math.floor((y+.5)/k)),sx=Math.min(W-1,Math.floor((x+.5)/k)),v=ad[sy*W+sx];if(v==1)hf[y*w+x]=1;else if(v==2)hb[y*w+x]=1}
+ let lab=grab(L,w,h,m0,rg,hf,hb,7);CS.dbg={lab:Uint8Array.from(lab),w,h};lab=clean(lab,w,h,hf);
+ let any=0;for(let i=0;i<lab.length;i++)if(lab[i]){any=1;break}if(!any){toast('Couldn’t find an object there. Try the Box tool around it');return false}
+ commit(snapEdges(W,H,C,lab,w,h));return true}
+function bboxOf(M,W,H,pad){let x0=W,y0=H,x1=-1,y1=-1;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(M[y*W+x]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}if(x1<0)return null;const px=pad*W,py=pad*H;return[Math.max(0,x0-px),Math.max(0,y0-py),Math.min(W-1,x1+px),Math.min(H-1,y1+py)]}
+function rectMask(b,W,H){const o=new Uint8Array(W*H);for(let y=Math.floor(b[1]);y<=Math.ceil(b[3]);y++)for(let x=Math.floor(b[0]);x<=Math.ceil(b[2]);x++)if(x>=0&&y>=0&&x<W&&y<H)o[y*W+x]=255;return o}
+function busy(on){const b=document.getElementById('csh');if(b)b.dataset.busy=on?'1':'';if(on&&b)b.textContent='Finding the edges…'}
+function later(f){busy(1);setTimeout(()=>{try{f()}catch(e){console.error(e);toast('Selection failed, try again')}busy(0);if(CS){csHint();csDraw()}},30)}
+window.csSubject=async function(){if(!CS)return;csSnap();CS.hF.fill(0);CS.hB.fill(0);const{W,H,C,N}=CS;
+ busy(1);let init=null;
+ try{if(typeof SEGST!='undefined'){if(SEGST=='idle'){try{loadSeg()}catch(_){}for(let i=0;i<40&&SEGST=='loading'||SEGST=='idle'&&i<2;i++)await new Promise(r=>setTimeout(r,150))}
+  if(SEGST=='ready'){const r=SEG.segment(CS.src),ms=r.confidenceMasks,mk=ms.length>1?ms[1]:ms[0],a=mk.getAsFloat32Array(),mw=mk.width,mh=mk.height;init=new Uint8Array(N);let n=0;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const v=a[Math.min(mh-1,(y*mh/H)|0)*mw+Math.min(mw-1,(x*mw/W)|0)]>.5;if(v){init[y*W+x]=255;n++}}try{r.close&&r.close()}catch(_){}if(n<N*.01)init=null}}}catch(_){init=null}
+ setTimeout(()=>{try{if(!init)init=objInit(null);
+   if(!init){// offline: grow from the middle of the picture, away from the borders
+   const sf=new Uint8Array(N),cx=W/2,cy=H*.48,rr=Math.max(4,Math.min(W,H)*.06);csStamp(sf,cx,cy,rr,1);const sb=new Uint8Array(N),b=Math.max(2,Math.round(Math.min(W,H)*.02));for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(x<b||y<b||x>=W-b||y>=H-b)sb[y*W+x]=1;init=CSA.smart(W,H,C,sf,sb)}
+  let bb=bboxOf(init,W,H,.04);if(!bb){toast('Couldn’t find a subject. Use Tap or Box');busy(0);return}
+  run(init,rectMask(bb,W,H),'subject');CS.box=null;CS.auto=1}catch(e){console.error(e);toast('Selection failed, try again')}busy(0);if(CS){csHint();csDraw()}},20)}
+// what is not background? colours that appear along the picture's edges are treated as background
+function objInit(pt){const{W,H,C,N}=CS,b=Math.max(3,Math.round(Math.min(W,H)*.035)),Bn=new Float32Array(4096);let nb=0;const q=(i)=>((C[i*3]>>4)<<8)|((C[i*3+1]>>4)<<4)|(C[i*3+2]>>4);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(x<b||y<b||x>=W-b||y>=H-b){Bn[q(y*W+x)]++;nb++}
+ const Bs=new Float32Array(4096);for(let r=0;r<16;r++)for(let g=0;g<16;g++)for(let bl=0;bl<16;bl++){let a=0;for(let dr=-1;dr<=1;dr++)for(let dg=-1;dg<=1;dg++)for(let db=-1;db<=1;db++){const rr=r+dr,gg=g+dg,bb=bl+db;if(rr<0||gg<0||bb<0||rr>15||gg>15||bb>15)continue;a+=Bn[(rr<<8)|(gg<<4)|bb]}Bs[(r<<8)|(g<<4)|bl]=a/nb}
+ let m=new Uint8Array(N);for(let i=0;i<N;i++)m[i]=Bs[q(i)]<.006?255:0;m=CSA.major(m,W,H,2);
+ const lab=new Int32Array(N),qu=new Int32Array(N),sz=[0];let n=0;for(let i=0;i<N;i++){if(!m[i]||lab[i])continue;n++;let a=0,e=0;qu[e++]=i;lab[i]=n;let c=0;while(a<e){const j=qu[a++];c++;const x=j%W,y=(j/W)|0;if(x>0&&m[j-1]&&!lab[j-1]){lab[j-1]=n;qu[e++]=j-1}if(x<W-1&&m[j+1]&&!lab[j+1]){lab[j+1]=n;qu[e++]=j+1}if(y>0&&m[j-W]&&!lab[j-W]){lab[j-W]=n;qu[e++]=j-W}if(y<H-1&&m[j+W]&&!lab[j+W]){lab[j+W]=n;qu[e++]=j+W}}sz[n]=c}
+ let pick=0;if(pt){const k=lab[Math.round(pt[1])*W+Math.round(pt[0])];if(k&&sz[k]>N*.004)pick=k}
+ else{let best=0;const cx=W/2,cy=H/2,cm=new Float64Array(n+1),sx=new Float64Array(n+1),sy=new Float64Array(n+1);for(let i=0;i<N;i++){const k=lab[i];if(k){sx[k]+=i%W;sy[k]+=(i/W)|0}}for(let k=1;k<=n;k++){if(sz[k]<N*.01)continue;const dx=(sx[k]/sz[k]-cx)/W,dy=(sy[k]/sz[k]-cy)/H,sc=sz[k]*Math.exp(-(dx*dx+dy*dy)*5);if(sc>best){best=sc;pick=k}}}
+ if(!pick)return null;const o=new Uint8Array(N);let cnt=0;for(let i=0;i<N;i++)if(lab[i]===pick){o[i]=255;cnt++}if(cnt>N*.8)return null;return o}
+function tapAt(p){const{W,H,C,N}=CS,add=CS.mode=='add',r=Math.max(3,Math.round(Math.min(W,H)/90));csSnap();
+ later(()=>{if(add){csStamp(CS.hF,p[0],p[1],r,1);csStamp(CS.hB,p[0],p[1],r,0);
+   let m=curMask(),first=!hasSel(),init,region=null;
+   if(first){const sf=new Uint8Array(N);csStamp(sf,p[0],p[1],r,1);const sb=new Uint8Array(N),b=Math.max(2,Math.round(Math.min(W,H)*.02));for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(x<b||y<b||x>=W-b||y>=H-b)sb[y*W+x]=1;init=objInit(p)||CSA.smart(W,H,C,sf,sb);const bb=bboxOf(init,W,H,.1);region=bb?rectMask(bb,W,H):null;CS.box=null}
+   else{init=m;if(CS.box)region=rectMask(CS.box,W,H);else{const g=CSA.smart(W,H,C,CS.hF,CS.hB);for(let i=0;i<N;i++)if(g[i])init[i]=255}}
+   run(init,region,'tap')}
+  else{csStamp(CS.hB,p[0],p[1],r*1.4,1);csStamp(CS.hF,p[0],p[1],r*1.4,0);const init=curMask();if(!hasSel())return;const R=CSA.wand(W,H,C,Math.round(p[0]),Math.round(p[1]),Math.max(34,CS.tol||30));let hit=0;for(let i=0;i<N;i++)if(R[i]&&init[i])hit++;
+   if(hit>N*.0005){for(let i=0;i<N;i++)if(R[i])init[i]=0;const lowKeep=clean(lowMask(init,W,H,Math.round(W*Math.min(1,LR/Math.max(W,H))),Math.round(H*Math.min(1,LR/Math.max(W,H))),127),Math.round(W*Math.min(1,LR/Math.max(W,H))),Math.round(H*Math.min(1,LR/Math.max(W,H))),null);commit(init);for(let i=0;i<N;i++)CS.S[i]=CS.S[i]?255:0}
+   else run(init,CS.box?rectMask(CS.box,W,H):null,'tap')}})}
+function boxDone(b){const{W,H}=CS;csSnap();CS.hF.fill(0);CS.hB.fill(0);CS.box=b;later(()=>{run(rectMask(b,W,H),rectMask(b,W,H),'box')})}
+// ---- screen wiring ----
+const TOOLS={subj:['Auto subject','Finds the main subject for you. Then fix anything with Add or Remove.'],tap:['Tap','Tap the object. Use Add to include more, Remove to take parts away. Tap again as often as you like.'],box:['Box','Drag a box around the object. Tight boxes work best. Then refine with Tap.']};
+function csHint(){const h=$('#csh');if(!h||!CS)return;const t=CS.tool;if(TOOLS[t])h.textContent=TOOLS[t][1]}
+const _cs=csTool;csTool=function(t){if(!TOOLS[t]){_cs(t);document.querySelectorAll('#csmd button').forEach(b=>{b.textContent=b.dataset.csm=='add'?'＋ '+(t=='smart'?'Object':'Add'):'－ '+(t=='smart'?'Background':'Remove')});document.querySelectorAll('#cstl button').forEach(b=>b.classList.toggle('on',b.dataset.cst==t));return}
+ CS.tool=t;csHint();document.querySelectorAll('#cstl button').forEach(b=>b.classList.toggle('on',b.dataset.cst==t));const bs=$('#csmd').children;bs[0].textContent='＋ Add';bs[1].textContent='－ Remove';csMode(CS.mode);$('#csrs').style.display='none';$('#csc').style.touchAction='none';$('#csmd').style.display=t=='subj'?'none':'flex';CS.pts=null;
+ if(t=='subj'&&!CS._autoRan){CS._autoRan=1;csSubject()}};
+const _co=csOpen;csOpen=function(){const r=_co.apply(this,arguments);if(!CS)return r;CS.hF=new Uint8Array(CS.N);CS.hB=new Uint8Array(CS.N);CS.box=null;
+ const bar=$('#cstl');bar.innerHTML=`<button data-cst="subj">✨ Auto subject</button><button data-cst="tap">Tap</button><button data-cst="box">Box</button><button data-cst="smart">Paint</button><button data-cst="wand">Wand</button><button data-cst="lasso">Lasso</button><button data-cst="touch">Touch up</button><button data-cst="pan">Move</button>`;
+ csTool(hasSel()?'tap':'tap');return r};
+const _dr=csDraw;csDraw=function(){if(!CS)return;
+ // paint strokes show as a soft glow instead of red and green blobs
+ const sf=CS.sf,sb=CS.sb,N=CS.N,k0=[sf,sb];CS.sf=new Uint8Array(N);CS.sb=new Uint8Array(N);_dr();CS.sf=k0[0];CS.sb=k0[1];
+ const cv=$('#csc');if(!cv)return;const g=cv.getContext('2d'),{W,H}=CS;
+ if(CS.sf.some&&(CS.tool=='smart')){g.save();g.globalAlpha=.5;const id=g.getImageData(0,0,W,H),o=id.data;for(let i=0;i<N;i++){if(CS.sf[i]){const j=i*4;o[j]=o[j]*.5+127;o[j+1]=o[j+1]*.5+127;o[j+2]=o[j+2]*.5+127}else if(CS.sb[i]){const j=i*4;o[j]=o[j]*.45;o[j+1]=o[j+1]*.45;o[j+2]=o[j+2]*.45+20}}g.restore();g.putImageData(id,0,0)}
+ if(CS.box&&(CS.tool=='box'||CS.dragBox)){const b=CS.dragBox||CS.box;g.save();g.lineWidth=Math.max(2,W/260);g.strokeStyle='#fff';g.setLineDash([8,6]);g.strokeRect(b[0],b[1],b[2]-b[0],b[3]-b[1]);g.restore()}
+ // little markers where you tapped
+ if(CS.tap&&CS.tap.t>Date.now()-900){g.save();g.beginPath();g.arc(CS.tap.p[0],CS.tap.p[1],Math.max(6,W/60),0,7);g.lineWidth=Math.max(2,W/260);g.strokeStyle=CS.tap.add?'#fff':'#ff8a80';g.stroke();g.restore()}};
+// pointer handling for the new tools (the old handlers ignore these names)
+document.addEventListener('pointerdown',e=>{if(!CS||e.target.id!='csc')return;const t=CS.tool;if(!TOOLS[t]||t=='subj')return;e.preventDefault();const p=csPt(e);CS.drag=false;CS.p0=p;CS.moved=false;try{e.target.setPointerCapture(e.pointerId)}catch(_){}CS.nd=1},false);
+document.addEventListener('pointermove',e=>{if(!CS||!CS.nd)return;const t=CS.tool,p=csPt(e);if(t=='box'){const a=CS.p0;CS.dragBox=[Math.min(a[0],p[0]),Math.min(a[1],p[1]),Math.max(a[0],p[0]),Math.max(a[1],p[1])];CS.moved=true;if(!CS.raf){CS.raf=requestAnimationFrame(()=>{CS.raf=0;if(CS)csDraw()})}}else if(Math.hypot(p[0]-CS.p0[0],p[1]-CS.p0[1])>CS.W/60)CS.moved=true},false);
+document.addEventListener('pointerup',e=>{if(!CS||!CS.nd)return;CS.nd=0;const t=CS.tool,p=csPt(e);
+ if(t=='box'){const b=CS.dragBox;CS.dragBox=null;if(b&&b[2]-b[0]>CS.W*.03&&b[3]-b[1]>CS.H*.03){boxDone(b)}else{csDraw();toast('Drag a box around the object')}}
+ else if(t=='tap'&&!CS.moved){CS.tap={p,add:CS.mode=='add',t:Date.now()};csDraw();tapAt(p)}},false);
+window.__cs={objInit,morph,clean,snapEdges,upMask,lowMask,grab,lowOf};window.csBoxDone=boxDone;window.csTapAt=tapAt;
 })();
 
 ui();panel();tick();boot();if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
