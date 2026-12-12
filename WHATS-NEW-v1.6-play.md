@@ -157,3 +157,10 @@ The selection is saved with the project and used in export. "Auto: people" still
   - Custom: opens a full-screen editor with + / − (tap the object, add or remove parts), Brush (with size), Lasso (edges snap smoothly, with a smoothing slider), Zoom (pinch and drag only when Zoom is on), Invert, Auto, Undo and Redo. Done is at the top right, below the status bar.
   - After a cutout exists the tab offers On/Off, Invert, Custom edit, Redo automatic, Remove and Edge softness.
 - New overlays now appear slightly smaller than the main frame (about 90%, centred) instead of a small preview, ready to resize and move.
+
+## Update 13 – Cutout rework + faster speed preview
+- Custom cutout: each tap affects only the area around the finger (image pieces), + adds, − removes, earlier changes are never undone; flash feedback on every tap.
+- New Box tool: draw a box around the object; the object is found inside it, and all later add/remove/brush/lasso edits stay inside the box. Clear box button.
+- Sensitivity and Reach sliders; Automatic and the Auto button use the person model when online, otherwise a built-in piece-based fallback.
+- Smart select (online) is tried first for taps and Box; offline fallback is used otherwise.
+- Speed above 3x: fast preview now builds with 4 parallel workers at lower resolution, play starts within ~3 s max and uses partial frames while the rest finish.
