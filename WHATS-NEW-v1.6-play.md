@@ -149,3 +149,11 @@ The selection is saved with the project and used in export. "Auto: people" still
   - Paint, Wand, Lasso, Touch up and Move are still there.
 - The selection is shown as a bright outline with the outside dimmed. Edges are refined at full resolution.
 - Tap with the AI model (needs internet the first time) is still used when available; everything above also works offline.
+
+## Update 12 – Fast overlays, new Cutout, overlay placement
+- Fast speeds (above 3x) now work for main clips AND overlays at any speed up to 100x. The app prepares a small set of preview frames spread over the whole clip (a few seconds for a 20 s clip, "Preparing fast preview…" shows once), then plays from them, so a 20 s clip at 20x or 30x plays its entire content in 1 s or 0.7 s. Pausing and export always use the real frames.
+- Cutout rebuilt. Tapping Cutout now shows only two choices:
+  - Automatic: outlines the subject for you and applies it.
+  - Custom: opens a full-screen editor with + / − (tap the object, add or remove parts), Brush (with size), Lasso (edges snap smoothly, with a smoothing slider), Zoom (pinch and drag only when Zoom is on), Invert, Auto, Undo and Redo. Done is at the top right, below the status bar.
+  - After a cutout exists the tab offers On/Off, Invert, Custom edit, Redo automatic, Remove and Edge softness.
+- New overlays now appear slightly smaller than the main frame (about 90%, centred) instead of a small preview, ready to resize and move.

@@ -358,6 +358,7 @@ body.sxsopen #thd{display:none}
 .kfd.bsl{opacity:.75;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
 .kfd.bsel{background:#34c759!important;box-shadow:0 0 0 3px rgba(52,199,89,.45)!important;opacity:1}
 .kph{pointer-events:none}
+.cutbig{display:flex;gap:10px}.cutbig button{flex:1;min-height:64px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:10px 14px;border-radius:14px}.cutbig button b{font-size:15px}.cutbig button small{font-size:11.5px;opacity:.75;font-weight:400}
 </style></head><body>
 <header><div style="display:flex;align-items:center;gap:8px"><button id="mn" aria-label="Menu">☰</button><h1>Editor</h1><span class="mu" style="margin:0;font-size:11px">v1.6</span></div><div style="display:flex;gap:6px"><button id="un">Undo</button><button class="ac" id="ex">Export</button></div></header>
 <div id="stage"><canvas id="cv"></canvas><div id="fsc"><button id="fsp" class="ac">Play</button><span id="fst"></span><button id="fsx">Exit</button></div>
@@ -729,7 +730,7 @@ cv.onpointermove=e=>{if(!dg)return;const[px,py]=cpos(e),lim=dg.k=='t'?[0,1]:[-1,
 cv.onpointerup=cv.onpointercancel=()=>{if(dg){dg=null;panel()}};
 const mdur=(f,url)=>/^image/.test(f.type)?Promise.resolve(60):new Promise(r=>{const x=document.createElement('video');x.preload='metadata';x.onloadedmetadata=()=>r(x.duration);x.onerror=()=>r(0);x.src=url});
 $('#fo').onchange=async e=>{const f=e.target.files[0];if(!f)return;snap();const url=URL.createObjectURL(f),d=await mdur(f,url),im=/^image/.test(f.type);e.target.value='';if(!d||!isFinite(d))return toast('Couldn’t read that file');
-ovs.push(D({url,mid:keep(f),name:f.name.replace(/\.[^.]+$/,''),dur:d,in:0,out:im?4:d,img:im,sp:1,vol:1,st:t,sc:.5,py:-.2,lane:newLaneO(),f:{b:100,c:100,s:100,x:''}}));selO=ovs.length-1;tmode='ov';kfT=false;tab='ov';ui();panel();seek(t)};
+ovs.push(D({url,mid:keep(f),name:f.name.replace(/\.[^.]+$/,''),dur:d,in:0,out:im?4:d,img:im,sp:1,vol:1,st:t,sc:.9,py:0,lane:newLaneO(),f:{b:100,c:100,s:100,x:''}}));selO=ovs.length-1;tmode='ov';kfT=false;tab='ov';ui();panel();seek(t)};
 $('#akf').onclick=addKf;
 $('#pv').onclick=()=>{$('#stage').classList.add('full');const s=$('#stage');s.requestFullscreen&&s.requestFullscreen().catch(()=>{})};
 $('#fsx').onclick=()=>{$('#stage').classList.remove('full');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
@@ -1556,7 +1557,7 @@ function ensureAEl(e,own){if(!ac||e._g)return;if(own){e._g=own;return}try{const 
 const ovEl=o=>{const e=OVM.get(o);return e&&ELO.get(e)===o?e:null},activeOvs=()=>ovs.filter(o=>!o.hid&&t>=o.st&&t<o.st+len(o));
 function syncOv(){const A=activeOvs();ai=ovs.findIndex(o=>A.includes(o));assignPool(A,OVPOOL,OVM,ELO,mkVid);const act=new Set(A);for(const e of OVPOOL){const o=ELO.get(e);if(!o||!act.has(o)||OVM.get(o)!==e||!isV(o)){if(!e.paused)e.pause()}}
 for(const o of A){if(!isV(o))continue;const e=ovEl(o),g2=o.in+(t-o.st)*o.sp;if(e.dataset.u!==o.url){e.dataset.u=o.url;e.src=o.url;e.onloadedmetadata=()=>{e.currentTime=g2;e.playbackRate=o.sp;if(playing)e.play().catch(()=>{})}}
-else{e.playbackRate=o.sp;if(Math.abs(e.currentTime-g2)>(playing?.35:.04))e.currentTime=g2;if(playing&&e.paused&&!(o.sp>SKS))e.play().catch(()=>{});if((!playing||o.sp>SKS)&&!e.paused)e.pause();if(o.sp>SKS&&!e.seeking&&Math.abs(e.currentTime-g2)>.02)e.currentTime=g2}
+else{e.playbackRate=o.sp;if(!(o.sp>SKS)&&Math.abs(e.currentTime-g2)>(playing?.35:.04))e.currentTime=g2;if(playing&&e.paused&&!(o.sp>SKS))e.play().catch(()=>{});if((!playing||o.sp>SKS)&&!e.paused)e.pause()}
 ensureAEl(e,e===v2?gain2:null);if(e._g){const l=t-o.st,L=len(o);e._g.gain.value=Math.max(0,o.vol*fadeG(o.fi,o.fo,l,L))*(o.mut||o.hid?0:1)}}}
 function ovl(W,H){const A=activeOvs().map((o,i)=>[o,i]).sort((a,b)=>(a[0].lane||0)-(b[0].lane||0)||a[1]-b[1]);for(const[o]of A)drawClip(o,isV(o)?(ovEl(o)||v2):v2,t-o.st,W,H,null)}
 function syncMus(){const A=mtr.filter(m=>!m.mut&&m.url&&t>=m.st&&t<m.st+m.dur);assignPool(A,AUP,AUM,AUE,mkAud);const act=new Set(A);for(const e of AUP){const m=AUE.get(e);if(!m||!act.has(m)||AUM.get(m)!==e){if(!e.paused)e.pause()}}
@@ -5218,8 +5219,33 @@ Object.defineProperty(v,'seeking',{configurable:true,get(){return VV==null?SG.ge
  const c=clips[pi];let on=false;
  if(playing&&!exporting&&c&&isV(c)&&!c.rev&&c.sp>SKS&&t<total()-.001&&at(t).i===pi){on=true;const l=Math.max(0,Math.min(len(c),t+dt-off(pi)));VV=srcT(c,l)}
  try{_t.apply(this,arguments)}finally{VV=null}}}
-// the pause/seek step for the picture (replaces the old 16x-only version)
-{const _d=draw;draw=function(){try{if(!exporting){const p=clips.length&&t<=total()+.001?at(t):null,c=p&&clips[p.i];if(c&&isV(c)&&!c.rev&&c.sp>SKS&&v){if(!v.paused)v.pause();const s=srcT(c,p.l);if(!realSeeking(v)&&v.readyState>=1&&Math.abs(realT(v)-s)>.015)v.currentTime=s}}}catch(_){}return _d.apply(this,arguments)}}
+// frame-accurate stepping: the next seek starts only after the previous frame was actually drawn
+function fseek(e,s){if(!e||e._pend||e.readyState<1)return;if(isFinite(e.duration))s=Math.min(s,e.duration-.04);if(Math.abs(realT(e)-s)<=.015)return;
+ if(!e._fl){e._fl=1;e.addEventListener('seeked',()=>{e._done=1;if(!playing)requestAnimationFrame(()=>{try{draw()}catch(_){}})})}e._pend=1;e._done=0;e.currentTime=s}
+function fdone(e){if(e&&e._pend&&e._done&&!realSeeking(e)){e._pend=0;e._done=0}}
+// fast-preview frame cache: for speeds above SKS a small set of frames covering the whole clip is prepared once, then playback just picks the right one
+const FCX=new WeakMap();
+const fcKey=c=>c.url+'|'+c.in+'|'+c.out+'|'+c.sp;
+function fcGet(c){let f=FCX.get(c);if(f&&f.key!==fcKey(c)){f.dead=1;FCX.delete(c);f=null}return f}
+function fcBuild(c){if(!window._fct||Date.now()-window._fct>5000){window._fct=Date.now();try{toast('Preparing fast preview…')}catch(_){}}
+ const range=Math.max(.1,c.out-c.in),step=Math.max(.05,range/64,c.sp/40),n=Math.ceil(range/step)+1,f={key:fcKey(c),t0:c.in,step,fr:new Array(n),n:0,ready:false,dead:false};FCX.set(c,f);
+ (async()=>{const bv=document.createElement('video');bv.muted=true;bv.playsInline=true;bv.preload='auto';bv.src=c.url;
+  try{await new Promise((ok,no)=>{bv.onloadeddata=ok;bv.onerror=no;setTimeout(no,8000)});
+   for(let i=0;i<n&&!f.dead;i++){const ts=Math.min(c.in+i*step,(bv.duration||1e9)-.05);
+    await new Promise(ok=>{let d=0;const fin=()=>{if(!d){d=1;bv.onseeked=null;ok()}};bv.onseeked=fin;setTimeout(fin,3000);bv.currentTime=ts});
+    const k=Math.min(1,400/Math.max(bv.videoWidth,bv.videoHeight)),w=Math.max(2,Math.round(bv.videoWidth*k)),h=Math.max(2,Math.round(bv.videoHeight*k)),cv2=document.createElement('canvas');cv2.width=w;cv2.height=h;cv2.getContext('2d').drawImage(bv,0,0,w,h);cv2.videoWidth=w;cv2.videoHeight=h;f.fr[i]=cv2;f.n++;}
+   if(!f.dead)f.ready=true}catch(_){f.fail=true}
+  try{bv.removeAttribute('src');bv.load()}catch(_){}})();return f}
+setInterval(()=>{try{if(exporting)return;for(const c of [...clips,...ovs])if(c.url&&!c.img&&!c.rev&&c.sp>SKS&&isV(c)&&!fcGet(c))fcBuild(c)}catch(_){}},400);
+window.fcReady=c=>{const f=fcGet(c);return !!(f&&f.ready)};
+{const _pl=play;play=function(){const need=[...clips,...ovs].filter(c=>c.url&&!c.img&&!c.rev&&c.sp>SKS&&isV(c)&&!fcReady(c));
+ if(need.length&&!exporting&&!window._pw){window._pw=1;try{toast('Preparing fast preview…')}catch(_){}const t0=Date.now(),a=arguments,me=this;const iv=setInterval(()=>{if(![...clips,...ovs].some(c=>c.url&&!c.img&&!c.rev&&c.sp>SKS&&isV(c)&&!fcReady(c)&&!(fcGet(c)&&fcGet(c).fail))||Date.now()-t0>15000){clearInterval(iv);window._pw=0;_pl.apply(me,a)}},120);return}
+ if(window._pw)return;return _pl.apply(this,arguments)}}
+window.fcUse=function(c,l){if(exporting||!playing||!c.url||c.img||!(c.sp>SKS)||c.rev)return null;let f=fcGet(c);if(!f)f=fcBuild(c);if(!f.ready)return null;const i=Math.round((c.in+l*c.sp-f.t0)/f.step);return f.fr[Math.max(0,Math.min(f.fr.length-1,i))]||null};
+{const _dc=drawClip;drawClip=function(c,el,l,W,H,tr){const fr=fcUse(c,l);if(fr)return _dc.call(this,c,fr,l,W,H,tr);return _dc.apply(this,arguments)}}
+window.fseekStep=function(){try{if(exporting||!clips)return;const p=clips.length&&t<=total()+.001?at(t):null,c=p&&clips[p.i];if(c&&isV(c)&&!c.rev&&c.sp>SKS&&v){if(!v.paused)v.pause();fdone(v);const f=playing&&fcGet(c);if(!(f&&f.ready))fseek(v,srcT(c,p.l))}
+ for(const o of activeOvs()){if(!isV(o)||o.sp<=SKS)continue;const e=ovEl(o);if(!e)continue;if(!e.paused)e.pause();fdone(e);const f=playing&&fcGet(o);if(!(f&&f.ready))fseek(e,o.in+(t-o.st)*o.sp)}}catch(_){}};
+{const _d=draw;draw=function(){const r=_d.apply(this,arguments);fseekStep();return r}}
 // ---- 2. Cutout: Auto subject, Tap and Box selection with edge snapping ----
 (function(){
 const LR=320;
@@ -5288,11 +5314,11 @@ window.csSubject=async function(){if(!CS)return;csSnap();CS.hF.fill(0);CS.hB.fil
  busy(1);let init=null;
  try{if(typeof SEGST!='undefined'){if(SEGST=='idle'){try{loadSeg()}catch(_){}for(let i=0;i<40&&SEGST=='loading'||SEGST=='idle'&&i<2;i++)await new Promise(r=>setTimeout(r,150))}
   if(SEGST=='ready'){const r=SEG.segment(CS.src),ms=r.confidenceMasks,mk=ms.length>1?ms[1]:ms[0],a=mk.getAsFloat32Array(),mw=mk.width,mh=mk.height;init=new Uint8Array(N);let n=0;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const v=a[Math.min(mh-1,(y*mh/H)|0)*mw+Math.min(mw-1,(x*mw/W)|0)]>.5;if(v){init[y*W+x]=255;n++}}try{r.close&&r.close()}catch(_){}if(n<N*.01)init=null}}}catch(_){init=null}
- setTimeout(()=>{try{if(!init)init=objInit(null);
+ await new Promise(res=>setTimeout(()=>{try{if(!init)init=objInit(null);
    if(!init){// offline: grow from the middle of the picture, away from the borders
    const sf=new Uint8Array(N),cx=W/2,cy=H*.48,rr=Math.max(4,Math.min(W,H)*.06);csStamp(sf,cx,cy,rr,1);const sb=new Uint8Array(N),b=Math.max(2,Math.round(Math.min(W,H)*.02));for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(x<b||y<b||x>=W-b||y>=H-b)sb[y*W+x]=1;init=CSA.smart(W,H,C,sf,sb)}
   let bb=bboxOf(init,W,H,.04);if(!bb){toast('Couldn’t find a subject. Use Tap or Box');busy(0);return}
-  run(init,rectMask(bb,W,H),'subject');CS.box=null;CS.auto=1}catch(e){console.error(e);toast('Selection failed, try again')}busy(0);if(CS){csHint();csDraw()}},20)}
+  run(init,rectMask(bb,W,H),'subject');CS.box=null;CS.auto=1}catch(e){console.error(e);toast('Selection failed, try again')}busy(0);if(CS){csHint();csDraw()}res()},20))}
 // what is not background? colours that appear along the picture's edges are treated as background
 function objInit(pt){const{W,H,C,N}=CS,b=Math.max(3,Math.round(Math.min(W,H)*.035)),Bn=new Float32Array(4096);let nb=0;const q=(i)=>((C[i*3]>>4)<<8)|((C[i*3+1]>>4)<<4)|(C[i*3+2]>>4);
  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(x<b||y<b||x>=W-b||y>=H-b){Bn[q(y*W+x)]++;nb++}
@@ -5336,6 +5362,129 @@ document.addEventListener('pointerup',e=>{if(!CS||!CS.nd)return;CS.nd=0;const t=
  if(t=='box'){const b=CS.dragBox;CS.dragBox=null;if(b&&b[2]-b[0]>CS.W*.03&&b[3]-b[1]>CS.H*.03){boxDone(b)}else{csDraw();toast('Drag a box around the object')}}
  else if(t=='tap'&&!CS.moved){CS.tap={p,add:CS.mode=='add',t:Date.now()};csDraw();tapAt(p)}},false);
 window.__cs={objInit,morph,clean,snapEdges,upMask,lowMask,grab,lowOf};window.csBoxDone=boxDone;window.csTapAt=tapAt;
+})();
+// ===== V18m: Cutout rebuilt — Automatic / Custom, full-screen editor with pinch zoom, +/-, brush, lasso, invert, auto, undo/redo =====
+(function(){
+const csSnapOld=csSnap;
+csSnap=function(){if(!CS||!CS.nu)return csSnapOld.apply(this,arguments);CS.hist.push({adj:CS.adj.slice(),S:CS.S.slice(),hF:CS.hF.slice(),hB:CS.hB.slice(),box:CS.box});if(CS.hist.length>30)CS.hist.shift();CS.redo=[]};
+const csDrawOld=csDraw;csDraw=function(){if(CS&&CS.nu){if(!CS.hl)coRender();return}return csDrawOld.apply(this,arguments)};
+function newCtx(c,cv0,hl){const W=cv0.width,H=cv0.height,N=W*H,img=cv0.getContext('2d',{willReadFrequently:true}).getImageData(0,0,W,H);
+ CS={nu:1,hl:!!hl,c,W,H,N,img,C:CSA.col(img.data,W,H),sf:new Uint8Array(N),sb:new Uint8Array(N),adj:new Uint8Array(N),S:new Uint8Array(N),hF:new Uint8Array(N),hB:new Uint8Array(N),box:null,tool:'sel',mode:'add',size:Math.max(6,Math.round(Math.min(W,H)/16)),tol:30,smooth:60,hist:[],redo:[],src:cv0,view:'ov',zoomOn:false,sc:1,tx:0,ty:0,tap:null,cur:null,pts:null};
+ return CS}
+function loadOld(c){const st=c&&c.co&&c.co.mk?csGet(c):null;if(!st||!st.ready)return;const{W,H,N}=CS;if(st.w==W&&st.h==H){for(let i=0;i<N;i++)CS.S[i]=st.raw[i]>127?255:0}
+ else{const a=document.createElement('canvas');a.width=st.w;a.height=st.h;const id=new ImageData(st.w,st.h);for(let i=0;i<st.raw.length;i++)id.data[i*4+3]=st.raw[i];a.getContext('2d').putImageData(id,0,0);const b=document.createElement('canvas');b.width=W;b.height=H;const g=b.getContext('2d');g.drawImage(a,0,0,W,H);const d=g.getImageData(0,0,W,H).data;for(let i=0;i<N;i++)CS.S[i]=d[i*4+3]>127?255:0}}
+function maskUrl(){const{W,H,N}=CS,m=csFinal(),a=document.createElement('canvas');a.width=W;a.height=H;const g=a.getContext('2d'),id=g.createImageData(W,H);for(let i=0;i<N;i++)id.data[i*4+3]=m[i];g.putImageData(id,0,0);
+ const b=document.createElement('canvas');b.width=W;b.height=H;const g2=b.getContext('2d');g2.filter='blur(0.8px)';g2.drawImage(a,0,0);return{url:b.toDataURL('image/png'),n:m.reduce((x,y)=>x+(y?1:0),0),N}}
+function apply(c,url){snap();const co=c.co||(c.co={on:0,inv:0,soft:2});co.mk=url;co.mode='sel';co.on=1;if(co.soft==null)co.soft=2;CSM.delete(c);chg()}
+// ---- Automatic ----
+window.cutAuto=async function(c){const cv0=csSource(c);if(!cv0)return;const keep=CS;toast('Finding the subject…');newCtx(c,cv0,true);
+ try{await csSubject();const r=maskUrl();if(r.n<r.N*.004){toast('Couldn’t find a clear subject. Try Custom.');CS=keep;return}apply(c,r.url);toast('Cutout applied. Tap Custom to fine-tune.')}catch(e){console.error(e);toast('Automatic cutout failed. Try Custom.')}CS=keep};
+// ---- Custom editor screen ----
+const CSSX=`#cox{position:fixed;inset:0;z-index:40;background:#0d0f14;color:#eef;display:flex;flex-direction:column;font:14px system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+#cox .cot{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 30px) 14px 8px}
+#cox .cot b{font-size:16px;font-weight:600}
+#cox .cot button{min-height:38px;border-radius:19px;padding:0 18px;border:0;font-size:14px;font-weight:600}
+#cox #cocn{background:#262a36;color:#eef}#cox #codn{background:#fff;color:#111}
+#cox .cow{position:relative;flex:1;overflow:hidden;background:repeating-conic-gradient(#20242f 0 25%,#292e3b 0 50%) 0 0/16px 16px}
+#cox canvas{position:absolute;left:0;top:0;transform-origin:0 0;image-rendering:auto}
+#cox .cob{padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px;background:#0d0f14}
+#cox .coh{font-size:12.5px;opacity:.8;text-align:center;min-height:16px}
+#cox .cor{display:flex;align-items:center;justify-content:center;gap:8px}
+#cox .cor button{min-height:40px;border-radius:20px;border:0;background:#262a36;color:#eef;padding:0 14px;font-size:13px;font-weight:500;display:flex;align-items:center;gap:6px}
+#cox .cor button.on{background:#fff;color:#111}
+#cox .cor button:disabled{opacity:.35}
+#cox .cot2 button{flex:1;justify-content:center;flex-direction:column;gap:2px;min-height:54px;border-radius:14px}
+#cox .cot2 svg{width:22px;height:22px}
+#cox .coc2 button{width:56px;height:56px;border-radius:50%;padding:0;justify-content:center;font-size:30px;line-height:1;font-weight:300}
+#cox .coc2 button.on{outline:3px solid #ffd54a;outline-offset:1px;background:#262a36;color:#fff}
+#cox .cos{display:flex;align-items:center;gap:10px;font-size:13px}#cox .cos input{flex:1}
+#cox .cozm{position:absolute;right:10px;top:10px;background:#000a;border-radius:12px;padding:4px 10px;font-size:12px;pointer-events:none}`;
+const ico={sel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>',
+ brush:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 3l3 3-9 9-4 1 1-4z"/><path d="M7 16c-2 0-3 1-3 3 0 1 1 2 2 2 2 0 3-1 3-3"/></svg>',
+ lasso:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><ellipse cx="11" cy="9" rx="8" ry="5"/><path d="M8 13c-1 3 0 6 3 7"/><circle cx="12" cy="21" r="1.3"/></svg>'};
+const HINT={sel:'Tap the object. Use + to add more and − to take parts away.',brush:'Paint over the picture to add or remove small parts.',lasso:'Draw around an area. The edges snap to the outline smoothly.'};
+window.cutCustom=function(c){const cv0=csSource(c);if(!cv0)return;newCtx(c,cv0,false);loadOld(c);
+ let r=document.getElementById('cox');if(r)r.remove();r=document.createElement('div');r.id='cox';
+ r.innerHTML=`<style>${CSSX}</style><div class="cot"><button id="cocn">Cancel</button><b>Cutout</b><button id="codn">Done</button></div>
+<div class="cow" id="cow"><canvas id="coc"></canvas><div class="cozm" id="cozm" style="display:none"></div></div>
+<div class="cob"><div class="coh" id="coh"></div>
+<div class="cos" id="cosz" style="display:none"><span id="cosl">Brush size</span><input type="range" id="cosr" min="2" max="100" value="30"><span id="cosv"></span></div>
+<div class="cor coc2" id="comd"><button id="coma" aria-label="Add">+</button><button id="coms" aria-label="Remove">−</button></div>
+<div class="cor cot2" id="cotl"><button data-t="sel">${ico.sel}Select</button><button data-t="brush">${ico.brush}Brush</button><button data-t="lasso">${ico.lasso}Lasso</button></div>
+<div class="cor"><button id="coun">Undo</button><button id="core">Redo</button><button id="cozo">Zoom</button><button id="coiv">Invert</button><button id="coau">Auto</button></div></div>`;
+ document.body.appendChild(r);coLayout();coTool('sel');coRender();
+ // make a first guess so the screen doesn't start empty when nothing was cut yet
+};
+function coLayout(){const w=document.getElementById('cow'),cv=document.getElementById('coc');if(!w||!CS)return;const bw=w.clientWidth||360,bh=w.clientHeight||500,{W,H}=CS,k=Math.min(bw/W,bh/H);CS.k=k;CS.bw=bw;CS.bh=bh;cv.width=W;cv.height=H;cv.style.width=(W*k)+'px';cv.style.height=(H*k)+'px';CS.sc=1;CS.tx=(bw-W*k)/2;CS.ty=(bh-H*k)/2;coXf()}
+function coXf(){const cv=document.getElementById('coc');cv.style.transform=`translate(${CS.tx}px,${CS.ty}px) scale(${CS.sc})`;const z=document.getElementById('cozm');if(z){z.style.display=CS.sc>1.02?'block':'none';z.textContent=CS.sc.toFixed(1)+'x'}}
+function coRender(){const cv=document.getElementById('coc');if(!cv||!CS)return;const{W,H,N,img}=CS,g=cv.getContext('2d'),out=g.createImageData(W,H),o=out.data,s=img.data,m=csFinal();
+ const th=Math.max(1,Math.round(W/360));
+ for(let i=0;i<N;i++){const j=i*4;if(m[i]){o[j]=s[j];o[j+1]=s[j+1];o[j+2]=s[j+2];o[j+3]=255}else{o[j]=s[j]*.32;o[j+1]=s[j+1]*.32;o[j+2]=s[j+2]*.32+16;o[j+3]=255}}
+ for(let y=th;y<H-th;y++)for(let x=th;x<W-th;x++){const i=y*W+x;if(m[i]&&(!m[i-th]||!m[i+th]||!m[i-th*W]||!m[i+th*W])){const j=i*4;o[j]=255;o[j+1]=255;o[j+2]=255;o[j+3]=255}}
+ g.putImageData(out,0,0);
+ if(CS.pts&&CS.pts.length>1){g.save();g.strokeStyle='#ffd54a';g.lineWidth=Math.max(2,W/260);g.setLineDash([8,6]);g.beginPath();CS.pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();g.restore()}
+ if(CS.cur&&CS.tool=='brush'){g.save();g.strokeStyle=CS.mode=='add'?'#fff':'#ff8a80';g.lineWidth=Math.max(2,W/300);g.beginPath();g.arc(CS.cur[0],CS.cur[1],CS.size/2,0,7);g.stroke();g.restore()}
+ if(CS.tap&&Date.now()-CS.tap.t<900){g.save();g.beginPath();g.arc(CS.tap.p[0],CS.tap.p[1],Math.max(8,W/50),0,7);g.lineWidth=Math.max(3,W/200);g.strokeStyle=CS.tap.add?'#fff':'#ff8a80';g.stroke();g.restore();setTimeout(()=>{if(CS&&CS.nu)coRender()},950)}
+ const hn=document.getElementById('coh');if(hn)hn.textContent=CS.zoomOn?'Pinch to zoom and drag to move. Turn Zoom off to edit.':HINT[CS.tool];
+ const un=document.getElementById('coun'),re=document.getElementById('core');if(un)un.disabled=!CS.hist.length;if(re)re.disabled=!CS.redo.length}
+function coTool(t){CS.tool=t;document.querySelectorAll('#cotl button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));coMode(CS.mode);const sz=document.getElementById('cosz'),sr=document.getElementById('cosr'),sl=document.getElementById('cosl'),sv=document.getElementById('cosv');
+ if(t=='brush'){sz.style.display='flex';sl.textContent='Brush size';sr.min=2;sr.max=Math.round(Math.min(CS.W,CS.H)/4);sr.value=CS.size;sv.textContent=CS.size}
+ else if(t=='lasso'){sz.style.display='flex';sl.textContent='Edge smoothing';sr.min=0;sr.max=100;sr.value=CS.smooth;sv.textContent=CS.smooth}else sz.style.display='none';coRender()}
+function coMode(m){CS.mode=m;document.getElementById('coma').classList.toggle('on',m=='add');document.getElementById('coms').classList.toggle('on',m=='sub')}
+function coPt(e){const cv=document.getElementById('coc'),r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*CS.W,(e.clientY-r.top)/r.height*CS.H]}
+function coClose(){const r=document.getElementById('cox');if(r)r.remove();CS=null}
+function smoothPts(p,n){let a=p;for(let k=0;k<n;k++){const b=[];for(let i=0;i<a.length;i++){const q=a[(i+a.length-1)%a.length],z=a[i],y=a[(i+1)%a.length];b.push([(q[0]+2*z[0]+y[0])/4,(q[1]+2*z[1]+y[1])/4])}a=b}return a}
+function lassoRegion(){const{W,H,pts}=CS;if(!pts||pts.length<4)return null;let P=pts;if(CS.smooth>0)P=smoothPts(pts,Math.round(CS.smooth/12));const a=document.createElement('canvas');a.width=W;a.height=H;const g=a.getContext('2d');g.fillStyle='#fff';g.beginPath();P.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fill();const d=g.getImageData(0,0,W,H).data,R=new Uint8Array(W*H);let n=0;for(let i=0;i<R.length;i++)if(d[i*4+3]>127){R[i]=255;n++}if(n<30)return null;
+ // let the edges snap to the real outline inside a narrow band
+ const r=Math.max(3,Math.round(Math.min(W,H)/90)),sf=__cs.morph(R,W,H,r,false),nd=__cs.morph(R,W,H,r,true);let any=0;for(let i=0;i<sf.length;i++)if(sf[i]){any=1;break}
+ if(!any)return R;const sb=new Uint8Array(W*H);for(let i=0;i<sb.length;i++)sb[i]=nd[i]?0:255;const S=CSA.smart(W,H,CS.C,sf,sb);return S}
+// gestures
+let G={};
+document.addEventListener('pointerdown',e=>{if(!CS||!CS.nu||!e.target.closest||!e.target.closest('#cow'))return;e.preventDefault();const cw=document.getElementById('cow');try{cw.setPointerCapture(e.pointerId)}catch(_){}
+ G[e.pointerId]={x:e.clientX,y:e.clientY};const ids=Object.keys(G);
+ if(CS.zoomOn){CS.gz={sc:CS.sc,tx:CS.tx,ty:CS.ty,d:ids.length==2?dist():0,mid:ids.length==2?mid():null,x0:e.clientX,y0:e.clientY};return}
+ if(ids.length>1)return;CS.dn=1;CS.moved=false;const p=coPt(e);CS.p0=p;CS.last=p;
+ if(CS.tool=='brush'){csSnap();const val=CS.mode=='add'?1:2;csStamp(CS.adj,p[0],p[1],CS.size/2,val);CS.cur=p;coRender()}
+ else if(CS.tool=='lasso'){CS.pts=[p]}},true);
+const dist=()=>{const k=Object.values(G);return k.length<2?0:Math.hypot(k[0].x-k[1].x,k[0].y-k[1].y)},mid=()=>{const k=Object.values(G),w=document.getElementById('cow').getBoundingClientRect();return k.length<2?null:[(k[0].x+k[1].x)/2-w.left,(k[0].y+k[1].y)/2-w.top]};
+document.addEventListener('pointermove',e=>{if(!CS||!CS.nu||!G[e.pointerId])return;G[e.pointerId]={x:e.clientX,y:e.clientY};
+ if(CS.zoomOn&&CS.gz){const ids=Object.keys(G),w=document.getElementById('cow').getBoundingClientRect(),z=CS.gz;
+  if(ids.length>=2&&z.d){const d=dist(),m=mid(),s2=Math.max(1,Math.min(10,z.sc*d/z.d)),f=s2/z.sc;CS.sc=s2;CS.tx=m[0]-(z.mid[0]-z.tx)*f+(m[0]-z.mid[0])*0;CS.tx=m[0]-(z.mid[0]-z.tx)*f;CS.ty=m[1]-(z.mid[1]-z.ty)*f}
+  else if(ids.length==1){CS.tx=z.tx+(e.clientX-z.x0);CS.ty=z.ty+(e.clientY-z.y0)}
+  if(CS.sc<=1.001){CS.sc=1;CS.tx=(CS.bw-CS.W*CS.k)/2;CS.ty=(CS.bh-CS.H*CS.k)/2}
+  coXf();return}
+ if(!CS.dn)return;const p=coPt(e);if(Math.hypot(p[0]-CS.p0[0],p[1]-CS.p0[1])>CS.W/70)CS.moved=true;
+ if(CS.tool=='brush'){csLine(CS.adj,CS.last,p,CS.size/2,CS.mode=='add'?1:2);CS.last=p;CS.cur=p}else if(CS.tool=='lasso'){CS.pts.push(p)}
+ if(!CS.raf){CS.raf=requestAnimationFrame(()=>{CS.raf=0;if(CS&&CS.nu)coRender()})}},true);
+const up=e=>{if(!CS||!CS.nu||!G[e.pointerId])return;delete G[e.pointerId];if(CS.zoomOn){if(CS.gz){const k=Object.keys(G);if(k.length==1){const q=G[k[0]];CS.gz={sc:CS.sc,tx:CS.tx,ty:CS.ty,d:0,mid:null,x0:q.x,y0:q.y}}else if(!k.length)CS.gz=null}return}
+ if(!CS.dn)return;CS.dn=0;const p=coPt(e),t=CS.tool;
+ if(t=='sel'&&!CS.moved){CS.tap={p,add:CS.mode=='add',t:Date.now()};csSnap();coHint('Finding the edges…');csTapAt(p);coRender()}
+ else if(t=='brush'){CS.cur=null;coRender()}
+ else if(t=='lasso'){const R=lassoRegion();CS.pts=null;if(R){csSnap();coHint('Smoothing the edges…');setTimeout(()=>{if(!CS)return;const{N,adj}=CS;for(let i=0;i<N;i++)if(R[i])adj[i]=CS.mode=='add'?1:2;coRender()},20)}else coRender()}};
+document.addEventListener('pointerup',up,true);document.addEventListener('pointercancel',up,true);
+function coHint(t){const h=document.getElementById('coh');if(h)h.textContent=t}
+document.addEventListener('click',e=>{if(!CS||!CS.nu)return;const b=e.target.closest('#cox button');if(!b)return;const id=b.id;
+ if(b.dataset.t){coTool(b.dataset.t);if(CS.zoomOn){CS.zoomOn=false;document.getElementById('cozo').classList.remove('on')}}
+ else if(id=='coma'){coMode('add')}else if(id=='coms'){coMode('sub')}
+ else if(id=='cozo'){CS.zoomOn=!CS.zoomOn;b.classList.toggle('on',CS.zoomOn);coRender()}
+ else if(id=='coun'){const h=CS.hist.pop();if(h){CS.redo.push({adj:CS.adj.slice(),S:CS.S.slice(),hF:CS.hF.slice(),hB:CS.hB.slice(),box:CS.box});CS.adj=h.adj;CS.S=h.S;CS.hF=h.hF;CS.hB=h.hB;CS.box=h.box;coRender()}}
+ else if(id=='core'){const h=CS.redo.pop();if(h){CS.hist.push({adj:CS.adj.slice(),S:CS.S.slice(),hF:CS.hF.slice(),hB:CS.hB.slice(),box:CS.box});CS.adj=h.adj;CS.S=h.S;CS.hF=h.hF;CS.hB=h.hB;CS.box=h.box;coRender()}}
+ else if(id=='coiv'){csSnap();const m=csFinal();CS.adj.fill(0);CS.hF.fill(0);CS.hB.fill(0);CS.box=null;for(let i=0;i<CS.N;i++)CS.S[i]=m[i]?0:255;coRender()}
+ else if(id=='coau'){coHint('Finding the subject…');setTimeout(async()=>{if(!CS)return;CS.hist.length&&0;await csSubject();coRender()},30)}
+ else if(id=='cocn'){coClose()}
+ else if(id=='codn'){const c=CS.c,r=maskUrl();if(r.n<r.N*.002){toast('Nothing is selected yet');return}coClose();apply(c,r.url);toast('Cutout applied')}});
+document.addEventListener('input',e=>{if(!CS||!CS.nu||e.target.id!='cosr')return;const v=+e.target.value;if(CS.tool=='brush')CS.size=v;else CS.smooth=v;document.getElementById('cosv').textContent=v});
+window.addEventListener('resize',()=>{if(CS&&CS.nu&&!CS.hl)coLayout()});
+// the csSubject (Auto) replaces the selection: start from a clean slate so earlier taps don't fight it
+{const _s=csSubject;csSubject=async function(){if(CS&&CS.nu){csSnap();CS.adj.fill(0)}return _s.apply(this,arguments)}}
+// ---- Cutout tab ----
+CUTP=function(c){const co=c.co||(c.co={on:0,inv:0,soft:2}),has=!!co.mk&&co.mode=='sel';
+ if(!has)return `<div class="cutq"><p class="mu" style="margin:0 0 8px">Cut out the subject from the background.</p><div class="chips cutbig"><button id="cutauto" class="ac"><b>Automatic</b><small>Outlines the subject for you</small></button><button id="cutcus"><b>Custom</b><small>Pick the parts yourself</small></button></div></div>`+(co.mk?`<div class="chips"><button id="cutrm">Remove old cutout</button></div>`:'');
+ return `<div class="chips"><button id="coon" class="${co.on?'on':''}">Cutout ${co.on?'on':'off'}</button><button data-coi="1" class="${co.inv?'on':''}">Invert</button><button id="cutcus" class="ac">Custom edit</button><button id="cutauto">Redo automatic</button><button id="cutrm">Remove</button></div>`+rg('cos','Edge softness',0,10,1,co.soft||0)+`<p class="mu">Tap Custom edit to add or remove parts, use the brush or lasso, and zoom in for fine detail.${c.img?'':' For video, the cutout is made from the frame under the current-position line and used for the whole clip, so it suits steady shots.'}</p>`};
+$('#pn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=cur();if(!c)return;
+ if(b.id=='cutauto'){e.stopImmediatePropagation();cutAuto(c)}
+ else if(b.id=='cutcus'){e.stopImmediatePropagation();cutCustom(c)}
+ else if(b.id=='cutrm'){e.stopImmediatePropagation();snap();if(c.co){delete c.co.mk;c.co.on=0;c.co.mode='auto'}CSM.delete(c);chg();toast('Cutout removed')}},true);
 })();
 
 ui();panel();tick();boot();if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
