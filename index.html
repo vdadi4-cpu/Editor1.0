@@ -383,7 +383,7 @@ function audio(){if(ac)return ac.resume();ac=new AudioContext();const s=ac.creat
 function load(i,l,go){const c=clips[i];if(!c)return;pi=i;if(!isV(c)){v.pause();return}const ap=()=>{v.currentTime=srcT(c,l);v.playbackRate=c.sp;if(gain)gain.gain.value=c.rev?0:c.vol;go&&!c.rev&&!(c.sp>SKS)?v.play().catch(()=>{}):v.pause()};
 if(v.dataset.u!==c.url){v.dataset.u=c.url;v.src=c.url;v.onloadedmetadata=ap}else ap()}
 function seek(tm){t=Math.min(Math.max(tm,0),projEnd());sfxMark();if(!clips.length)return;const p=at(t);load(p.i,p.l,playing&&t<total()-.001);syncScroll()}
-function play(){if(!clips.length)return;audio();if(t>=projEnd()-.05)t=0;playing=true;sfxMark();const p=at(t);load(p.i,p.l,t<total()-.001);ui()}
+function play(){if(!clips.length&&!ovs.length&&!texts.length&&!fxl.length&&!mtr.length)return;audio();if(t>=projEnd()-.05)t=0;playing=true;sfxMark();const p=at(t);load(p.i,p.l,t<total()-.001);ui()}
 function pause(){playing=false;v.pause();ui();if(exporting)fin()}
 function tick0(n){const dt=tick.l&&n?Math.min(1,(n-tick.l)/1000):0;tick.l=n;if(playing&&(t>=total()-.0005||!clips.length)){if(t>=projEnd()-.03){t=projEnd();pause()}else{t=Math.min(projEnd(),t+dt);if(!v.paused)v.pause()}}else if(playing&&clips[pi]&&!isV(clips[pi])){const c=clips[pi],e=off(pi)+len(c);t=Math.min(t+dt,e);if(t>=e-.001){if(pi<clips.length-1)load(pi+1,0,true);else{t=total();if(projEnd()<=total()+.05)pause()}}}else if(playing&&clips[pi]&&clips[pi].rev&&isV(clips[pi])){const c=clips[pi],e=off(pi)+len(c);t=Math.min(t+dt,e);if(t>=e-.001){if(pi<clips.length-1)load(pi+1,0,true);else{t=total();if(projEnd()<=total()+.05)pause()}}}else if(playing&&v.readyState>=1){const c=clips[pi];if(c){if(v.currentTime>=c.out-.04||v.ended){if(pi<clips.length-1)load(pi+1,0,true);else{t=total();if(projEnd()<=total()+.05)pause()}}else if(v.dataset.u===c.url&&!v.seeking){t=off(pi)+Math.max(0,(v.currentTime-c.in)/c.sp)}}}
 if(playing&&clips.length&&t>=projEnd()-.06){t=projEnd();pause()}if(playing&&t<total()-.001&&isV(clips[pi])&&!clips[pi].rev&&!(clips[pi].sp>SKS)&&v.paused&&!v.seeking&&v.readyState>=3&&!v.ended)v.play().catch(()=>{});{const c=clips[pi];if(gain&&isV(c)){const l=t-off(pi),L=len(c);gain.gain.value=Math.max(0,c.vol*fadeG(c.fi,c.fo,l,L))*(c.mut||c.hid||c.rev?0:1)}}syncRev();syncOv();syncMus();sfxTick();draw();outCopy();head()}
@@ -1002,7 +1002,7 @@ else{const m=o.st!==undefined?toMain(o):n;insertMain(D({...m,tr:{type:'none',d:.
 chg()}
 $('#cpy').onclick=copyIt;$('#pst').onclick=pasteIt;
 function dupMenu(){const o=tObj();if(!o)return;if(kfT||tmode=='mus'||tmode=='sfx'){copyIt();if(kfT)o.s;const n=cl(o);if(kfT){snap();const d=n.e-n.s;n.s=o.s+.5;n.e=n.s+d;texts.push(n);selT=texts.length-1}else if(tmode=='mus'){snap();n.st=o.st+o.dur;mtr.push(n);selM=mtr.length-1;mus=n}else{snap();n.st=o.st+.3;sfx.push(n);selS=sfx.length-1}chg();return}
-const lanes=[...new Set(ovs.map(q=>q.lane||0))].sort();$('#mo').hidden=false;$('#mb').innerHTML=`<div style="font-size:16px;font-weight:700;margin-bottom:6px">Duplicate to…</div><div class="chips" style="flex-direction:column;align-items:stretch"><button data-dp="main">Main track (at the current position)</button><button data-dp="new">New layer</button>${lanes.map(l=>`<button data-dp="lane${l}">Existing layer ${l+1}</button>`).join('')}<button id="cl">Cancel</button></div>`}
+const lanes=[...new Set(ovs.map(q=>q.lane||0))].sort();$('#mo').hidden=false;$('#mb').innerHTML=`<div style="font-size:16px;font-weight:700;margin-bottom:6px">Duplicate to…</div><div class="chips" style="flex-direction:column;align-items:stretch"><button data-dp="main">Main track (at the current position)</button><button data-dp="new">New layer</button>${lanes.map(l=>`<button data-dp="lane${l}">Existing layer ${l+1} (at the current position)</button>`).join('')}<button id="cl">Cancel</button></div>`}
 $('#mb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.dataset.dp)return;const o=tObj(),k=b.dataset.dp;$('#mo').hidden=true;if(!o)return;snap();
 if(k=='main')insertMain(toMain(o));else{const NL=Math.max(0,...ovs.map(q=>(q.lane||0)+1)),lane=k=='new'?NL:+k.slice(4);ovs.push(toLayer(o,lane));selO=ovs.length-1;tmode='ov';kfT=false}chg()});
 $('#du').onclick=dupMenu;
@@ -1604,7 +1604,7 @@ else if(k=='u'){n.st=t;n.lane=-1;mtr.push(n);selM=mtr.length-1;mus=n;tmode='mus'
 else{const m=o.st!==undefined?toMain(o):n;insertMain(D({...m,tr:{type:'none',d:.6}}));tmode='main';kfT=false}chg()}
 $('#cpy').onclick=copyIt;$('#pst').onclick=pasteIt;
 function dupMenu(){const o=tObj();if(!o)return;if(kfT||tmode=='mus'||tmode=='sfx'||tmode=='vfx'){const n=cl(o);snap();if(kfT){const d=n.e-n.s;n.s=o.e+.1;n.e=n.s+d;n.lane=-1;texts.push(n);selT=texts.length-1}else if(tmode=='mus'){n.st=o.st+o.dur;n.lane=-1;mtr.push(n);selM=mtr.length-1;mus=n}else if(tmode=='vfx'){n.st=o.st+o.dur;n.lane=-1;fxl.push(n);selV=fxl.length-1}else{n.st=o.st+.3;sfx.push(n);selS=sfx.length-1}chg();return}
-const lanes=[...new Set(ovs.map(q=>q.lane||0))].sort();$('#mo').hidden=false;$('#mb').innerHTML=`<div style="font-size:16px;font-weight:700;margin-bottom:6px">Duplicate to…</div><div class="chips" style="flex-direction:column;align-items:stretch"><button data-dp="main">Main track (at the current position)</button><button data-dp="new">New layer</button>${lanes.map(l=>`<button data-dp="lane${l}">Existing layer ${l+1}</button>`).join('')}<button id="cl">Cancel</button></div>`}
+const lanes=[...new Set(ovs.map(q=>q.lane||0))].sort();$('#mo').hidden=false;$('#mb').innerHTML=`<div style="font-size:16px;font-weight:700;margin-bottom:6px">Duplicate to…</div><div class="chips" style="flex-direction:column;align-items:stretch"><button data-dp="main">Main track (at the current position)</button><button data-dp="new">New layer</button>${lanes.map(l=>`<button data-dp="lane${l}">Existing layer ${l+1} (at the current position)</button>`).join('')}<button id="cl">Cancel</button></div>`}
 $('#du').onclick=dupMenu;
 $('#de').onclick=()=>{snap();if(kfT&&texts[selT]){texts.splice(selT,1);selT=-1;kfT=false;tmode='main'}else if(tmode=='ov'&&ovs[selO]){ovs.splice(selO,1);selO=-1;tmode='main'}else if(tmode=='mus'&&mtr[selM]){mtr.splice(selM,1);selM=0;mus=mtr[0]||null;tmode='main'}else if(tmode=='sfx'&&sfx[selS]){sfx.splice(selS,1);selS=-1;tmode='main'}else if(tmode=='vfx'&&fxl[selV]){fxl.splice(selV,1);selV=-1;tmode='main'}else if(tmode=='main'&&clips.length&&clips[sel])clips.splice(sel,1);chg()};
 function tabsFor(){const V=['tf','kf','an','tr','fx','ck','cut','mk','cr','cg','fil','ln','vol','speed','trim'],g=['ov','text','stk','vfx','col','bgd','mus','bt','ai','cvs'];if(kfT&&texts[selT])return['lay','text','kf','an',...g.filter(k=>k!='text')];if(tmode=='vfx')return['lay','vfx',...g.filter(k=>k!='vfx')];if(tmode=='mus'||tmode=='sfx')return['lay','mus',...g.filter(k=>k!='mus')];if(tmode=='ov')return['lay',...V.filter(k=>k!='tr'),...g];return['lay',...V,...g]}
@@ -5226,9 +5226,10 @@ function fdone(e){if(e&&e._pend&&e._done&&!realSeeking(e)){e._pend=0;e._done=0}}
 // fast-preview frame cache: for speeds above SKS a small set of frames covering the whole clip is prepared once, then playback just picks the right one
 const FCX=new WeakMap();
 const fcKey=c=>c.url+'|'+c.in+'|'+c.out+'|'+c.sp;
-function fcGet(c){let f=FCX.get(c);if(f&&f.key!==fcKey(c)){f.dead=1;FCX.delete(c);f=null}return f}
+const FKM=new Map();
+function fcGet(c){const k=fcKey(c);let f=FCX.get(c);if(f&&f.key!==k){FCX.delete(c);f=null}if(!f){const g=FKM.get(k);if(g&&!g.dead&&!g.fail){FCX.set(c,g);f=g}}return f}
 function fcBuild(c){if(!window._fct||Date.now()-window._fct>5000){window._fct=Date.now();try{toast('Preparing fast preview…')}catch(_){}}
- const range=Math.max(.1,c.out-c.in),step=Math.max(.05,range/48,c.sp/30),n=Math.ceil(range/step)+1,f={key:fcKey(c),t0:c.in,step,fr:new Array(n),n:0,ready:false,dead:false};FCX.set(c,f);
+ const range=Math.max(.1,c.out-c.in),step=Math.max(.05,range/48,c.sp/30),n=Math.ceil(range/step)+1,f={key:fcKey(c),t0:c.in,step,fr:new Array(n),n:0,ready:false,dead:false};FCX.set(c,f);FKM.set(f.key,f);if(FKM.size>8){const k0=FKM.keys().next().value;const o=FKM.get(k0);if(o)o.dead=1;FKM.delete(k0)}
  const NW=4;f.wk=NW;
  const work=async(w0)=>{const bv=document.createElement('video');bv.muted=true;bv.playsInline=true;bv.preload='auto';bv.src=c.url;
   try{await new Promise((ok,no)=>{bv.onloadeddata=ok;bv.onerror=no;setTimeout(no,6000)});
@@ -5241,9 +5242,9 @@ function fcBuild(c){if(!window._fct||Date.now()-window._fct>5000){window._fct=Da
   if(--f.wk<=0&&!f.dead&&!f.fail)f.ready=true};
  for(let w=0;w<NW;w++)work(w);return f}
 setInterval(()=>{try{if(exporting)return;for(const c of [...clips,...ovs])if(c.url&&!c.img&&!c.rev&&c.sp>SKS&&isV(c)&&!fcGet(c))fcBuild(c)}catch(_){}},100);
-window.fcReady=c=>{const f=fcGet(c);return !!(f&&f.ready)};
+window.fcReady=c=>{const f=fcGet(c);return !!(f&&(f.ready||f.n>=Math.min(f.fr.length,10)))};
 {const _pl=play;play=function(){const need=[...clips,...ovs].filter(c=>c.url&&!c.img&&!c.rev&&c.sp>SKS&&isV(c)&&!fcReady(c));
- if(need.length&&!exporting&&!window._pw){window._pw=1;try{toast('Preparing fast preview…')}catch(_){}const t0=Date.now(),a=arguments,me=this;const iv=setInterval(()=>{if(![...clips,...ovs].some(c=>c.url&&!c.img&&!c.rev&&c.sp>SKS&&isV(c)&&!fcReady(c)&&!(fcGet(c)&&fcGet(c).fail))||Date.now()-t0>3500){clearInterval(iv);window._pw=0;_pl.apply(me,a)}},120);return}
+ if(need.length&&!exporting&&!window._pw){window._pw=1;try{toast('Preparing fast preview…')}catch(_){}const t0=Date.now(),a=arguments,me=this;const iv=setInterval(()=>{if(![...clips,...ovs].some(c=>c.url&&!c.img&&!c.rev&&c.sp>SKS&&isV(c)&&!fcReady(c)&&!(fcGet(c)&&fcGet(c).fail))||Date.now()-t0>1500){clearInterval(iv);window._pw=0;_pl.apply(me,a)}},120);return}
  if(window._pw)return;return _pl.apply(this,arguments)}}
 window.fcUse=function(c,l){if(exporting||!playing||!c.url||c.img||!(c.sp>SKS)||c.rev)return null;let f=fcGet(c);if(!f)f=fcBuild(c);if(!f.ready&&f.n<3)return null;const i=Math.round((c.in+l*c.sp-f.t0)/f.step);let j=Math.max(0,Math.min(f.fr.length-1,i));if(f.fr[j])return f.fr[j];if(f.ready)return null;for(let d=1;d<f.fr.length;d++){if(f.fr[j-d])return f.fr[j-d];if(f.fr[j+d])return f.fr[j+d]}return null};
 {const _dc=drawClip;drawClip=function(c,el,l,W,H,tr){const fr=fcUse(c,l);if(fr)return _dc.call(this,c,fr,l,W,H,tr);return _dc.apply(this,arguments)}}

@@ -164,3 +164,9 @@ The selection is saved with the project and used in export. "Auto: people" still
 - Sensitivity and Reach sliders; Automatic and the Auto button use the person model when online, otherwise a built-in piece-based fallback.
 - Smart select (online) is tried first for taps and Box; offline fallback is used otherwise.
 - Speed above 3x: fast preview now builds with 4 parallel workers at lower resolution, play starts within ~3 s max and uses partial frames while the rest finish.
+
+## Update 14
+- Duplicate → "Existing layer N (at the current position)"; it lands at the yellow line like the main-track option.
+- Overlay-only projects (main video sent to overlay then deleted) now play, with their overlay content.
+- Speed above 3x: the preview cache is shared between duplicate layers and builds in parallel; play starts in about 1 s and fills in the rest; 4 overlays at 4x play to the end.
+- Source bundle with version lock (bundle/): changed blocks must be named explicitly; feature guard checks nothing was lost.
