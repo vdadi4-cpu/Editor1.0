@@ -170,3 +170,10 @@ The selection is saved with the project and used in export. "Auto: people" still
 - Overlay-only projects (main video sent to overlay then deleted) now play, with their overlay content.
 - Speed above 3x: the preview cache is shared between duplicate layers and builds in parallel; play starts in about 1 s and fills in the rest; 4 overlays at 4x play to the end.
 - Source bundle with version lock (bundle/): changed blocks must be named explicitly; feature guard checks nothing was lost.
+
+## Update 15
+- Layers tab: removed the Video / Text / Music / Motion layer buttons (Delete stays). Other tabs unchanged.
+- Preview (full screen) shows only the result: no mask lines, handles or selection box.
+- Lens: Focus size / X / Y now change the picture (focus is measured on the clip itself); the first use switches Aperture blur on (12) so the effect is visible.
+- Speed: "0.25x – 100x" is on one line beside the Exact box.
+- Stickers: 46 new animated stickers (music bars, equalizer, sound wave, rotate phone/screen, birthday cake, balloons, fireworks, beating heart, fire, bell, subscribe, LIVE, REC, arrows, clock…). Search shows animated stickers first (any emoji can be searched as an animated version) and only a few still ones. Old music/rotate stickers now move when added.
