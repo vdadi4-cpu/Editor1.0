@@ -177,3 +177,9 @@ The selection is saved with the project and used in export. "Auto: people" still
 - Lens: Focus size / X / Y now change the picture (focus is measured on the clip itself); the first use switches Aperture blur on (12) so the effect is visible.
 - Speed: "0.25x – 100x" is on one line beside the Exact box.
 - Stickers: 46 new animated stickers (music bars, equalizer, sound wave, rotate phone/screen, birthday cake, balloons, fireworks, beating heart, fire, bell, subscribe, LIVE, REC, arrows, clock…). Search shows animated stickers first (any emoji can be searched as an animated version) and only a few still ones. Old music/rotate stickers now move when added.
+
+## Update 16 – Help chat (website only)
+- New 💬 button (movable) on the website version; hidden in the APK. Bot menu: How can I help you? → Raise a ticket / Give feedback / Other / My tickets → describe → attach photo or video (up to 3, photos are shrunk, videos up to 12 MB) → unique ticket number like TK-261220-AB12C.
+- Everything is saved in the cloud (MongoDB collections `tickets` and `ticket_files`), including the bot chat history.
+- Admin (the account in ADMIN_EMAIL) sees an Admin console: filter by Open/Answered/Closed, search by ticket number, view attachments, reply, close/reopen. Users see the reply under My tickets with a red badge.
+- SERVER: upload the new `server.js` AND the new `support.js` to the Render repo and redeploy. No password is stored in code; admin login is checked on the server against a password hash. Optional Render settings: ADMIN_EMAIL, ADMIN_H (sha256 of "ed:" + password).

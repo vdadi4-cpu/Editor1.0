@@ -144,6 +144,7 @@ function makeHandler(users, opt = {}) {
   const jobs = new Map();
   const musicFn = opt.music || musicSearch(env), mcache = new Map();
   const hits = new Map(), otps = new Map(), sent = new Map();
+  const { makeSupport, memCol } = require('./support'); const support = makeSupport(users, opt.tickets || memCol(), opt.atts || memCol(), env, { now });
   // ---- devices per login (max 3), installs counter, password reset tokens ----
   const MAXDEV = Math.max(1, +env.MAX_DEVICES || 3), DEVTTL = 30 * DAY, instMem = new Map(), resets = new Map();
   const goodDev = v => typeof v === 'string' && /^[0-9a-f]{16,64}$/.test(v);
@@ -214,6 +215,7 @@ function makeHandler(users, opt = {}) {
       if (req.method !== 'POST') return send(res, 405, { error: 'Method not allowed' });
       const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
       if (limited(ip)) return send(res, 429, { error: 'Too many tries. Wait a minute.' });
+      if (req.url.startsWith('/support/')) return support(req, res, send, ip);
       let raw = ''; for await (const c of req) { raw += c; if (raw.length > (req.url.startsWith('/ai/') ? 16384 : 4096)) return send(res, 413, { error: 'Too large' }); }
       let b; try { b = JSON.parse(raw || '{}'); } catch (_) { return send(res, 400, { error: 'Bad request' }); }
       if (req.url.startsWith('/ping')) { if (!goodDev(b.dev)) return send(res, 400, { error: 'Bad device' }); await instPing(b.dev, b.plat); return send(res, 200, { ok: 1 }); }
@@ -347,6 +349,6 @@ if (require.main === module) {
   if (!uri) { console.error('Set MONGODB_URI'); process.exit(1); }
   new MongoClient(uri).connect().then(c => {
     const users = c.db(process.env.DB_NAME || 'editor').collection('users');
-    http.createServer(makeHandler(users, { installs: c.db(process.env.DB_NAME || 'editor').collection('installs') })).listen(process.env.PORT || 3000, () => console.log('Editor login API ready'));
+    http.createServer(makeHandler(users, { installs: c.db(process.env.DB_NAME || 'editor').collection('installs'), tickets: c.db(process.env.DB_NAME || 'editor').collection('tickets'), atts: c.db(process.env.DB_NAME || 'editor').collection('ticket_files') })).listen(process.env.PORT || 3000, () => console.log('Editor login API ready'));
   }).catch(e => { console.error('Mongo connect failed', e.message); process.exit(1); });
 }
