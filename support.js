@@ -30,7 +30,7 @@ function makeSupport(users, tickets, atts, env, opt = {}) {
     throw new Error('ticket id');
   };
   const clip = (s, n) => String(s == null ? '' : s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').slice(0, n);
-  const pub = (t, admin) => ({ id: t._id, type: t.type, status: t.status, text: t.text, who: admin ? t.key : undefined, name: admin ? t.name : undefined, created: t.created, updated: t.updated, att: (t.att || []).map(a => ({ id: a.id, name: a.name, mime: a.mime, size: a.size })), msgs: t.msgs || [], transcript: admin ? (t.transcript || []) : undefined, unread: admin ? !!t.unreadAdmin : !!t.unreadUser });
+  const pub = (t, admin) => ({ id: t._id, type: t.type, status: t.status, text: t.text, who: admin ? t.key : undefined, name: admin ? t.name : undefined, team: t.team || 'Developers', created: t.created, updated: t.updated, att: (t.att || []).map(a => ({ id: a.id, name: a.name, mime: a.mime, size: a.size })), msgs: t.msgs || [], transcript: admin ? (t.transcript || []) : undefined, unread: admin ? !!t.unreadAdmin : !!t.unreadUser });
 
   return async function handle(req, res, send, ip) {
     if (req.method === 'OPTIONS') return send(res, 204, {});
@@ -60,7 +60,7 @@ function makeSupport(users, tickets, atts, env, opt = {}) {
         att.push({ id: aid, name: clip(a.name || 'file', 80), mime, size: buf.length });
       }
       const transcript = (Array.isArray(b.chat) ? b.chat : []).slice(0, 40).map(m => ({ from: m.from === 'user' ? 'user' : 'bot', text: clip(m.text, 400), at: +m.at || t }));
-      const doc = { _id: id, key, name: clip(b.name, 60), type, status: 'open', text, att, msgs: [], transcript, created: t, updated: t, unreadAdmin: true, unreadUser: false };
+      const doc = { _id: id, team: 'Developers', key, name: clip(b.name, 60), type, status: 'open', text, att, msgs: [], transcript, created: t, updated: t, unreadAdmin: true, unreadUser: false };
       await tickets.insertOne(doc);
       return send(res, 200, { ok: 1, ticket: pub(doc, false) });
     }

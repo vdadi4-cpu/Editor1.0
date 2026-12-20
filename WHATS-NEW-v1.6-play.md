@@ -183,3 +183,9 @@ The selection is saved with the project and used in export. "Auto: people" still
 - Everything is saved in the cloud (MongoDB collections `tickets` and `ticket_files`), including the bot chat history.
 - Admin (the account in ADMIN_EMAIL) sees an Admin console: filter by Open/Answered/Closed, search by ticket number, view attachments, reply, close/reopen. Users see the reply under My tickets with a red badge.
 - SERVER: upload the new `server.js` AND the new `support.js` to the Render repo and redeploy. No password is stored in code; admin login is checked on the server against a password hash. Optional Render settings: ADMIN_EMAIL, ADMIN_H (sha256 of "ed:" + password).
+
+## Update 17
+- Menu → 🚩 Report → 🎫 Raise a ticket. Website: opens the help chat straight at "describe your problem". App: opens https://vdadi4-cpu.github.io/Editor1.0/ (the chat itself stays website-only).
+- Website main screen: the 💬 button pulses and shows "Hi 👋 how can I help you?" (once per visit, tap or ✕ to dismiss).
+- Every ticket is assigned to the "Developers" group (shown to the user and in the admin console); the admin closes it when resolved. Server: re-upload support.js.
+- Privacy policy, Terms, delete-account/data pages and About now point to the website (menu → Report → Raise a ticket) instead of the email address.
