@@ -22,7 +22,7 @@ const rz = async (env, method, path, body) => {
   return j;
 };
 const razorpayOrder = env => (amount, receipt) => rz(env, 'POST', '/orders', { amount, currency: 'INR', receipt });
-const razorpayLink = env => (amount, ref, customer, notes) => rz(env, 'POST', '/payment_links', { amount, currency: 'INR', accept_partial: false, description: 'Editor Pro - 30 days', reference_id: ref, customer, notify: { sms: false, email: false }, reminder_enable: false, expire_by: Math.floor(Date.now() / 1000) + 2 * 3600, notes });
+const razorpayLink = env => (amount, ref, customer, notes, desc) => rz(env, 'POST', '/payment_links', { amount, currency: 'INR', accept_partial: false, description: String(desc || 'Editor Pro - 30 days').slice(0, 100), reference_id: ref, customer, notify: { sms: false, email: false }, reminder_enable: false, expire_by: Math.floor(Date.now() / 1000) + 2 * 3600, notes });
 const razorpayGetLink = env => id => rz(env, 'GET', '/payment_links/' + encodeURIComponent(id));
 
 // ---- music search on the server (open-licence catalogues only: Jamendo [needs JAMENDO_CLIENT_ID], Openverse, ccMixter) ----
@@ -304,7 +304,7 @@ function makeHandler(users, opt = {}) {
         if (req.url.startsWith('/pay/link')) {
           if (!env.RAZORPAY_KEY_ID && !opt.createLink) return send(res, 503, { error: 'Payments are not set up on the server yet (add the Razorpay keys in Render).' });
           const cust = d.kind === 'phone' ? { contact: '+' + key.replace(/\D/g, '') } : { email: key };
-          let L; try { const pl = planOf(b.plan); L = await createLink(pl.paise, 'ed' + sha(key).slice(0, 10) + now().toString(36), cust, { user: key, plan: pl.id }); L.__plan = pl.id; } catch (e) { console.error(e.message); return send(res, 502, { error: 'Razorpay refused the payment page: ' + e.message }); }
+          let L; try { const pl = planOf(b.plan); L = await createLink(pl.paise, 'ed' + sha(key).slice(0, 10) + now().toString(36), cust, { user: key, plan: pl.id }, 'Editor Pro - ' + pl.days + ' days'); L.__plan = pl.id; } catch (e) { console.error(e.message); return send(res, 502, { error: 'Razorpay refused the payment page: ' + e.message }); }
           await users.updateOne({ _id: key }, { $addToSet: { links: L.id }, $set: { ['plan_' + L.id]: L.__plan } });
           return send(res, 200, { ok: 1, url: L.short_url, id: L.id });
         }

@@ -189,3 +189,10 @@ The selection is saved with the project and used in export. "Auto: people" still
 - Website main screen: the 💬 button pulses and shows "Hi 👋 how can I help you?" (once per visit, tap or ✕ to dismiss).
 - Every ticket is assigned to the "Developers" group (shown to the user and in the admin console); the admin closes it when resolved. Server: re-upload support.js.
 - Privacy policy, Terms, delete-account/data pages and About now point to the website (menu → Report → Raise a ticket) instead of the email address.
+
+## Update 18 (final v1.6)
+- Pro 6-month plan now reads "Editor Pro · 180 days / ₹250" in the app and "Editor Pro - 180 days" on the Razorpay payment page (needs the new server.js on Render).
+- Privacy Policy, Terms and About rewritten for the current build and Google Play requirements (data safety style sections, deletion path, DPDP rights, children, Razorpay, support tickets); Jamendo removed; contact = website → Report → Raise a ticket.
+- Collapsed "Edit tools" bar shows a small animated double ^ arrow (swipe-up hint); expanded bar unchanged.
+- Menu → Report now has Raise a ticket, Give feedback, My tickets, Other. Web opens the chat at that flow; APK opens the website link.
+- Final regression with 3 videos + image (import, split, speed 4x/20x/100x, overlays incl. 4 overlays at 4x, mask, lens, text, animated stickers, chroma, cutout auto, legal screens, export) passed on both builds.
