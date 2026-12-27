@@ -3028,12 +3028,12 @@ async function msAddLic(i){const r=MSS.res[i];if(!r||!r.licensed)return;if(pause
 {const _c=copyIt;copyIt=function(){const o=tObj();if(o&&o.lic&&tmode=='mus')return toast('Licensed music can’t be copied or repeated. Only 30 seconds are allowed.');return _c.apply(this,arguments)}}
 
 // ===================== v22: Pro plan (Rs 49 / 30 days): Mask, Keyframes, Templates, AI Studio =====================
-const TESTE='vdadi4@gmail.com';
-const GATED=['tmk','mk','kf','vfx','tpl','ai'],GFEAT={tmk:'Text mask',mk:'Mask',kf:'Keyframes',vfx:'Motion effects',tpl:'Templates',ai:'AI Studio'},BASEN={};GATED.forEach(k=>BASEN[k]=TABN[k]);
+const TESTE=null; // no built-in test account: every user gets the same editor
+const GATED=['tmk','bt','kf','vfx','tpl','ai'],GFEAT={tmk:'Text mask',bt:'Beat edit',kf:'Keyframes',vfx:'Motion effects',tpl:'Templates',ai:'AI Studio'},BASEN={};GATED.forEach(k=>BASEN[k]=TABN[k]);
 const proData=()=>{try{const p=JSON.parse(LS.getItem('ed_pro')||'{}');return p&&p.free?{}:p}catch(_){return{}}};
 const proNow=()=>Date.now()+(+proData().sk||0);
 const proLeftT=u=>{const ms=Math.max(0,u-proNow());return ms>=864e5?Math.ceil(ms/864e5)+' day'+(Math.ceil(ms/864e5)==1?'':'s')+' left':ms>=36e5?Math.ceil(ms/36e5)+' hour'+(Math.ceil(ms/36e5)==1?'':'s')+' left':ms>0?Math.max(1,Math.ceil(ms/6e4))+' min left':'Expired'};
-function isTester(){return me==TESTE&&LS.getItem('ed_tester')=='1'}
+function isTester(){return false}
 // the tester account pays like everyone else unless "unlock free" is switched on (Pro screen)
 function isPro(){if(isTester()&&LS.getItem('ed_testfree')=='1')return true;const p=proData();return !!(me&&p.key==me&&p.until>proNow())}
 function proLabels(){GATED.forEach(k=>{TABN[k]=BASEN[k]+(isPro()?'':' 🔒')})}
@@ -3052,7 +3052,7 @@ function PAYW(feat){const p=proData(),f=GFEAT[feat]||'This feature';let a;
  else if(!cloudUrl())a=`<p class="mu">Payments need the Editor cloud server, which isn’t set up in this build yet.</p>`;
  else if(PAYM.choose)a=`<b>How would you like to pay ₹${planC().rs} for ${planC().label}?</b><div class="pml">${PMS.filter(m=>!hasNative()||m[0]=='browser').map(m=>`<button data-pm="${m[0]}"><b>${m[1]}</b><small>${m[2]}</small></button>`).join('')}</div><div class="chips"><button id="paycx">Cancel</button></div>`;
  else a=`<div class="pml" id="plans">${PLANC.map(q=>`<button data-plan="${q.id}" style="${PAYM.plan==q.id?'border:2px solid #5b6cff;background:rgba(91,108,255,.13)':''}"><b>${q.label} · ₹${q.rs}</b><small>${q.days==180?'Best value · about ₹42 a month':'Pro for 30 days'}</small></button>`).join('')}</div><div class="chips"><button class="ac" id="paygo">${PAYM.busy?'Please wait…':'Subscribe · ₹'+planC().rs+' for '+planC().label}</button><button id="payrf">I already paid</button></div>`;
- return`<div class="card paywall"><div class="pwh">🔒 Pro</div><b>${feat?esc(f)+' is part of Pro':(proData().until>Date.now()?'Add more Pro time':'Get Pro')}</b><p class="mu">Pro (₹49 for 30 days or ₹250 for 6 months) unlocks <b>Mask</b>, <b>Keyframes</b>, <b>Motion</b>, <b>Templates</b> and <b>AI Studio</b>. Everything else in the editor stays free.</p>${a}${PAYM.url?`<p class="mu"><a href="${esc(PAYM.url)}" target="_blank" rel="noopener" style="display:block;text-align:center;padding:12px;border-radius:10px;background:#5b6cff;color:#fff;font-weight:700;text-decoration:none">Open payment page</a></p><p class="mu">Pay there, then come back and tap “I already paid”.</p>`:''}${PAYM.msg?`<p class="mu">${esc(PAYM.msg)}</p>`:''}${p.until&&p.until<=Date.now()?'<p class="mu">Your last pass has ended. Renew to continue.</p>':''}<div style="margin-top:10px">${srvLine()}</div><small class="mu">Each payment adds its days to what you have left; renew any time.</small></div>`}
+ return`<div class="card paywall"><div class="pwh">🔒 Pro</div><b>${feat?esc(f)+' is part of Pro':(proData().until>Date.now()?'Add more Pro time':'Get Pro')}</b><p class="mu">Pro (₹49 for 30 days or ₹250 for 6 months) unlocks <b>Beat</b>, <b>Keyframes</b>, <b>Motion</b>, <b>Templates</b> and <b>AI Studio</b>. Everything else in the editor stays free.</p>${a}${PAYM.url?`<p class="mu"><a href="${esc(PAYM.url)}" target="_blank" rel="noopener" style="display:block;text-align:center;padding:12px;border-radius:10px;background:#5b6cff;color:#fff;font-weight:700;text-decoration:none">Open payment page</a></p><p class="mu">Pay there, then come back and tap “I already paid”.</p>`:''}${PAYM.msg?`<p class="mu">${esc(PAYM.msg)}</p>`:''}${p.until&&p.until<=Date.now()?'<p class="mu">Your last pass has ended. Renew to continue.</p>':''}<div style="margin-top:10px">${srvLine()}</div><small class="mu">Each payment adds its days to what you have left; renew any time.</small></div>`}
 {const _p=panel;panel=function(){if(GATED.includes(tab)&&!isPro()){$('#pn').innerHTML=PAYW(tab);if(!PAYM.srv&&!PAYM.pinging){PAYM.pinging=1;srvPing().finally(()=>PAYM.pinging=0)}return}return _p.apply(this,arguments)}}
 {const _k=addKf;addKf=function(){if(!isPro()){tab='kf';ui();panel();return}return _k.apply(this,arguments)}}
 const loadRzp=()=>window.Razorpay?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://checkout.razorpay.com/v1/checkout.js';s.onload=ok;s.onerror=()=>no(new Error('Couldn’t load the payment window. Check your internet.'));document.head.appendChild(s)});
@@ -3086,7 +3086,7 @@ function proUI(){scrN='pro';const p=proData(),on=isPro(),left=p.until>proNow()?p
 $('#dr').addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#m_pro')){$('#dr').hidden=true;PAYM.srv=null;proUI()}});
 
 // ===================== v22: one-time code (OTP) check on sign-up and login =====================
-const TESTH='07578b1591c4ef755fc9410219f502b8dfe8e16997662bcc7c84682965dfab1a';
+const TESTH=null;
 let OTPC=null;
 async function otpFinish(c,r){const U=users(),old=U[c.key]||{};U[c.key]={name:(r&&r.name)||old.name||c.name,kind:(r&&r.kind)||old.kind||c.kind,joined:(r&&r.joined)||old.joined||Date.now(),h:c.h};LS.setItem('ed_users',JSON.stringify(U));
  if(c.key==TESTE&&c.h==TESTH)LS.setItem('ed_tester','1');else LS.removeItem('ed_tester');
@@ -3246,7 +3246,7 @@ function diagHTML(s){const u=cloudUrl();let h='';
    const em=s.mailer&&s.mailer!='none';h+=dgRow(em&&s.mailFrom!==false,'Email codes',!em?'No email service: set BREVO_API_KEY in Render':s.mailer=='log'?'Test mode: codes only appear in Render logs':s.mailFrom===false?'MAIL_FROM is missing: set it to the sender you verified in Brevo':'Sending with '+esc(s.mailer));
    h+=dgRow(!!(s.otp&&s.otp.sms),'SMS codes',s.otp&&s.otp.sms?'Ready':'Not set up (mobile-number login needs an SMS service; email works without it)');
    if(s.ai)h+=dgRow(!!s.ai.video,'AI video',s.ai.video?'Ready · '+esc(s.ai.model||'')+' · '+(s.ai.clip||5)+'s clips · '+s.ai.monthClips+' per month':'Not set up: add FAL_KEY in Render')+dgRow(!!s.ai.planner,'AI script planner',s.ai.planner?'Ready (understands any language)':'Not set up: add ANTHROPIC_API_KEY in Render (without it only English scripts are understood well)');
-   if(s.testUser)h+=dgRow(null,'Tester account','vdadi4@gmail.com signs in without a code. Use another email address to test real codes.')}}
+}}
  return h}
 async function diagUI(){scrN='diag';const draw=s=>scr(`<div class="pg"><div class="row" style="padding:0"><button id="dgb">Back</button><b style="flex:1;text-align:center;font-size:18px">Server check</b></div><div class="card">${diagHTML(s)}</div><div class="card"><b>Server address</b><input type="text" id="dgu" placeholder="https://your-api.onrender.com" value="${esc(CLOUD_DEFAULT?'':(LS.getItem('ed_cloud')||''))}" style="margin-top:6px"${CLOUD_DEFAULT?' disabled':''}><div class="chips" style="margin-top:8px">${CLOUD_DEFAULT?'':'<button id="dgs" class="ac">Save</button>'}<button id="dgr">Check again</button></div></div></div>`);
  draw(null);const s=await srvGet();if(scrN=='diag')draw(s);return s}
@@ -5770,6 +5770,30 @@ function openSite(){let ok=false;try{const C=window.Capacitor;if(C&&C.Plugins&&C
 $('#dr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='m_rep'){const s=$('#m_repsub');if(s)s.hidden=!s.hidden;return}const RM={m_rtk:'ticket',m_rfb:'feedback',m_rmt:'mine',m_rot:'other'};if(RM[b.id]){$('#dr').hidden=true;if(hasNative())openSite();else if(typeof openHelp=='function')openHelp(RM[b.id]);else toast('Please log in to use the help chat.')}});
 // ---- v1.6 update 18: animated "swipe up" arrows on the collapsed Edit tools bar ----
 {const st=document.createElement('style');st.textContent='.swp{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:24px;height:26px;margin-left:6px;position:relative;vertical-align:middle}.swp svg{width:22px;height:14px;position:absolute;left:1px;opacity:0;animation:swpu 1.5s ease-in-out infinite;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.swp svg:nth-child(1){top:0;animation-delay:.28s}.swp svg:nth-child(2){top:9px;animation-delay:0s}@keyframes swpu{0%{opacity:0;transform:translateY(7px)}35%{opacity:1}70%{opacity:1;transform:translateY(-3px)}100%{opacity:0;transform:translateY(-6px)}}@media (prefers-reduced-motion:reduce){.swp svg{animation:none;opacity:.9}}';document.head.appendChild(st)}
+// ===================== v1.6 update 19: APK-only tidy-ups (web unchanged) =====================
+// In the Android app: no Move earlier/later in Trim, no layer-action block in Layers, no Tall/Short button.
+if(hasNative()){
+ document.body.classList.add('apk');
+ const st=document.createElement('style');
+ st.textContent='body.apk #tlh{display:none!important}body.apk .chips:has(>button[data-mv]){display:none!important}';
+ document.head.appendChild(st);
+ {const _a=LAYACT;LAYACT=function(){return ''}}
+ {const _l=LAYP;LAYP=function(){return String(_l.apply(this,arguments)).replace(/<p class="mu">▲ ▼ change which layer is on top[^<]*<\/p>/,'')}}
+ // Tall mode must stay off in the app (timeline auto-sizes)
+ try{if(typeof TALL!='undefined'&&TALL){TALL=false;const t=document.getElementById('tl');if(t)t.style.height=''}}catch(_){}
+}
+// ===================== v1.6 update 19: speed — only draw the preview tiles that are on screen =====================
+// The Effects/Transition/Animate/etc. tabs hold 60+ little animated canvases. Before, all of them were redrawn
+// every frame-step even when scrolled out of view. Now an IntersectionObserver marks visible tiles and only those draw.
+if(typeof IntersectionObserver!='undefined'){
+ const IOT=new IntersectionObserver(es=>{for(const e of es){const T=e.target.__T;if(!T)continue;const was=T.vis;T.vis=e.isIntersecting;if(T.vis&&!was){try{TD[T.k](T.g,96,96,T.a,T.b,performance.now()/1000)}catch(_){}}}},{rootMargin:'120px'});
+ {const _h=hydrateTiles;hydrateTiles=function(){
+   const old=document.querySelectorAll('#pn canvas[data-tile]');
+   const tl=[...old].map(c=>{const[k,a,b]=c.dataset.tile.split('|');return{c,k,a,b,g:c.getContext('2d'),vis:false}});
+   TILES=tl;tl.forEach(T=>{T.c.__T=T;IOT.observe(T.c)});
+   if(TILES.length){sampleNow();if(!tRaf)tRaf=requestAnimationFrame(tileLoop)}}}
+ {const _d=drawTiles;drawTiles=function(τ,all){for(const T of TILES){if(T.vis===false)continue;if(!all&&!ANIMK.has(T.k))continue;try{TD[T.k](T.g,96,96,T.a,T.b,τ)}catch(_){}}}}
+}
 
 ui();panel();tick();boot();if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>

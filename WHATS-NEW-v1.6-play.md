@@ -196,3 +196,11 @@ The selection is saved with the project and used in export. "Auto: people" still
 - Collapsed "Edit tools" bar shows a small animated double ^ arrow (swipe-up hint); expanded bar unchanged.
 - Menu → Report now has Raise a ticket, Give feedback, My tickets, Other. Web opens the chat at that flow; APK opens the website link.
 - Final regression with 3 videos + image (import, split, speed 4x/20x/100x, overlays incl. 4 overlays at 4x, mask, lens, text, animated stickers, chroma, cutout auto, legal screens, export) passed on both builds.
+
+## Update 19
+- New app/Play/watermark logo (white tile, blue split-cross mark). Android launcher icon set + 512 px Play icon in icons-v1.6.zip.
+- APK only: no Move earlier/later in Trim, no layer-action block in Layers, no Tall/Short button. Web unchanged.
+- Mask is now free; Beat is a Pro tab.
+- Speed: preview tiles on Effects/Transition/Animate etc. only draw while visible (Effects tab opens ~20x faster).
+- All built-in test accounts and hashes removed from the app, server.js and support.js. Admin console needs ADMIN_H (+ optional ADMIN_EMAIL) set on Render.
+- 3-device limit re-tested: 4th device gets the "Too many devices" screen, Reset password (email code) clears all devices.

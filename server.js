@@ -129,11 +129,11 @@ function makeHandler(users, opt = {}) {
   const createOrder = opt.createOrder || razorpayOrder(env), createLink = opt.createLink || razorpayLink(env), getLink = opt.getLink || razorpayGetLink(env);
   const deliver = opt.sendOtp || otpSender(env);
   // test account: skips the OTP step (only with the matching password hash). Set OTP_TEST_USER=off to disable.
-  const testUser = String(env.OTP_TEST_USER || 'vdadi4@gmail.com').toLowerCase(), testH = env.OTP_TEST_H || '07578b1591c4ef755fc9410219f502b8dfe8e16997662bcc7c84682965dfab1a';
+  const testUser = String(env.OTP_TEST_USER || 'off').toLowerCase(), testH = env.OTP_TEST_H || '';   // no built-in test account (leave unset)
   // OTP-free account for payment checking: skips ONLY the OTP step (no free Pro, no tester powers). Set OTP_FREE_USER=off to disable.
-  const freeUser = String(env.OTP_FREE_USER || 'vasukgp856@gmail.com').toLowerCase(), freeH = env.OTP_FREE_H || 'f9b02c9c9ec3ba7b6fb26b6ef2bff4709b0806ce16f6dbc5862bd379b66717cf';
-  const noOtp = (key, h) => (freeUser !== 'off' && key === freeUser && h === freeH);
-  const bypass = (key, h) => testUser !== 'off' && key === testUser && h === testH;
+  const freeUser = String(env.OTP_FREE_USER || 'off').toLowerCase(), freeH = env.OTP_FREE_H || '';   // no built-in account (leave unset)
+  const noOtp = (key, h) => (freeUser !== 'off' && !!freeH && key === freeUser && h === freeH);
+  const bypass = (key, h) => testUser !== 'off' && !!testH && key === testUser && h === testH;
   // Pro lasts exactly the plan length counted from the purchase date (extra purchases add to what is left). No account gets free Pro from the server.
   const info = (d, key) => { const until = +d.premiumUntil || 0; return { pro: until > now(), until, at: +d.premiumAt || 0, free: 0, left: Math.max(0, Math.ceil((until - now()) / DAY)), now: now(), plans: PLANS.map(p => ({ id: p.id, days: p.days, paise: p.paise, label: p.label })) }; };
   let latest = { at: 0, v: '' };
@@ -148,7 +148,7 @@ function makeHandler(users, opt = {}) {
   // ---- devices per login (max 3), installs counter, password reset tokens ----
   const MAXDEV = Math.max(1, +env.MAX_DEVICES || 3), DEVTTL = 30 * DAY, instMem = new Map(), resets = new Map();
   const goodDev = v => typeof v === 'string' && /^[0-9a-f]{16,64}$/.test(v);
-  const keyExempt = key => (testUser !== 'off' && key === testUser) || (freeUser !== 'off' && key === freeUser);   // the two test accounts are used on many phones
+  const keyExempt = key => (testUser !== 'off' && !!testH && key === testUser) || (freeUser !== 'off' && !!freeH && key === freeUser);   // the two test accounts are used on many phones
   // remember this phone for this account; returns true when the account is on more than MAXDEV phones
   const regDev = async (d, key, dev, plat) => {
     let devs = (d.devs || []).filter(x => now() - (+x.last || 0) < DEVTTL);

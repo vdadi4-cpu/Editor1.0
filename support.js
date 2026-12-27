@@ -1,7 +1,7 @@
 'use strict';
 // Support chat: tickets + feedback with photo/video, replies from the admin. Web version only (the app hides it).
-// Admin = the account named in ADMIN_EMAIL whose password hash equals ADMIN_H (both can be set on Render; defaults below
-// are the existing account and its password HASH — the password itself is never stored anywhere).
+// Admin = the account named in ADMIN_EMAIL whose password hash equals ADMIN_H. Set both on Render; with no ADMIN_H the admin console stays closed.
+// (No password or hash is stored in this file.)
 const crypto = require('crypto');
 const MAXATT = 12 * 1024 * 1024;                 // 12 MB per upload (base64 JSON body is ~4/3 of that)
 const TYPES = { ticket: 'Ticket', feedback: 'Feedback', other: 'Other' };
@@ -10,10 +10,10 @@ const OKMIME = /^(image\/(jpeg|png|webp|gif)|video\/(mp4|webm|quicktime|3gpp))$/
 function makeSupport(users, tickets, atts, env, opt = {}) {
   const now = opt.now || (() => Date.now());
   const adminEmail = String(env.ADMIN_EMAIL || 'vasukgp856@gmail.com').toLowerCase();
-  const adminH = String(env.ADMIN_H || 'f9b02c9c9ec3ba7b6fb26b6ef2bff4709b0806ce16f6dbc5862bd379b66717cf');
+  const adminH = String(env.ADMIN_H || '');   // set ADMIN_H on Render = sha256("ed:"+password); empty = admin console disabled
   const same = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
   const scrypt = (h, salt) => new Promise((ok, no) => crypto.scrypt(h, salt, 32, (e, k) => e ? no(e) : ok(k.toString('hex'))));
-  const isAdmin = (key, h) => key === adminEmail && same(h, adminH);
+  const isAdmin = (key, h) => !!adminH && key === adminEmail && same(h, adminH);
   async function who(key, h) {                   // 'admin' | 'user' | null
     if (key.length < 5 || !/^[0-9a-f]{64}$/.test(h)) return null;
     if (isAdmin(key, h)) return 'admin';
